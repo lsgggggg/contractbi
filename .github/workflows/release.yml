@@ -12,8 +12,6 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
-    env:
-      DOCKER_CONFIG: ${{ runner.temp }}/contractbi-docker
     steps:
       - uses: actions/checkout@v6
         with:
@@ -39,6 +37,10 @@ jobs:
         run: |
           uv export --locked --no-default-groups --no-emit-project --no-hashes --output-file "$RUNNER_TEMP/runtime.txt"
           uv run --no-sync python scripts/verify_wheel.py dist/contractbi-*.whl --constraints "$RUNNER_TEMP/runtime.txt"
+      - name: Prepare isolated Docker configuration
+        run: |
+          mkdir -p "$RUNNER_TEMP/contractbi-docker"
+          echo "DOCKER_CONFIG=$RUNNER_TEMP/contractbi-docker" >> "$GITHUB_ENV"
       - uses: docker/setup-buildx-action@v3
       - name: Build and publish the image
         env:
