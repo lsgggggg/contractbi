@@ -16,7 +16,7 @@ class Showcase:
         self.csrf = None
         self.metadata = self.request('/api/v1/demo/bootstrap')
         assert set(self.metadata) == {'enabled', 'mode', 'workspace_id', 'catalog_release_id',
-                                     'default_actor_id', 'personas', 'presets'}
+                                     'default_actor_id', 'personas', 'presets', 'default_board'}
         assert self.metadata['enabled'] and self.metadata['mode'] == 'offline'
         assert self.metadata['workspace_id'] == 'w_showcase'
         self.workspace = '/api/v1/workspaces/' + self.metadata['workspace_id']
@@ -84,8 +84,15 @@ def verify(url, previous=None):
     full_job = demo.query()
     full = demo.dashboard(full_job['outputs']['document_id'])
     assert full['results'][0]['rows'] == [['107707.42']]
+    matrix_job = demo.query('showcase_matrix')
+    matrix = demo.result(matrix_job['outputs']['result_ids'][0])
+    assert matrix['row_count'] == 180 and ['East-D', '2026-09-15', None] in matrix['rows']
+    assert matrix['completeness']['status'] == 'incomplete' and matrix['completeness']['missing_cells'] == 1
+    records = demo.query('showcase_records', output='number')
+    assert demo.result(records['outputs']['result_ids'][0])['rows'] == [[180]]
     demo.switch('demo_analyst')
     assert demo.catalog()['allowed_metric_ids'] == ['m_used']
+    demo.query('showcase_records', expected_outcome='denied')
     restricted = demo.query(output='number')
     assert demo.result(restricted['outputs']['result_ids'][0])['rows'] == [['27588.20']]
     print('Identical query: Full Demo 107707.42 kWh, Restricted Analyst 27588.20 kWh (North-A and North-B)')

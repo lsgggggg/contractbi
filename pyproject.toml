@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "contractbi"
-version = "0.1.0"
+version = "0.2.0"
 description = "Local governed BI workbench with explicit metric contracts, deterministic SQL compilation, and workspace-scoped permissions."
 requires-python = ">=3.12,<3.14"
 license = "Apache-2.0"

@@ -34,7 +34,7 @@ from openbi.understanding.proposal import ProposalService
 from .query_services import RealQueryServices
 from .service import RequestService, successful
 from .configuration_bindings import read_configuration_bindings
-from .demo import SHOWCASE, showcase_policy
+from .demo import SHOWCASE, showcase_policy, showcase_proposals
 
 OWNER = 'owner1'
 WORKSPACE = 'w_demo'
@@ -404,6 +404,8 @@ def default_dependencies(settings, root_guard=None, instance_nonce=None,
         manifest = json.loads(source.joinpath('pack.yaml').read_text())
         scenarios = {row['scenario_id']: RequestProposal.model_validate(row['proposal']) for row in
                      (json.loads(source.joinpath(relative).read_text()) for relative in manifest['scenario_refs'])}
+        if demo_mode:
+            scenarios.update(showcase_proposals())
         proposals = ProposalService(ModelGateway(settings.model, credential), scenarios)
         # DuckDB spill may contain rows: keep it behind the real state privacy gate.
         # Construction logs, pycache and tool temporaries remain externally routed.

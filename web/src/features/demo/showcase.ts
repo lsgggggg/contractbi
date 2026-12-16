@@ -3,7 +3,7 @@ import type { RequestSubmission, SessionView } from '../../api/types';
 import type { Locale } from '../../i18n/messages';
 
 export type DemoActor = 'demo_editor' | 'demo_analyst';
-type Localized = Record<Locale, string>;
+export type Localized = Record<Locale, string>;
 
 export interface DemoPersona {
   actor_id: DemoActor;
@@ -22,6 +22,12 @@ export interface DemoPreset {
   description: Localized;
 }
 
+export interface BoardTemplate {
+  card_id: string; scenario_id: string; metric_id: string;
+  span: { w: number }; default_variant: import('../../renderers/variants').ViewVariant;
+  title: Localized; subtitle: Localized;
+}
+
 export interface DemoBootstrap {
   enabled: true;
   mode: 'offline';
@@ -30,6 +36,7 @@ export interface DemoBootstrap {
   default_actor_id: DemoActor;
   personas: DemoPersona[];
   presets: DemoPreset[];
+  default_board?: BoardTemplate[];
 }
 
 type DemoSession = Omit<SessionView, 'identity_mode'> & { identity_mode: 'synthetic_demo' };
@@ -47,13 +54,14 @@ export function chooseActor(demo: DemoBootstrap, remembered: string | null): Dem
   return demo.personas.find(persona => persona.actor_id === remembered)?.actor_id ?? demo.default_actor_id;
 }
 
-export async function connectDemo(demo: DemoBootstrap, actor: DemoActor) {
+export async function connectDemo(demo: DemoBootstrap, actor: DemoActor, signal?: AbortSignal) {
   const api = new ApiClient(demo.workspace_id, '');
-  const session = await api.send<DemoSession>('/api/v1/demo/session', { actor_id: actor });
+  api.identitySignal = signal;
+  const session = await api.send<DemoSession>('/api/v1/demo/session', { actor_id: actor }, undefined, signal);
   if (session.actor_id !== actor || session.workspace_id !== demo.workspace_id ||
       session.identity_mode !== 'synthetic_demo' || !session.csrf_token) throw localError('invalid_contract');
   api.csrf = session.csrf_token;
-  const catalog = await api.catalog(demo.catalog_release_id);
+  const catalog = await api.catalog(demo.catalog_release_id, signal);
   if (catalog.workspace_id !== demo.workspace_id || catalog.object_id !== demo.catalog_release_id)
     throw localError('invalid_contract');
   return { api, catalog };

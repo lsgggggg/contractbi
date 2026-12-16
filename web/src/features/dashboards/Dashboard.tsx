@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { DashboardReadView, EditProposal, RefreshRequest, ResultEnvelope, Widget } from '../../api/types';
 import { ApiError } from '../../api/client';
 import { Renderer } from '../../renderers';
-import { resolveResult, validateBindings, validateLayout } from '../../renderers/rules';
+import { resolveEvidence, resolveResult, validateBindings, validateLayout } from '../../renderers/rules';
 import { displayLabel, t, errorText, type Locale } from '../../i18n/messages';
 import { editProposal, refreshProposal } from './edits';
 export function Dashboard({ view, locale, historical, busy, edit, refresh, sources, versions, editable = true, showDashboardId = false }: {
@@ -20,7 +20,7 @@ export function Dashboard({ view, locale, historical, busy, edit, refresh, sourc
     <p className={'refresh-state state-' + view.refresh.state}>{t(locale, 'refresh_' + view.refresh.state)}{view.refresh.error && ': ' + errorText(locale, view.refresh.error)}</p>
     {view.binding && <div className="dashboard-grid">{doc.widgets.map(widget => {
       let content, result: ResultEnvelope | undefined;
-      try { result = resolveResult(view, widget); content = <><Renderer widget={widget} result={result} locale={locale}/><div className="execution-meta">{t(locale, 'snapshot')}: {result.pins.source_snapshot_id} · {t(locale, 'executionCatalog')}: {result.pins.catalog_release_id} · {t(locale, 'revision')}: {result.data_revision}</div></>; }
+      try { result = resolveResult(view, widget); content = <><Renderer widget={widget} result={result} evidence={resolveEvidence(view, widget)} locale={locale}/><div className="execution-meta">{t(locale, 'snapshot')}: {result.pins.source_snapshot_id} · {t(locale, 'executionCatalog')}: {result.pins.catalog_release_id} · {t(locale, 'revision')}: {result.data_revision}</div></>; }
       catch (error) { content = <p role="alert">{errorText(locale, (error as ApiError).info)}</p>; }
       return <article className="widget" data-color={widget.style.color_token} key={widget.widget_id} style={{ gridColumn: `${widget.grid.x + 1} / span ${widget.grid.w}`, gridRow: `${widget.grid.y + 1} / span ${widget.grid.h}` }}>
         {widget.title !== doc.title && <h3>{displayLabel(locale, widget.title)}</h3>}{content}{result && editable && !historical && <WidgetEdit key={view.version.object_id} widget={widget} result={result} view={view} locale={locale} disabled={busy || view.refresh.state === 'denied'} edit={edit}/>}</article>;

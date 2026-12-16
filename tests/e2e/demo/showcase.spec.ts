@@ -40,7 +40,9 @@ async function dashboard(page: Page, identifier: string): Promise<DashboardReadV
 }
 
 async function displayedQuery(page: Page, name: string) {
-  const submit = page.waitForResponse(response => response.url().endsWith('/requests') && response.request().method() === 'POST');
+  const scenario = { [stations]: 'showcase_stations', [trend]: 'showcase_trend', [total]: 'showcase_total', [closing]: 'showcase_closing' }[name];
+  const submit = page.waitForResponse(response => response.url().endsWith('/requests') && response.request().method() === 'POST' &&
+    response.request().postDataJSON()?.payload?.scenario_id === scenario);
   await page.getByRole('button', { name, exact: false }).click();
   const response = await submit;
   expect(response.status()).toBe(202);
@@ -51,7 +53,8 @@ async function displayedQuery(page: Page, name: string) {
     return answered.outcome;
   }, { timeout: 60_000 }).toBe('answered');
   const view = await dashboard(page, answered.outputs.document_id!);
-  await expect(page.getByTestId('dashboard')).toBeVisible();
+  await expect(page.getByTestId('single-view').getByTestId('dashboard')).toBeVisible();
+  await expect(page.getByTestId('job-state')).toHaveAttribute('data-job-id', accepted.object_id);
   await expect(page.getByTestId('dashboard').getByText(view.version.object_id, { exact: true })).toBeVisible();
   await expect(page.getByTestId('preset-demo-label')).toBeVisible();
   return view;
@@ -88,6 +91,8 @@ test('showcase opens, isolates both roles, and restores the saved history', asyn
   await expect(editor).toHaveAttribute('aria-pressed', 'true');
   await expect(metric.locator('option')).toHaveCount(3);
   await expect(page.getByRole('textbox', { name: 'Workspace ID' })).toHaveCount(0);
+
+  await readyBoard(page);
 
   // 2. Run the 6-station bar and 30-day line, then edit the same data three ways.
   await expect(page.getByTestId('run-mode')).toHaveText('Offline mode');
@@ -170,6 +175,8 @@ test('showcase opens, isolates both roles, and restores the saved history', asyn
     await expect(page.locator('.source-drawer, .facts, .standalone-result, .clarification, .error-banner')).toHaveCount(0);
     await expect(page.getByRole('navigation', { name: 'Versions' })).toHaveCount(0);
     await expect(metric).toHaveCount(0);
+    await expect(page.getByTestId('overview-board')).toHaveCount(0);
+    await expect(page.getByTestId('board-focus-dialog')).toHaveCount(0);
   } finally {
     resumeSwitch();
   }
@@ -177,6 +184,7 @@ test('showcase opens, isolates both roles, and restores the saved history', asyn
   await expect(analyst).toHaveAttribute('aria-pressed', 'true');
   await expect(metric.locator('option')).toHaveCount(1);
   await expect(metric).toHaveValue('m_used');
+  await readyBoard(page, true);
   // 4. Repeat the exact same preset under the two-station authorization.
   await expect(page.getByText('Stations North-A and North-B only', { exact: true })).toBeVisible();
   const limited = await displayedQuery(page, stations);
@@ -229,6 +237,7 @@ test('showcase opens, isolates both roles, and restores the saved history', asyn
   expect((await (await restoredEditor).json()).actor_id).toBe('demo_editor');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
   await expect(metric.locator('option')).toHaveCount(3);
+  await readyBoard(page);
   await openSaved(page, identifier, 200);
   await expect(page.getByTestId('dashboard').getByRole('heading', { name: editTitle })).toBeVisible();
   await page.getByRole('button', { name: 'Versions', exact: true }).click();
@@ -266,4 +275,142 @@ test('showcase opens, isolates both roles, and restores the saved history', asyn
     restored_roles: ['demo_analyst', 'demo_editor'], closing_readings: stock.results[0].rows,
     missing_cells: full.results[0].completeness.missing_cells, closing_coverage: stock.results[0].completeness,
   }, null, 2));
+});
+
+
+async function readyBoard(page: Page, restricted = false) {
+  const board = page.getByTestId('overview-board');
+  await expect(board).toBeVisible();
+  await expect(board.locator('[data-testid^="board-card-"]')).toHaveCount(7);
+  await expect(board.locator('[data-status="loading"]')).toHaveCount(0, { timeout: 120_000 });
+  await expect(board.locator('[data-status="error"]')).toHaveCount(0);
+  await expect(board.getByTestId('board-locked-card')).toHaveCount(restricted ? 3 : 0);
+}
+
+async function menu(page: Page, cardId: string) {
+  const card = page.getByTestId('board-card-' + cardId);
+  await card.getByTestId('card-menu').locator('summary').click();
+  return card;
+}
+
+async function downloadedBytes(download: import('@playwright/test').Download) {
+  const stream = await download.createReadStream(), chunks: Buffer[] = [];
+  for await (const chunk of stream!) chunks.push(Buffer.from(chunk));
+  return Buffer.concat(chunks);
+}
+
+test('overview supports native focus, exact exports, layout, orchestration and authenticated restore', async ({ page }, info) => {
+  test.setTimeout(300_000);
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  const scenarios: string[] = [];
+  page.on('request', request => {
+    if (request.method() === 'POST' && request.url().endsWith('/requests')) scenarios.push(request.postDataJSON().payload.scenario_id);
+  });
+  await page.goto('/'); await page.getByRole('button', { name: 'EN', exact: true }).click(); await readyBoard(page);
+  expect(scenarios).toHaveLength(6); expect(scenarios.filter(s => s === 'showcase_closing')).toHaveLength(1);
+  const board = page.getByTestId('overview-board');
+  await expect(page.getByRole('tab', { name: 'Natural language', exact: true })).toHaveCount(0);
+  await expect(board.getByTestId('board-card-reported_total')).toContainText('107,707.42');
+  await expect(board.getByTestId('board-card-station_day_records')).toContainText('180');
+  await expect(board.getByTestId('board-card-closing_coverage')).toContainText('5 / 6');
+  const matrix = board.getByTestId('board-card-station_day_matrix');
+  await expect(matrix.getByTestId('renderer-heatmap').locator('svg')).toBeVisible();
+  // Exact NULL and authorized row count remain inspectable even if ECharts groups missing symbols.
+  const matrixMenu = await menu(page, 'station_day_matrix');
+  await matrixMenu.getByRole('combobox', { name: 'Chart type', exact: true }).selectOption('table');
+  const matrixRows = matrix.getByTestId('renderer-table').locator('tbody tr');
+  await expect(matrixRows).toHaveCount(180);
+  await expect(matrixRows.filter({ hasText: 'East-D' }).filter({ hasText: '2026-09-15' })).toContainText('Missing');
+  await (await menu(page, 'station_day_matrix')).getByRole('combobox', { name: 'Chart type', exact: true }).selectOption('heatmap');
+
+  await (await menu(page, 'station_usage')).getByTestId('card-sources').click();
+  const sourceDrawer = page.getByTestId('board-source-dialog');
+  await expect(sourceDrawer).toContainText('Sources and metric contract');
+  await expect(sourceDrawer).toContainText('DuckDB');
+  await page.keyboard.press('Escape'); await expect(sourceDrawer).toHaveCount(0);
+  await page.getByTestId('board-sidebar').click(); await expect(page.getByTestId('query-sidebar')).toBeHidden();
+  await page.getByTestId('board-wide').click(); await expect(page.locator('.app-shell')).toHaveClass(/wide-canvas/);
+  expect(await page.locator('.app-shell').evaluate(e => getComputedStyle(e).maxWidth)).toBe('none');
+  await page.getByTestId('board-density').selectOption('compact');
+  const small = await matrix.locator('.chart').evaluate(e => e.clientHeight);
+  await page.getByTestId('board-density').selectOption('inspect');
+  expect(await matrix.locator('.chart').evaluate(e => e.clientHeight)).toBeGreaterThan(small);
+  expect(await board.evaluate(e => getComputedStyle(e).transform)).toBe('none');
+  await page.getByTestId('board-density').selectOption('standard');
+  const card = board.getByTestId('board-card-station_usage'), trigger = card.getByTestId('card-focus');
+  const cardHeight = await card.locator('.chart').evaluate(e => e.clientHeight), beforeFocusQueries = scenarios.length;
+  await trigger.click(); const focus = page.getByTestId('board-focus-dialog');
+  await expect(focus).toBeVisible(); await expect(focus.getByTestId('renderer-bar').locator('svg')).toBeVisible();
+  expect(Number(await focus.locator('.chart svg').getAttribute('height'))).toBeGreaterThan(cardHeight * 1.5);
+  await expect(focus.getByTestId('focus-close')).toBeFocused();
+  await page.keyboard.press('Tab'); await expect(focus.getByTestId('focus-close')).not.toBeFocused();
+  await focus.getByTestId('focus-variant-hbar').click(); await expect(focus.getByTestId('renderer-hbar')).toBeVisible();
+  await focus.getByTestId('focus-variant-donut').click(); await expect(focus.getByTestId('renderer-donut')).toBeVisible();
+  await focus.getByTestId('focus-sources').locator('summary').click();
+  await expect(focus.getByTestId('board-source-panel')).toContainText('DuckDB');
+  await expect(page.getByRole('dialog')).toHaveCount(1);
+  await focus.getByTestId('focus-exact').locator('summary').click();
+  await expect(focus.getByTestId('focus-exact').getByTestId('renderer-table').locator('tbody tr')).toHaveCount(6);
+  const svgPromise = page.waitForEvent('download'); await focus.getByTestId('focus-export-svg').click();
+  const svg = await downloadedBytes(await svgPromise); expect(svg.toString()).toContain('<svg');
+  const pngPromise = page.waitForEvent('download'); await focus.getByTestId('focus-export-png').click();
+  const png = await downloadedBytes(await pngPromise);
+  expect([...png.subarray(0, 8)]).toEqual([137, 80, 78, 71, 13, 10, 26, 10]);
+  expect(png.toString('ascii', 12, 16)).toBe('IHDR'); expect(png.readUInt32BE(20)).toBeGreaterThan(cardHeight * 1.5);
+  await page.screenshot({ path: info.outputPath('board-focus.png') });
+  await page.keyboard.press('Escape'); await expect(focus).toHaveCount(0); await expect(trigger).toBeFocused();
+  expect(scenarios).toHaveLength(beforeFocusQueries);
+
+  await board.getByTestId('board-card-closing_registers').getByTestId('card-focus').click();
+  await expect(focus.getByTestId('focus-variant-donut')).toHaveCount(0);
+  await focus.getByTestId('focus-variant-table').click(); await expect(focus.getByTestId('renderer-table').first()).toBeVisible();
+  await focus.getByTestId('focus-close').click();
+  await page.getByTestId('board-sidebar').click();
+  await displayedQuery(page, stations); await page.getByTestId('add-to-board').click();
+  await expect(board.locator('[data-testid^="board-card-"]')).toHaveCount(8);
+  const added = board.locator('[data-testid^="board-card-card_"]').last();
+  await added.getByTestId('card-menu').locator('summary').click(); await added.getByTestId('card-width').click();
+  await expect(added).toHaveAttribute('data-span', '12');
+  const addedId = await added.getAttribute('data-testid');
+  const reads: string[] = []; page.on('request', r => { if (r.method() === 'GET' && /\/dashboards\/[^/]+$/.test(new URL(r.url()).pathname)) reads.push(r.url()); });
+  const beforeReloadQueries = scenarios.length;
+  await page.reload(); await page.getByRole('button', { name: 'EN', exact: true }).click();
+  await expect(board.locator('[data-status="ready"]')).toHaveCount(8, { timeout: 120_000 });
+  await expect(page.getByTestId(addedId!)).toHaveAttribute('data-span', '12');
+  expect(reads).toHaveLength(8); expect(scenarios).toHaveLength(beforeReloadQueries);
+  const raw = await page.evaluate(() => Object.keys(localStorage).filter(k => k.includes('board_schema_v1')).map(k => localStorage.getItem(k)).join(''));
+  expect(raw).not.toMatch(/107707|27588|csrf|result_envelope|facts|evidence|rows/i);
+  const restored = page.getByTestId(addedId!); await restored.getByTestId('card-menu').locator('summary').click(); await restored.getByTestId('card-remove').click();
+  await expect(board.locator('[data-testid^="board-card-"]')).toHaveCount(7);
+  await page.getByTestId('board-restore').click(); await readyBoard(page);
+  await page.screenshot({ path: info.outputPath('overview-board.png'), fullPage: true });
+
+  await board.getByTestId('board-card-reported_total').getByTestId('card-focus').click();
+  const switched = page.waitForResponse(r => r.url().endsWith('/api/v1/demo/session'));
+  // Keyboard activation reaches the role control while a native modal makes the background inert.
+  await page.evaluate(() => { const role = [...document.querySelectorAll<HTMLButtonElement>('.demo-roles button')].find(b => b.textContent?.includes('demo_analyst')); role?.click(); });
+  await switched; await readyBoard(page, true);
+  await expect(page.getByTestId('board-focus-dialog')).toHaveCount(0);
+  await expect(board).not.toContainText('107,707.42'); await expect(board.getByTestId('board-card-reported_total')).toContainText('27,588.20');
+  for (const id of ['station_day_records', 'closing_coverage', 'closing_registers']) {
+    await expect(board.getByTestId('board-card-' + id)).toHaveAttribute('data-status', 'denied');
+    await expect(board.getByTestId('board-card-' + id)).toContainText('No query was submitted');
+  }
+  await expect(board.getByTestId('board-card-station_day_matrix')).not.toContainText('East-D');
+});
+
+test('saved references are reauthenticated and a revoked or missing card cannot recover cached values', async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.goto('/'); await page.getByRole('button', { name: 'EN', exact: true }).click(); await readyBoard(page);
+  let rejected = false;
+  await page.route('**/api/v1/workspaces/w_showcase/dashboards/*', async route => {
+    if (!rejected && route.request().method() === 'GET') {
+      rejected = true; await route.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ error: { code: 'access_denied', message_key: 'access_denied', retryable: false, safe_context: {} } }) });
+    } else await route.continue();
+  });
+  await page.reload(); await page.getByRole('button', { name: 'EN', exact: true }).click();
+  const board = page.getByTestId('overview-board');
+  await expect(board.locator('[data-status="loading"]')).toHaveCount(0, { timeout: 120_000 });
+  await expect(board.locator('[data-status="ready"]')).toHaveCount(6); await expect(board.getByTestId('board-locked-card')).toHaveCount(1);
+  await expect(board.getByTestId('board-locked-card')).toContainText('HTTP 404');
 });

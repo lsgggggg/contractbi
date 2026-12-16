@@ -101,7 +101,7 @@ def create_app(*, settings: RuntimeSettings, root_guard=None, instance_nonce: st
                 if dependencies.shutdown and (thread is None or not thread.is_alive()):
                     dependencies.shutdown()
 
-    app = FastAPI(title='ContractBI', version='0.1.0', lifespan=lifespan,
+    app = FastAPI(title='ContractBI', version='0.2.0', lifespan=lifespan,
                   docs_url=None, redoc_url=None, openapi_url=None)
     app.state.health = health
     app.state.services = dependencies

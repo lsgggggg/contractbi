@@ -12,6 +12,8 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      DOCKER_CONFIG: ${{ runner.temp }}/contractbi-docker
     steps:
       - uses: actions/checkout@v6
         with:
@@ -37,17 +39,23 @@ jobs:
         run: |
           uv export --locked --no-default-groups --no-emit-project --no-hashes --output-file "$RUNNER_TEMP/runtime.txt"
           uv run --no-sync python scripts/verify_wheel.py dist/contractbi-*.whl --constraints "$RUNNER_TEMP/runtime.txt"
+      - uses: docker/setup-buildx-action@v3
       - name: Build and publish the image
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           image="ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_REF_NAME}"
-          config="$(mktemp -d)"
-          export DOCKER_CONFIG="$config"
-          trap 'rm -rf "$config"' EXIT
+          mkdir -p "$DOCKER_CONFIG"
+          trap 'docker logout ghcr.io >/dev/null 2>&1 || true' EXIT
           printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          docker build --platform linux/amd64 -t "$image" .
-          docker push "$image"
+          docker buildx build --platform linux/amd64 --provenance=false \
+            --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
+            --label "org.opencontainers.image.licenses=Apache-2.0" \
+            --label "org.opencontainers.image.version=${GITHUB_REF_NAME}" \
+            --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
+            --tag "$image" --push .
+          docker buildx imagetools inspect "$image" | tee "$RUNNER_TEMP/image-manifest.txt"
+          grep -Eq '^Digest:[[:space:]]+sha256:[a-f0-9]{64}$' "$RUNNER_TEMP/image-manifest.txt"
       - name: Attach the wheel and third-party licenses
         env:
           GH_TOKEN: ${{ github.token }}

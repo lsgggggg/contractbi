@@ -4,7 +4,7 @@ from pydantic import BaseModel, ConfigDict, StrictStr
 from starlette.responses import JSONResponse
 
 from openbi.api.state.session_routes import COOKIE_NAME, SafeRoute, check_origin, set_session
-from openbi.application.demo import ACTORS, DEFAULT_ACTOR, PERSONAS, PRESETS, SHOWCASE
+from openbi.application.demo import ACTORS, DEFAULT_ACTOR, DEFAULT_BOARD, PERSONAS, PRESETS, SHOWCASE
 from openbi.storage.errors import StateError
 
 
@@ -41,7 +41,7 @@ def create_router(installation, *, allowed_origins):
             'enabled': True, 'mode': 'offline', 'workspace_id': SHOWCASE,
             'catalog_release_id': installation.showcase_catalog_id(),
             'default_actor_id': DEFAULT_ACTOR, 'personas': [persona.public() for persona in PERSONAS],
-            'presets': PRESETS,
+            'presets': PRESETS, 'default_board': DEFAULT_BOARD,
         })
 
     @router.post('/session')

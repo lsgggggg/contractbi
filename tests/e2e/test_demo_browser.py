@@ -12,7 +12,7 @@ def test_native_demo_browser(tmp_path):
         service = DemoProcess(data)
         try:
             url = service.start()
-            run_browser('demo', url, tmp_path, 1, CONTRACTBI_DEMO_DB=data / 'state.sqlite3',
+            run_browser('demo', url, tmp_path, 3, CONTRACTBI_DEMO_DB=data / 'state.sqlite3',
                         CONTRACTBI_DEMO_PYTHON=sys.executable)
         finally:
             service.stop()

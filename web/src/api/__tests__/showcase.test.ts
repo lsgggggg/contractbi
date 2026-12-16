@@ -1,5 +1,6 @@
 import { afterEach, expect, test, vi } from 'vitest';
 import { chooseActor, connectDemo, presetSubmission, readDemo, type DemoBootstrap } from '../../features/demo/showcase';
+import { ApiClient } from '../client';
 import { catalog } from './fixtures';
 
 const demo: DemoBootstrap = {
@@ -57,4 +58,16 @@ test('reject a response that attempts to attach an owner or different workspace'
   vi.stubGlobal('fetch', transport);
   await expect(connectDemo(demo, 'demo_editor')).rejects.toThrow('invalid_contract');
   expect(transport).toHaveBeenCalledOnce();
+});
+
+
+test('identity cancellation covers single-view reads and combines with each board slot signal', async () => {
+  const identity = new AbortController(), slot = new AbortController();
+  const transport = vi.fn().mockResolvedValueOnce(Response.json({})).mockResolvedValueOnce(Response.json({}));
+  const api = new ApiClient('workspace1', '', transport); api.identitySignal = identity.signal;
+  await api.dashboard('dashboard1'); await api.dashboard('dashboard2', undefined, slot.signal);
+  const single = transport.mock.calls[0][1].signal as AbortSignal;
+  const board = transport.mock.calls[1][1].signal as AbortSignal;
+  expect(single.aborted).toBe(false); expect(board.aborted).toBe(false);
+  identity.abort(); expect(single.aborted).toBe(true); expect(board.aborted).toBe(true);
 });

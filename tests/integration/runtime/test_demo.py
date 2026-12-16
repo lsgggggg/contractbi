@@ -302,3 +302,104 @@ def test_showcase_answers_match_independent_decimal_oracle(demo):
                  'timezone': 'Asia/Shanghai'}, 'operator': 'count', 'display': 'number',
     }})
     assert result['rows'] == [[oracle['usage_rows']]]
+
+
+def query_scenario(client, csrf, scenario, *, outcome='answered'):
+    from uuid import uuid4
+    response = client.post(BASE + '/requests', headers={**HEADERS, 'X-CSRF-Token': csrf,
+        'Idempotency-Key': uuid4().hex}, json={
+        'schema_version': 'openbi/request_submission/v1', 'object_id': 'request_' + uuid4().hex,
+        'workspace_id': SHOWCASE, 'provenance': {'origin': 'user', 'producer': 'contractbi', 'parents': []},
+        'locale': 'en', 'output_mode': 'dashboard', 'mode': 'offline_scenario',
+        'payload': {'scenario_id': scenario}})
+    assert response.status_code == 202, response.text
+    job = response.json()
+    deadline = time.monotonic() + 45
+    while job['state'] in ('created', 'running') and time.monotonic() < deadline:
+        time.sleep(.05)
+        response = client.get(BASE + '/jobs/' + job['object_id'], headers=HEADERS)
+        assert response.status_code == 200, response.text
+        job = response.json()
+    assert job['outcome'] == outcome, job
+    if outcome == 'denied':
+        assert job['outputs']['result_ids'] == [] and job['outputs']['document_id'] is None
+        return job
+    response = client.get(BASE + '/dashboards/' + job['outputs']['document_id'], headers=HEADERS)
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+def test_demo_default_board_is_declarative_and_keeps_original_preset_order(demo):
+    _, client = demo
+    metadata = client.get(BOOTSTRAP, headers=HEADERS).json()
+    assert set(metadata) == {'enabled', 'mode', 'workspace_id', 'catalog_release_id',
+                             'default_actor_id', 'personas', 'presets', 'default_board'}
+    assert [p['scenario_id'] for p in metadata['presets']] == [
+        'showcase_stations', 'showcase_trend', 'showcase_closing', 'showcase_total',
+        'showcase_matrix', 'showcase_records']
+    board = metadata['default_board']
+    assert len(board) == len({card['card_id'] for card in board}) == 7
+    assert [card['span'] for card in board] == [{'w': w} for w in [4, 4, 4, 6, 6, 7, 5]]
+    assert [card['default_variant'] for card in board] == ['kpi', 'kpi', 'coverage_kpi', 'bar', 'area', 'heatmap', 'hbar']
+    assert board[2]['scenario_id'] == board[6]['scenario_id'] == 'showcase_closing'
+    presets = {p['scenario_id']: p for p in metadata['presets']}
+    for card in board:
+        assert set(card) == {'card_id', 'scenario_id', 'metric_id', 'span', 'default_variant', 'title', 'subtitle'}
+        assert card['metric_id'] == presets[card['scenario_id']]['metric_id']
+        assert set(card['title']) == set(card['subtitle']) == {'zh-CN', 'en'}
+    assert board[1]['title'] == {'zh-CN': '站点-日期总记录数', 'en': 'Station-day records'}
+
+
+def test_demo_matrix_and_records_use_governed_queries(demo):
+    _, client = demo
+    client.cookies.clear()
+    csrf = issue(client, 'demo_editor').json()['csrf_token']
+    view = query_scenario(client, csrf, 'showcase_matrix')
+    result = view['results'][0]
+    assert result['row_count'] == len(result['rows']) == 180
+    assert ['East-D', '2026-09-15', None] in result['rows']
+    assert (result['completeness']['status'], result['completeness']['missing_cells']) == ('incomplete', 1)
+    assert view['version']['document_snapshot']['widgets'][0]['type'] == 'table'
+    assert 'sum_confirmed_flow' in view['evidence'][0]['explanation_codes']
+    counted = query_scenario(client, csrf, 'showcase_records')
+    assert counted['results'][0]['rows'] == [[180]]
+    assert counted['version']['document_snapshot']['widgets'][0]['type'] == 'number'
+    assert 'count_rows' in counted['evidence'][0]['explanation_codes']
+    client.cookies.clear()
+    csrf = issue(client, 'demo_analyst').json()['csrf_token']
+    query_scenario(client, csrf, 'showcase_records', outcome='denied')
+    query_scenario(client, csrf, 'showcase_closing', outcome='denied')
+    restricted = query_scenario(client, csrf, 'showcase_matrix')['results'][0]
+    assert restricted['row_count'] == 60
+    assert {row[0] for row in restricted['rows']} == {'North-A', 'North-B'}
+    assert restricted['completeness']['status'] == 'complete'
+
+
+def test_initialized_v010_demo_directory_can_read_history_and_run_new_presets(monkeypatch):
+    import hashlib
+    from openbi.application import assembly
+    # Simulate the original registry: only the four byte-stable sample scenarios.
+    # The original installer/policy/storage format is intentionally unchanged.
+    with native_state() as data:
+        with monkeypatch.context() as old:
+            old.setattr(assembly, 'showcase_proposals', lambda: {})
+            with TestClient(app_for(data, demo_mode=True), base_url=ORIGIN) as client:
+                csrf = issue(client, 'demo_editor').json()['csrf_token']
+                original = query_scenario(client, csrf, 'showcase_total')
+                catalog = client.get(BOOTSTRAP, headers=HEADERS).json()['catalog_release_id']
+        inputs = data / 'inputs/energy-showcase'
+        before = {str(p.relative_to(inputs)): hashlib.sha256(p.read_bytes()).hexdigest()
+                  for p in inputs.rglob('*') if p.is_file()}
+        with TestClient(app_for(data, demo_mode=True), base_url=ORIGIN) as client:
+            csrf = issue(client, 'demo_editor').json()['csrf_token']
+            assert client.get(BOOTSTRAP, headers=HEADERS).json()['catalog_release_id'] == catalog
+            dashboard = original['version']['dashboard_id']
+            restored = client.get(BASE + '/dashboards/' + dashboard, headers=HEADERS)
+            assert restored.status_code == 200, restored.text
+            assert restored.json()['version'] == original['version']
+            assert restored.json()['results'][0]['rows'] == [['107707.42']]
+            assert query_scenario(client, csrf, 'showcase_records')['results'][0]['rows'] == [[180]]
+            assert query_scenario(client, csrf, 'showcase_matrix')['results'][0]['row_count'] == 180
+        after = {str(p.relative_to(inputs)): hashlib.sha256(p.read_bytes()).hexdigest()
+                 for p in inputs.rglob('*') if p.is_file()}
+        assert after == before

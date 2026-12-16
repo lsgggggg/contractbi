@@ -46,6 +46,9 @@ export function validateBindings(widget: Widget, result: ResultEnvelope) {
     if (order.some((p, i) => i > 0 && p <= order[i - 1])) throw localError('invalid_bindings');
   }
 }
+export function scalarIsUntrusted(result: ResultEnvelope): boolean {
+  return ['incomplete', 'coverage_unknown', 'truncated'].includes(result.completeness.status);
+}
 export function cell(result: ResultEnvelope, row: number, col: number) {
   const quality = result.cell_quality.find(c => c.row_index === row && c.field_id === result.columns[col].field_id);
   const value = result.rows[row][col];
@@ -68,4 +71,11 @@ export function resolveResult(view: DashboardReadView, widget: Widget) {
   const fact = view.facts.find(f => f.object_id === entry.fact_set_id), evidence = view.evidence.find(e => e.object_id === entry.evidence_id);
   if (results.length !== 1 || !fact || !evidence || result.query_id !== entry.query_id || result.execution_id !== entry.execution_id || result.data_revision !== entry.data_revision || result.workspace_id !== version.workspace_id || result.authorization_fingerprint !== binding.authorization_fingerprint || fact.result_id !== result.object_id || fact.workspace_id !== version.workspace_id || evidence.workspace_id !== version.workspace_id || evidence.query_id !== entry.query_id || evidence.plan_id !== entry.plan_id || !samePins(result.pins, entry.pins) || !samePins(evidence.pins, entry.pins)) throw localError('invalid_bindings');
   validateBindings(widget, result); return result;
+}
+
+/** Resolve the evidence through the same checked run binding used for result access. */
+export function resolveEvidence(view: DashboardReadView, widget: Widget) {
+  resolveResult(view, widget);
+  const entry = view.binding!.entries.find(e => e.widget_id === widget.widget_id)!;
+  return view.evidence.find(e => e.object_id === entry.evidence_id)!;
 }
