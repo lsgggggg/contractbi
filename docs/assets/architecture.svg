@@ -117,7 +117,7 @@
   <rect class="card-accent" x="903" y="324" width="239" height="140" rx="3"/>
   <rect x="903" y="324" width="239" height="4" fill="#536f80"/>
   <text class="box-title" x="917" y="350">8. Governed Workbench</text>
-  <text class="box-sub" x="917" y="372">• ECharts 6.1 vector charts (SVG)</text>
+  <text class="box-sub" x="917" y="372">• 7-card ECharts 6.1 board &amp; zoom</text>
   <text class="box-sub" x="917" y="390">• Missing gaps never imputed to 0</text>
   <text class="box-sub" x="917" y="408">• Restyle / edit without re-query</text>
   <text class="box-sub" x="917" y="424">• Immutable version history (409)</text>

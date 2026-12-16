@@ -12,7 +12,7 @@
 4. **诚实的缺测与覆盖完整度**：原始数据缺失绝不静默补 `0`——折线图显式断线（`connectNulls: false`）、热力矩阵将缺测格置于独立图层排在色标之外，存量期末查询显式报告「实报 / 应报」站点覆盖率（`5 / 6`）。
 5. **可放大的 7 卡 ECharts 6.1 综合看板与脱敏溯源**：打开即见 12 列 7 卡能源治理综合看板，支持折叠侧栏、全宽画布/全屏模式、三档排版密度，以及原生 `<dialog>` 单卡无损放大灯箱（自由切换柱图/水平排行/受语义门控的占比环图/带 `dataZoom` 的面积折线/二维热力矩阵/多站对比折线/精确数据表、一键导出 SVG/PNG、不可变版本与 `409` 乐观锁、隐藏物理 SQL 的 `redacted: true` 来源抽屉）。
 
-![ContractBI 多图综合看板演示](docs/assets/demo-walkthrough.gif)
+![ContractBI 多图综合看板演示](docs/assets/zh-CN/demo-walkthrough.gif)
 
 ---
 
@@ -61,20 +61,20 @@ contractbi stop --data-dir ~/.local/share/contractbi/demo-energy-showcase-v1
 ## 界面实拍
 
 ### 7 卡宽画布治理综合看板（全量演示者 · 6 座站点）
-![7 卡宽画布能源治理综合看板](docs/assets/board-mega-full.png)
+![7 卡宽画布能源治理综合看板](docs/assets/zh-CN/board-mega-full.png)
 
 | 单卡无损放大灯箱（站点 × 日期热力矩阵） | 受语义门控的占比环图与脱敏溯源 |
 | --- | --- |
-| ![热力矩阵放大灯箱](docs/assets/board-mega-focus-heatmap.png) | ![占比环图与指标合同溯源](docs/assets/board-mega-focus-donut.png) |
+| ![热力矩阵放大灯箱](docs/assets/zh-CN/board-mega-focus-heatmap.png) | ![占比环图与指标合同溯源](docs/assets/zh-CN/board-mega-focus-donut.png) |
 
 ### 实时服务端 RBAC 看板裁剪（受限分析师 · 北区 2 站 + 3 张锁定卡）
-![受限分析师看板裁剪与锁定卡](docs/assets/board-mega-restricted-analyst.png)
+![受限分析师看板裁剪与锁定卡](docs/assets/zh-CN/board-mega-restricted-analyst.png)
 
 ---
 
 ## 系统架构
 
-![ContractBI 系统架构图](docs/assets/architecture.svg)
+![ContractBI 系统架构图](docs/assets/zh-CN/architecture.svg)
 
 | 分层 | 核心职责 | 关键工程机制 |
 | --- | --- | --- |
