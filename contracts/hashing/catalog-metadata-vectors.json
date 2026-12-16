@@ -1,0 +1,268 @@
+{
+  "revision": "E4",
+  "catalogs": [
+    {
+      "schema_version": "openbi/catalog_release/v1",
+      "object_id": "cat1",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual",
+        "parents": []
+      },
+      "release_no": 1,
+      "source_snapshot_id": "snap1",
+      "contract_ids": [
+        "c_used"
+      ],
+      "metrics": [
+        {
+          "metric_id": "m_used",
+          "contract_id": "c_used",
+          "label": "用电量"
+        }
+      ],
+      "dimensions": [
+        {
+          "dimension_id": "d_site",
+          "field": {
+            "table_id": "t_energy",
+            "column_id": "f_site"
+          },
+          "label": "站点",
+          "entity_domain": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "dimension_id": "d_day",
+          "field": {
+            "table_id": "t_energy",
+            "column_id": "f_day"
+          },
+          "label": "日期",
+          "entity_domain": null
+        }
+      ],
+      "relations": [],
+      "status": "published",
+      "approved_by": "owner1",
+      "published_at": "2026-09-30T16:00:00Z",
+      "content_hash": "sha256:0f848f484357e7c7ea71a42f174c927b2d12526d088cd1756c6e8d9295ee364f"
+    },
+    {
+      "schema_version": "openbi/catalog_release/v1",
+      "object_id": "cat1",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual",
+        "parents": []
+      },
+      "release_no": 1,
+      "source_snapshot_id": "snap1",
+      "contract_ids": [
+        "c_used"
+      ],
+      "metrics": [
+        {
+          "metric_id": "m_used",
+          "contract_id": "c_used",
+          "label": "用电总量"
+        }
+      ],
+      "dimensions": [
+        {
+          "dimension_id": "d_site",
+          "field": {
+            "table_id": "t_energy",
+            "column_id": "f_site"
+          },
+          "label": "站点",
+          "entity_domain": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "dimension_id": "d_day",
+          "field": {
+            "table_id": "t_energy",
+            "column_id": "f_day"
+          },
+          "label": "日期",
+          "entity_domain": null
+        }
+      ],
+      "relations": [],
+      "status": "published",
+      "approved_by": "owner1",
+      "published_at": "2026-09-30T16:00:00Z",
+      "content_hash": "sha256:b91beb5f159eaf9dc71460ecf9a19e57e3adcc97d9a921670bd7d299492d8e0e"
+    }
+  ],
+  "content_hashes": [
+    "sha256:0f848f484357e7c7ea71a42f174c927b2d12526d088cd1756c6e8d9295ee364f",
+    "sha256:b91beb5f159eaf9dc71460ecf9a19e57e3adcc97d9a921670bd7d299492d8e0e"
+  ],
+  "contract": {
+    "schema_version": "openbi/contract_record/v1",
+    "object_id": "c_used",
+    "workspace_id": "w_demo",
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "manual",
+      "parents": []
+    },
+    "metric_id": "m_used",
+    "revision": 1,
+    "source_snapshot_id": "snap1",
+    "family": "flow",
+    "expression": {
+      "kind": "field",
+      "field": {
+        "table_id": "t_energy",
+        "column_id": "f_used"
+      }
+    },
+    "unit": "kWh",
+    "grain": [
+      "d_site",
+      "d_day"
+    ],
+    "dimension_ops": [
+      {
+        "dimension_id": "d_site",
+        "operators": [
+          "sum"
+        ]
+      },
+      {
+        "dimension_id": "d_day",
+        "operators": [
+          "sum"
+        ]
+      }
+    ],
+    "time": {
+      "dimension_id": "d_day",
+      "rule": "range_sum",
+      "timezone": "Asia/Shanghai"
+    },
+    "null_policy": "propagate",
+    "empty_policy": "null",
+    "confirmation": "confirmed",
+    "evidence": [
+      {
+        "evidence_id": "ev1",
+        "kind": "manual_confirmation",
+        "content_hash": "sha256:f9787c8479a0f9310a0096b57ef27976d546e967f8ad546dbe5f3b66ad7c36cc",
+        "scope": "energy tiny definition",
+        "observed_at": "2026-09-30T16:00:00Z"
+      }
+    ],
+    "guarantee_status": "none"
+  },
+  "dimensions": [
+    {
+      "dimension_id": "d_site",
+      "field": {
+        "table_id": "t_energy",
+        "column_id": "f_site"
+      },
+      "label": "站点",
+      "entity_domain": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "dimension_id": "d_day",
+      "field": {
+        "table_id": "t_energy",
+        "column_id": "f_day"
+      },
+      "label": "日期",
+      "entity_domain": null
+    }
+  ],
+  "field_types": {
+    "t_energy.f_site": "string",
+    "t_energy.f_day": "date",
+    "t_energy.f_used": "decimal",
+    "t_energy.f_meter": "decimal"
+  },
+  "authorized_coverage": {
+    "d_site": [
+      "A",
+      "B",
+      "C"
+    ],
+    "d_day": null
+  },
+  "semantic_signature": "sha256:b686377559311d75ecc09332f39a29bc658ed514a496907abe3e6da0a272f557",
+  "semantic_projection": {
+    "metrics": {
+      "m_used": {
+        "family": "flow",
+        "unit": "kWh",
+        "grain": [
+          "d_site",
+          "d_day"
+        ],
+        "dimension_ops": [
+          {
+            "dimension_id": "d_site",
+            "operators": [
+              "sum"
+            ]
+          },
+          {
+            "dimension_id": "d_day",
+            "operators": [
+              "sum"
+            ]
+          }
+        ],
+        "time": {
+          "dimension_id": "d_day",
+          "rule": "range_sum",
+          "timezone": "Asia/Shanghai"
+        },
+        "null_policy": "propagate",
+        "empty_policy": "null",
+        "expression": {
+          "kind": "field",
+          "logical_type": "decimal"
+        }
+      }
+    },
+    "dimensions": {
+      "d_site": {
+        "logical_type": "string",
+        "entity_domain": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "d_day": {
+        "logical_type": "date",
+        "entity_domain": null
+      }
+    },
+    "authorized_coverage": {
+      "d_site": [
+        "A",
+        "B",
+        "C"
+      ],
+      "d_day": null
+    }
+  },
+  "oracle": "Independent stdlib sorted compact UTF-8 JSON and uint64 length framing; literal semantic projection excludes both dimension labels and catalog metric names."
+}

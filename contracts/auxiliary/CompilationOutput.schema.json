@@ -1,0 +1,540 @@
+{
+  "$defs": {
+    "BooleanParam": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "boolean",
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "title": "BooleanParam",
+      "type": "object"
+    },
+    "BoundParameter": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "user",
+            "policy",
+            "system"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "value": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/StringParam"
+            },
+            {
+              "$ref": "#/$defs/IntegerParam"
+            },
+            {
+              "$ref": "#/$defs/DecimalParam"
+            },
+            {
+              "$ref": "#/$defs/BooleanParam"
+            },
+            {
+              "$ref": "#/$defs/DateParam"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "origin"
+      ],
+      "title": "BoundParameter",
+      "type": "object"
+    },
+    "DateParam": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "date",
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "title": "DateParam",
+      "type": "object"
+    },
+    "DecimalParam": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "decimal",
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "maxLength": 256,
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "title": "DecimalParam",
+      "type": "object"
+    },
+    "ExecutionBundle": {
+      "additionalProperties": false,
+      "properties": {
+        "ast_hash": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Ast Hash",
+          "type": "string"
+        },
+        "authorization_fingerprint": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Authorization Fingerprint",
+          "type": "string"
+        },
+        "connection_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Connection Id",
+          "type": "string"
+        },
+        "dialect": {
+          "const": "duckdb",
+          "title": "Dialect",
+          "type": "string"
+        },
+        "max_bytes": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Max Bytes",
+          "type": "integer"
+        },
+        "max_rows": {
+          "maximum": 1000,
+          "minimum": 1,
+          "title": "Max Rows",
+          "type": "integer"
+        },
+        "object_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Object Id",
+          "type": "string"
+        },
+        "parameters": {
+          "items": {
+            "$ref": "#/$defs/BoundParameter"
+          },
+          "title": "Parameters",
+          "type": "array"
+        },
+        "pins": {
+          "$ref": "#/$defs/VersionPins"
+        },
+        "plan_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "probe_max_rows": {
+          "maximum": 1001,
+          "minimum": 2,
+          "title": "Probe Max Rows",
+          "type": "integer"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "query_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Query Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "openbi/execution_bundle/v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "sql_template": {
+          "title": "Sql Template",
+          "type": "string"
+        },
+        "timeout_ms": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Timeout Ms",
+          "type": "integer"
+        },
+        "workspace_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Workspace Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "object_id",
+        "workspace_id",
+        "provenance",
+        "plan_id",
+        "query_id",
+        "connection_id",
+        "dialect",
+        "sql_template",
+        "parameters",
+        "pins",
+        "authorization_fingerprint",
+        "ast_hash",
+        "timeout_ms",
+        "max_rows",
+        "probe_max_rows",
+        "max_bytes"
+      ],
+      "title": "ExecutionBundle",
+      "type": "object"
+    },
+    "IntegerParam": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "integer",
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "title": "Value",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "title": "IntegerParam",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "origin": {
+          "enum": [
+            "synthetic",
+            "user",
+            "public",
+            "derived"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "parents": {
+          "items": {
+            "not": {
+              "pattern": "[\\r\\n\\u2028\\u2029]"
+            },
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "title": "Parents",
+          "type": "array"
+        },
+        "producer": {
+          "maxLength": 2000,
+          "title": "Producer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "origin",
+        "producer",
+        "parents"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "QueryEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "ast_hash": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Ast Hash",
+          "type": "string"
+        },
+        "contract_ids": {
+          "items": {
+            "not": {
+              "pattern": "[\\r\\n\\u2028\\u2029]"
+            },
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "title": "Contract Ids",
+          "type": "array"
+        },
+        "dialect": {
+          "const": "duckdb",
+          "title": "Dialect",
+          "type": "string"
+        },
+        "explanation_codes": {
+          "items": {
+            "maxLength": 256,
+            "type": "string"
+          },
+          "title": "Explanation Codes",
+          "type": "array"
+        },
+        "metric_ids": {
+          "items": {
+            "not": {
+              "pattern": "[\\r\\n\\u2028\\u2029]"
+            },
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "title": "Metric Ids",
+          "type": "array"
+        },
+        "object_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Object Id",
+          "type": "string"
+        },
+        "parameter_names": {
+          "items": {
+            "not": {
+              "pattern": "[\\r\\n\\u2028\\u2029]"
+            },
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "title": "Parameter Names",
+          "type": "array"
+        },
+        "pins": {
+          "$ref": "#/$defs/VersionPins"
+        },
+        "plan_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "query_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Query Id",
+          "type": "string"
+        },
+        "redacted": {
+          "const": true,
+          "title": "Redacted",
+          "type": "boolean"
+        },
+        "schema_version": {
+          "const": "openbi/query_evidence/v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "sql_template": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sql Template"
+        },
+        "workspace_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Workspace Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "object_id",
+        "workspace_id",
+        "provenance",
+        "query_id",
+        "plan_id",
+        "metric_ids",
+        "contract_ids",
+        "pins",
+        "dialect",
+        "sql_template",
+        "parameter_names",
+        "explanation_codes",
+        "ast_hash",
+        "redacted"
+      ],
+      "title": "QueryEvidence",
+      "type": "object"
+    },
+    "StringParam": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "string",
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "maxLength": 256,
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "title": "StringParam",
+      "type": "object"
+    },
+    "VersionPins": {
+      "additionalProperties": false,
+      "properties": {
+        "catalog_release_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Catalog Release Id",
+          "type": "string"
+        },
+        "compiler_version": {
+          "maxLength": 256,
+          "title": "Compiler Version",
+          "type": "string"
+        },
+        "contract_schema_version": {
+          "const": "1.0.0",
+          "title": "Contract Schema Version",
+          "type": "string"
+        },
+        "policy_version": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Policy Version",
+          "type": "integer"
+        },
+        "renderer_version": {
+          "maxLength": 256,
+          "title": "Renderer Version",
+          "type": "string"
+        },
+        "source_snapshot_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Source Snapshot Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_snapshot_id",
+        "catalog_release_id",
+        "policy_version",
+        "compiler_version",
+        "contract_schema_version",
+        "renderer_version"
+      ],
+      "title": "VersionPins",
+      "type": "object"
+    }
+  },
+  "$id": "urn:openbi:auxiliary:CompilationOutput:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "bundle": {
+      "$ref": "#/$defs/ExecutionBundle"
+    },
+    "evidence": {
+      "$ref": "#/$defs/QueryEvidence"
+    }
+  },
+  "required": [
+    "bundle",
+    "evidence"
+  ],
+  "title": "CompilationOutput",
+  "type": "object"
+}

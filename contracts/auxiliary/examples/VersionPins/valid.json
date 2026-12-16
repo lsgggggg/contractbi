@@ -1,0 +1,8 @@
+{
+  "source_snapshot_id": "snap1",
+  "catalog_release_id": "cat1",
+  "policy_version": 1,
+  "compiler_version": "0.1.0",
+  "contract_schema_version": "1.0.0",
+  "renderer_version": "0.1.0"
+}

@@ -1,0 +1,164 @@
+{
+  "$defs": {
+    "Attribute": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "value": {
+          "maxLength": 2000,
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "value"
+      ],
+      "title": "Attribute",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "origin": {
+          "enum": [
+            "synthetic",
+            "user",
+            "public",
+            "derived"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "parents": {
+          "items": {
+            "not": {
+              "pattern": "[\\r\\n\\u2028\\u2029]"
+            },
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "title": "Parents",
+          "type": "array"
+        },
+        "producer": {
+          "maxLength": 2000,
+          "title": "Producer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "origin",
+        "producer",
+        "parents"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    }
+  },
+  "$id": "urn:openbi:contract:access_context:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "actor_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Actor Id",
+      "type": "string"
+    },
+    "attributes": {
+      "items": {
+        "$ref": "#/$defs/Attribute"
+      },
+      "title": "Attributes",
+      "type": "array"
+    },
+    "auth_version": {
+      "maximum": 9007199254740991,
+      "minimum": 1,
+      "title": "Auth Version",
+      "type": "integer"
+    },
+    "groups": {
+      "items": {
+        "not": {
+          "pattern": "[\\r\\n\\u2028\\u2029]"
+        },
+        "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+        "type": "string"
+      },
+      "title": "Groups",
+      "type": "array"
+    },
+    "identity_mode": {
+      "enum": [
+        "local_owner",
+        "synthetic"
+      ],
+      "title": "Identity Mode",
+      "type": "string"
+    },
+    "object_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Object Id",
+      "type": "string"
+    },
+    "permission_fingerprint": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Permission Fingerprint",
+      "type": "string"
+    },
+    "policy_version": {
+      "maximum": 9007199254740991,
+      "minimum": 1,
+      "title": "Policy Version",
+      "type": "integer"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "schema_version": {
+      "const": "openbi/access_context/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "workspace_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Workspace Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "object_id",
+    "workspace_id",
+    "provenance",
+    "actor_id",
+    "groups",
+    "attributes",
+    "auth_version",
+    "policy_version",
+    "permission_fingerprint",
+    "identity_mode"
+  ],
+  "title": "AccessContext",
+  "type": "object"
+}

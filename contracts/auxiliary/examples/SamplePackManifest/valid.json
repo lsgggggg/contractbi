@@ -1,0 +1,197 @@
+{
+  "schema_version": "openbi/sample_pack/v1",
+  "pack_id": "energy-demo",
+  "pack_version": "0.1.0",
+  "profile": "tiny",
+  "seed": 20261001,
+  "reference_clock": "2026-10-01T00:00:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "files": [
+    {
+      "relative_path": "data-spec/station_day.csv",
+      "sha256": "f9787c8479a0f9310a0096b57ef27976d546e967f8ad546dbe5f3b66ad7c36cc",
+      "table_id": "t_energy",
+      "encoding": "utf-8",
+      "format": "csv"
+    }
+  ],
+  "columns": [
+    {
+      "column_id": "f_site",
+      "physical_name": "station_code",
+      "logical_type": "string",
+      "nullable": false,
+      "table_id": "t_energy",
+      "unit": null
+    },
+    {
+      "column_id": "f_day",
+      "physical_name": "record_day",
+      "logical_type": "date",
+      "nullable": false,
+      "table_id": "t_energy",
+      "unit": null
+    },
+    {
+      "column_id": "f_used",
+      "physical_name": "used_kwh",
+      "logical_type": "decimal",
+      "nullable": true,
+      "table_id": "t_energy",
+      "unit": "kWh"
+    },
+    {
+      "column_id": "f_meter",
+      "physical_name": "meter_kwh",
+      "logical_type": "decimal",
+      "nullable": false,
+      "table_id": "t_energy",
+      "unit": "kWh"
+    }
+  ],
+  "primary_keys": [
+    {
+      "table_id": "t_energy",
+      "column_ids": [
+        "f_site",
+        "f_day"
+      ]
+    }
+  ],
+  "contracts": [
+    {
+      "schema_version": "openbi/contract_record/v1",
+      "object_id": "c_used",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual",
+        "parents": []
+      },
+      "metric_id": "m_used",
+      "revision": 1,
+      "source_snapshot_id": "snap1",
+      "family": "flow",
+      "expression": {
+        "kind": "field",
+        "field": {
+          "table_id": "t_energy",
+          "column_id": "f_used"
+        }
+      },
+      "unit": "kWh",
+      "grain": [
+        "d_site",
+        "d_day"
+      ],
+      "dimension_ops": [
+        {
+          "dimension_id": "d_site",
+          "operators": [
+            "sum"
+          ]
+        },
+        {
+          "dimension_id": "d_day",
+          "operators": [
+            "sum"
+          ]
+        }
+      ],
+      "time": {
+        "dimension_id": "d_day",
+        "rule": "range_sum",
+        "timezone": "Asia/Shanghai"
+      },
+      "null_policy": "propagate",
+      "empty_policy": "null",
+      "confirmation": "confirmed",
+      "evidence": [
+        {
+          "evidence_id": "ev1",
+          "kind": "manual_confirmation",
+          "content_hash": "sha256:f9787c8479a0f9310a0096b57ef27976d546e967f8ad546dbe5f3b66ad7c36cc",
+          "scope": "energy tiny definition",
+          "observed_at": "2026-09-30T16:00:00Z"
+        }
+      ],
+      "guarantee_status": "none"
+    }
+  ],
+  "dimensions": [
+    {
+      "dimension_id": "d_site",
+      "field": {
+        "table_id": "t_energy",
+        "column_id": "f_site"
+      },
+      "label": "站点",
+      "entity_domain": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "dimension_id": "d_day",
+      "field": {
+        "table_id": "t_energy",
+        "column_id": "f_day"
+      },
+      "label": "日期",
+      "entity_domain": null
+    }
+  ],
+  "policy_template": {
+    "schema_version": "openbi/policy_release/v1",
+    "object_id": "pol1",
+    "workspace_id": "w_demo",
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "manual",
+      "parents": []
+    },
+    "version": 1,
+    "default": "deny",
+    "grants": [
+      {
+        "actor_id": "owner1",
+        "actions": [
+          "admin"
+        ],
+        "metric_ids": [],
+        "column_ids": [],
+        "row_filters": []
+      },
+      {
+        "actor_id": "owner1",
+        "actions": [
+          "edit",
+          "query",
+          "read"
+        ],
+        "metric_ids": [
+          "m_used"
+        ],
+        "column_ids": [
+          "f_day",
+          "f_meter",
+          "f_site",
+          "f_used"
+        ],
+        "row_filters": []
+      }
+    ],
+    "denies": [],
+    "synthetic_only": true,
+    "content_hash": "sha256:6a88b4f27ff890f988032dae744d1ac86347426acdd17f369d9666e4ddf2d9bd"
+  },
+  "scenario_refs": [
+    "scenarios/Q04.json"
+  ],
+  "provenance": {
+    "origin": "synthetic",
+    "generator_id": null,
+    "attribution_ref": "attribution/source.json"
+  }
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "dimension_id": "d_depot",
+    "field": {
+      "table_id": "t_parcel",
+      "column_id": "f_depot"
+    },
+    "label": "配送点",
+    "entity_domain": [
+      "X",
+      "Y"
+    ]
+  },
+  {
+    "dimension_id": "d_delivery_date",
+    "field": {
+      "table_id": "t_parcel",
+      "column_id": "f_delivery_date"
+    },
+    "label": "配送日期",
+    "entity_domain": null
+  }
+]

@@ -1,0 +1,87 @@
+{
+  "$defs": {
+    "ProviderSetting": {
+      "additionalProperties": false,
+      "properties": {
+        "auth": {
+          "const": "bearer",
+          "title": "Auth",
+          "type": "string"
+        },
+        "base_url": {
+          "pattern": "^https://[^/@\\s:]+(?::[0-9]+)?(?:/[^#\\s]*)?$",
+          "title": "Base Url",
+          "type": "string"
+        },
+        "model": {
+          "maxLength": 256,
+          "title": "Model",
+          "type": "string"
+        },
+        "provider_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Provider Id",
+          "type": "string"
+        },
+        "secret_ref": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Secret Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider_id",
+        "base_url",
+        "model",
+        "auth",
+        "secret_ref"
+      ],
+      "title": "ProviderSetting",
+      "type": "object"
+    }
+  },
+  "$id": "urn:openbi:auxiliary:ModelSettings:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "max_attempts": {
+      "maximum": 9007199254740991,
+      "minimum": 1,
+      "title": "Max Attempts",
+      "type": "integer"
+    },
+    "max_output_tokens": {
+      "maximum": 9007199254740991,
+      "minimum": 1,
+      "title": "Max Output Tokens",
+      "type": "integer"
+    },
+    "providers": {
+      "items": {
+        "$ref": "#/$defs/ProviderSetting"
+      },
+      "title": "Providers",
+      "type": "array"
+    },
+    "timeout_seconds": {
+      "maximum": 9007199254740991,
+      "minimum": 1,
+      "title": "Timeout Seconds",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "max_attempts",
+    "max_output_tokens",
+    "timeout_seconds",
+    "providers"
+  ],
+  "title": "ModelSettings",
+  "type": "object"
+}

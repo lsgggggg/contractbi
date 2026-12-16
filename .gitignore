@@ -1,0 +1,16 @@
+.venv/
+node_modules/
+web/node_modules/
+web/dist/
+web/undefined/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env*
+!.env.example
+dist/
+coverage/
+*.egg-info/
+test-results/
+playwright-report/
+.DS_Store

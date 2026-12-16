@@ -1,0 +1,143 @@
+{
+  "schema": {
+    "table_id": "t_energy",
+    "columns": [
+      {
+        "column_id": "f_site",
+        "logical_type": "string",
+        "nullable": false
+      },
+      {
+        "column_id": "f_day",
+        "logical_type": "date",
+        "nullable": false
+      },
+      {
+        "column_id": "f_used",
+        "logical_type": "decimal",
+        "nullable": true
+      },
+      {
+        "column_id": "f_meter",
+        "logical_type": "decimal",
+        "nullable": false
+      }
+    ],
+    "primary_key": [
+      "f_site",
+      "f_day"
+    ],
+    "uniqueness": "verified_full"
+  },
+  "rows": [
+    {
+      "f_site": "A",
+      "f_day": "2026-09-27",
+      "f_used": "11.00",
+      "f_meter": "105.00"
+    },
+    {
+      "f_site": "A",
+      "f_day": "2026-09-28",
+      "f_used": "0.00",
+      "f_meter": "110.00"
+    },
+    {
+      "f_site": "A",
+      "f_day": "2026-09-29",
+      "f_used": "13.00",
+      "f_meter": "115.00"
+    },
+    {
+      "f_site": "A",
+      "f_day": "2026-09-30",
+      "f_used": "14.00",
+      "f_meter": "120.00"
+    },
+    {
+      "f_site": "B",
+      "f_day": "2026-09-27",
+      "f_used": "21.00",
+      "f_meter": "205.00"
+    },
+    {
+      "f_site": "B",
+      "f_day": "2026-09-28",
+      "f_used": "22.00",
+      "f_meter": "210.00"
+    },
+    {
+      "f_site": "B",
+      "f_day": "2026-09-29",
+      "f_used": "23.00",
+      "f_meter": "215.00"
+    },
+    {
+      "f_site": "B",
+      "f_day": "2026-09-30",
+      "f_used": "24.00",
+      "f_meter": "220.00"
+    },
+    {
+      "f_site": "C",
+      "f_day": "2026-09-27",
+      "f_used": "31.00",
+      "f_meter": "305.00"
+    },
+    {
+      "f_site": "C",
+      "f_day": "2026-09-28",
+      "f_used": "32.00",
+      "f_meter": "310.00"
+    },
+    {
+      "f_site": "C",
+      "f_day": "2026-09-29",
+      "f_used": null,
+      "f_meter": "315.00"
+    },
+    {
+      "f_site": "C",
+      "f_day": "2026-09-30",
+      "f_used": "34.00",
+      "f_meter": "320.00"
+    }
+  ],
+  "source_content_hash": "sha256:59ec03ec2f396d15b2e025174342ddc13dccd3160c451077b9c88942fb476e9e",
+  "data_revision": "data_59ec03ec2f396d15",
+  "field_types": {
+    "t_energy.f_site": "string",
+    "t_energy.f_day": "date",
+    "t_energy.f_used": "decimal",
+    "t_energy.f_meter": "decimal"
+  },
+  "authorized_coverage": {
+    "d_site": [
+      "A",
+      "B",
+      "C"
+    ],
+    "d_day": null
+  },
+  "raw_contents": [
+    {
+      "artifact_id": "res_energy",
+      "file": "full_graph-station_day.csv",
+      "content_hash": "sha256:01efa94e0c938cf81b3832a37ec564c1893cfd652697cd70a4a2ec6384a8d5b8"
+    },
+    {
+      "artifact_id": "definition1",
+      "file": "full_graph-definition.txt",
+      "content_hash": "sha256:d844090c9e3ffb161a9d147570b5e6922e1cef34a796bc47a2a05f008fb27e77"
+    }
+  ],
+  "literal_oracles": {
+    "sum_2026_09_30": "72.00",
+    "row_count": 12,
+    "missing_used_cells": 1,
+    "true_zero_used_cells": 1
+  },
+  "nature": "synthetic contract graph, not evidence of actual API/model/SQL execution",
+  "ast_hash_basis": "fixed SQL-template bytes in this synthetic graph; actual compiler evidence belongs to query execution",
+  "authorization_basis": "synthetic authorization metadata digest; actual authorization belongs to storage"
+}

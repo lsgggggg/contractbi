@@ -1,0 +1,12 @@
+{
+  "resource_id": "res_energy",
+  "workspace_id": "w_demo",
+  "kind": "duckdb",
+  "canonical_path": "/approved/energy.duckdb",
+  "device_id": "device1",
+  "file_id": "file1",
+  "content_hash": "sha256:f9787c8479a0f9310a0096b57ef27976d546e967f8ad546dbe5f3b66ad7c36cc",
+  "registered_by": "owner1",
+  "registered_at": "2026-09-30T16:00:00Z",
+  "read_only": true
+}

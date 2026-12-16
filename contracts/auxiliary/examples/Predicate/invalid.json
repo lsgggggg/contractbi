@@ -1,0 +1,9 @@
+{
+  "dimension_id": "d_site",
+  "op": "eq",
+  "value": {
+    "type": "string",
+    "value": "A"
+  },
+  "unexpected_field": "must_reject"
+}

@@ -1,0 +1,5 @@
+{
+  "table_id": "t_energy",
+  "column_id": "f_used",
+  "unexpected_field": "must_reject"
+}

@@ -1,0 +1,31 @@
+{
+  "record_id": "exec1",
+  "workspace_id": "w_demo",
+  "record_type": "execution_record",
+  "content_hash": "sha256:f9787c8479a0f9310a0096b57ef27976d546e967f8ad546dbe5f3b66ad7c36cc",
+  "payload": {
+    "execution_id": "exec1",
+    "job_id": "job1",
+    "query_id": "query1",
+    "plan_id": "plan1",
+    "pins": {
+      "source_snapshot_id": "snap1",
+      "catalog_release_id": "cat1",
+      "policy_version": 1,
+      "compiler_version": "0.1.0",
+      "contract_schema_version": "1.0.0",
+      "renderer_version": "0.1.0"
+    },
+    "data_revision": "data1",
+    "authorization_fingerprint": "sha256:f9787c8479a0f9310a0096b57ef27976d546e967f8ad546dbe5f3b66ad7c36cc",
+    "state": "completed",
+    "started_at": "2026-09-30T16:00:00Z",
+    "ended_at": "2026-09-30T16:00:00Z",
+    "result_id": "result1",
+    "error": null,
+    "observed_rows": 1,
+    "materialized_rows": 1,
+    "observed_bytes": 9
+  },
+  "unexpected_field": "must_reject"
+}

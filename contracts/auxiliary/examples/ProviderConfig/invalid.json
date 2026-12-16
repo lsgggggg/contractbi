@@ -1,0 +1,7 @@
+{
+  "provider_id": "provider1",
+  "configured": false,
+  "auth_present": false,
+  "capabilities": [],
+  "unexpected_field": "must_reject"
+}

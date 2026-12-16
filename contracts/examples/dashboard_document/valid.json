@@ -1,0 +1,41 @@
+{
+  "schema_version": "openbi/dashboard_document/v1",
+  "object_id": "dash1",
+  "workspace_id": "w_demo",
+  "provenance": {
+    "origin": "synthetic",
+    "producer": "manual",
+    "parents": []
+  },
+  "title": "用电总量",
+  "catalog_release_id": "cat1",
+  "renderer_version": "0.1.0",
+  "query_ids": [
+    "query1"
+  ],
+  "widgets": [
+    {
+      "widget_id": "widget1",
+      "type": "number",
+      "title": "当日用电",
+      "query_id": "query1",
+      "bindings": [
+        {
+          "role": "value",
+          "field_id": "value"
+        }
+      ],
+      "grid": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 2
+      },
+      "style": {
+        "color_token": "ink",
+        "show_labels": true
+      }
+    }
+  ],
+  "locale": "zh-CN"
+}

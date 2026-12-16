@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">ContractBI System Architecture</title>
+  <desc id="arch-desc">Two-stage governed BI pipeline: explicit metric contract onboarding followed by constrained IR planning, deterministic sqlglot compilation, isolated read-only DuckDB execution, ECharts rendering, and immutable dashboard versioning under workspace-scoped RBAC.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f8f8f5; }
+      .panel { fill: #f1f2ed; stroke: #d9dbd3; stroke-width: 1.2; }
+      .card { fill: #ffffff; stroke: #242522; stroke-width: 1.5; }
+      .card-accent { fill: #ffffff; stroke: #536f80; stroke-width: 1.8; }
+      .card-guard { fill: #f7f2ed; stroke: #916d57; stroke-width: 1.6; }
+      .pillar { fill: #ffffff; stroke: #7c8276; stroke-width: 1.4; stroke-dasharray: 5 3; }
+      .title { font-family: Georgia, "Times New Roman", serif; font-size: 26px; font-weight: 700; fill: #242522; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; fill: #626a59; letter-spacing: 0.4px; }
+      .lane-label { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: #536f80; letter-spacing: 1.2px; }
+      .box-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 14px; font-weight: 700; fill: #242522; }
+      .box-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11.5px; fill: #52564e; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: #536f80; }
+      .tag-text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 600; fill: #916d57; }
+      .arrow { fill: none; stroke: #242522; stroke-width: 1.6; marker-end: url(#head); }
+      .arrow-blue { fill: none; stroke: #536f80; stroke-width: 1.6; stroke-dasharray: 4 3; marker-end: url(#head-blue); }
+      .arrow-guard { fill: none; stroke: #916d57; stroke-width: 1.5; stroke-dasharray: 4 3; marker-end: url(#head-guard); }
+    </style>
+    <marker id="head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#242522"/>
+    </marker>
+    <marker id="head-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#536f80"/>
+    </marker>
+    <marker id="head-guard" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#916d57"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect class="bg" x="0" y="0" width="1200" height="660" rx="6"/>
+
+  <!-- Header -->
+  <text class="title" x="40" y="48">ContractBI Architecture</text>
+  <text class="subtitle" x="40" y="70">Explicit metric contracts · Constrained IR (no LLM-authored production SQL) · Deterministic DuckDB compilation · Workspace RBAC</text>
+  <line x1="40" y1="84" x2="1160" y2="84" stroke="#242522" stroke-width="1.5"/>
+
+  <!-- Lane 1: Onboarding & Semantic Contract Governance -->
+  <rect class="panel" x="40" y="102" width="1120" height="148" rx="4"/>
+  <text class="lane-label" x="58" y="124">STAGE 1 · CONTROLLED DATA ONBOARDING &amp; EXPLICIT METRIC CONTRACTS</text>
+
+  <!-- Box 1.1 -->
+  <rect class="card" x="58" y="138" width="225" height="94" rx="3"/>
+  <rect x="58" y="138" width="225" height="4" fill="#242522"/>
+  <text class="box-title" x="72" y="164">1. Local Data Sources</text>
+  <text class="box-sub" x="72" y="184">CSV / DuckDB under declared</text>
+  <text class="box-sub" x="72" y="200">allowed_resource_roots</text>
+  <text class="mono" x="72" y="220">SHA-256 verified · read-only</text>
+
+  <!-- Box 1.2 -->
+  <rect class="card" x="328" y="138" width="235" height="94" rx="3"/>
+  <rect x="328" y="138" width="235" height="4" fill="#242522"/>
+  <text class="box-title" x="342" y="164">2. Physical Snapshot</text>
+  <text class="box-sub" x="342" y="184">Schema, primary keys, nullability</text>
+  <text class="box-sub" x="342" y="200">and full-scan coverage evidence</text>
+  <text class="mono" x="342" y="220">SourceSnapshot · data_revision</text>
+
+  <!-- Box 1.3 -->
+  <rect class="card-accent" x="608" y="138" width="250" height="94" rx="3"/>
+  <rect x="608" y="138" width="250" height="4" fill="#536f80"/>
+  <text class="box-title" x="622" y="164">3. Metric Contract Review</text>
+  <text class="box-sub" x="622" y="184">Confirm Flow (sum), Stock</text>
+  <text class="box-sub" x="622" y="200">(period_end), Count &amp; null policy</text>
+  <text class="mono" x="622" y="220">Explicit human confirm gate</text>
+
+  <!-- Box 1.4 -->
+  <rect class="card-accent" x="903" y="138" width="239" height="94" rx="3"/>
+  <rect x="903" y="138" width="239" height="4" fill="#536f80"/>
+  <text class="box-title" x="917" y="164">4. Authorized Catalog</text>
+  <text class="box-sub" x="917" y="184">Published immutable catalog</text>
+  <text class="box-sub" x="917" y="200">projected per actor role &amp; scope</text>
+  <text class="mono" x="917" y="220">CatalogRelease · AuthorizedCatalog</text>
+
+  <line class="arrow" x1="283" y1="185" x2="326" y2="185"/>
+  <line class="arrow" x1="563" y1="185" x2="606" y2="185"/>
+  <line class="arrow" x1="858" y1="185" x2="901" y2="185"/>
+
+  <!-- Lane 2: Governed Query & Presentation Pipeline -->
+  <rect class="panel" x="40" y="274" width="1120" height="206" rx="4"/>
+  <text class="lane-label" x="58" y="294">STAGE 2 · DETERMINISTIC QUERY COMPILATION, EXECUTION &amp; IMMUTABLE WORKBENCH</text>
+
+  <!-- Box 2.1 -->
+  <rect class="card" x="58" y="324" width="225" height="140" rx="3"/>
+  <rect x="58" y="324" width="225" height="4" fill="#242522"/>
+  <text class="box-title" x="72" y="350">5. Question Input</text>
+  <text class="box-sub" x="72" y="372">• Structured workbench form</text>
+  <text class="box-sub" x="72" y="390">• Offline showcase presets</text>
+  <text class="box-sub" x="72" y="408">• Optional HTTPS Live LLM</text>
+  <text class="box-sub" x="72" y="424">  (logical IDs only; no data rows)</text>
+  <text class="mono" x="72" y="448">Outputs RequestProposal IR</text>
+
+  <!-- Box 2.2 -->
+  <rect class="card-guard" x="328" y="324" width="235" height="140" rx="3"/>
+  <rect x="328" y="324" width="235" height="4" fill="#916d57"/>
+  <text class="box-title" x="342" y="350">6. Planner &amp; Compiler</text>
+  <text class="box-sub" x="342" y="372">• Rejects illegal aggregations</text>
+  <text class="box-sub" x="342" y="390">• Injects server-side row filters</text>
+  <text class="box-sub" x="342" y="408">• Compiles parameterized SQL</text>
+  <text class="box-sub" x="342" y="424">• sqlglot AST whitelist re-check</text>
+  <text class="tag-text" x="342" y="448">ZERO LLM-AUTHORED SQL</text>
+
+  <!-- Box 2.3 -->
+  <rect class="card" x="608" y="324" width="250" height="140" rx="3"/>
+  <rect x="608" y="324" width="250" height="4" fill="#242522"/>
+  <text class="box-title" x="622" y="350">7. Isolated Execution</text>
+  <text class="box-sub" x="622" y="372">• Spawned read-only DuckDB worker</text>
+  <text class="box-sub" x="622" y="390">• Bounded timeout / rows / memory</text>
+  <text class="box-sub" x="622" y="408">• Exact decimal text preservation</text>
+  <text class="box-sub" x="622" y="424">• Explicit NULL &amp; entity coverage</text>
+  <text class="mono" x="622" y="448">ResultEnvelope · FactSet · SSE</text>
+
+  <!-- Box 2.4 -->
+  <rect class="card-accent" x="903" y="324" width="239" height="140" rx="3"/>
+  <rect x="903" y="324" width="239" height="4" fill="#536f80"/>
+  <text class="box-title" x="917" y="350">8. Governed Workbench</text>
+  <text class="box-sub" x="917" y="372">• ECharts 6.1 vector charts (SVG)</text>
+  <text class="box-sub" x="917" y="390">• Missing gaps never imputed to 0</text>
+  <text class="box-sub" x="917" y="408">• Restyle / edit without re-query</text>
+  <text class="box-sub" x="917" y="424">• Immutable version history (409)</text>
+  <text class="mono" x="917" y="448">DashboardDocument · Versions</text>
+
+  <line class="arrow" x1="283" y1="394" x2="326" y2="394"/>
+  <line class="arrow" x1="563" y1="394" x2="606" y2="394"/>
+  <line class="arrow" x1="858" y1="394" x2="901" y2="394"/>
+
+  <!-- Cross-stage arrow routed cleanly below Stage 2 lane label (zero text overlap) -->
+  <path class="arrow-blue" d="M 1022 232 L 1022 308 L 170 308 L 170 322"/>
+  <path class="arrow-blue" d="M 445 308 L 445 322"/>
+
+  <!-- Bottom Cross-Cutting Security & Evidence Pillars -->
+  <rect class="pillar" x="40" y="502" width="545" height="126" rx="4"/>
+  <text class="lane-label" x="58" y="524" style="fill:#916d57;">SECURITY &amp; WORKSPACE RBAC (DEFAULT = DENY)</text>
+  <text class="box-sub" x="58" y="546">• HttpOnly / SameSite=Strict cookies + CSRF + exact loopback Origin checks</text>
+  <text class="box-sub" x="58" y="566">• Policy enforced pre-execution AND re-checked pre-commit (revoke safe)</text>
+  <text class="box-sub" x="58" y="586">• Local 0700 ownership gate; non-root UID 10001 read-only Docker runtime</text>
+  <text class="box-sub" x="58" y="606">• Explicit Demo mode uses synthetic personas; prod up mounts zero demo routes</text>
+
+  <rect class="pillar" x="615" y="502" width="545" height="126" rx="4"/>
+  <text class="lane-label" x="633" y="524">EVIDENCE, PROVENANCE &amp; BOUNDARY GUARANTEES</text>
+  <text class="box-sub" x="633" y="546">• Every chart binds snapshot_id, catalog_release_id, policy_version &amp; AST hash</text>
+  <text class="box-sub" x="633" y="566">• Source drawer projects metric contracts while hiding physical SQL (redacted)</text>
+  <text class="box-sub" x="633" y="586">• Completeness explicitly tracks missing cells and observed/expected coverage</text>
+  <text class="box-sub" x="633" y="606">• Single Pydantic source → JSON Schema 2020-12 + OpenAPI + TypeScript types</text>
+
+  <!-- Pillar connectors -->
+  <line class="arrow-guard" x1="445" y1="502" x2="445" y2="466"/>
+  <line class="arrow-blue" x1="733" y1="502" x2="733" y2="466"/>
+  <line class="arrow-blue" x1="1022" y1="502" x2="1022" y2="466"/>
+</svg>

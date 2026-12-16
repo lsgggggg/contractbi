@@ -1,0 +1,19 @@
+{
+  "schema_version": "openbi/task_event/v1",
+  "object_id": "event8",
+  "workspace_id": "w_demo",
+  "provenance": {
+    "origin": "synthetic",
+    "producer": "manual",
+    "parents": []
+  },
+  "job_id": "job1",
+  "request_id": "req1",
+  "seq": 8,
+  "stage": "terminal",
+  "kind": "state_changed",
+  "state": "completed",
+  "artifact_ref": "ver1",
+  "error": null,
+  "occurred_at": "2026-09-30T16:00:00Z"
+}

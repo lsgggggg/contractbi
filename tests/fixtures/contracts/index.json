@@ -1,0 +1,716 @@
+[
+  {
+    "name": "ConnectionSpec",
+    "kind": "connection_spec",
+    "valid": "contracts/examples/connection_spec/valid.json",
+    "invalid": "contracts/examples/connection_spec/invalid.json",
+    "schema": "contracts/schemas/connection_spec.json"
+  },
+  {
+    "name": "SourceSnapshot",
+    "kind": "source_snapshot",
+    "valid": "contracts/examples/source_snapshot/valid.json",
+    "invalid": "contracts/examples/source_snapshot/invalid.json",
+    "schema": "contracts/schemas/source_snapshot.json"
+  },
+  {
+    "name": "ContractRecord",
+    "kind": "contract_record",
+    "valid": "contracts/examples/contract_record/valid.json",
+    "invalid": "contracts/examples/contract_record/invalid.json",
+    "schema": "contracts/schemas/contract_record.json"
+  },
+  {
+    "name": "CatalogMetric",
+    "kind": "CatalogMetric",
+    "valid": "contracts/auxiliary/examples/CatalogMetric/valid.json",
+    "invalid": "contracts/auxiliary/examples/CatalogMetric/invalid.json",
+    "schema": "contracts/auxiliary/CatalogMetric.schema.json"
+  },
+  {
+    "name": "CatalogRelease",
+    "kind": "catalog_release",
+    "valid": "contracts/examples/catalog_release/valid.json",
+    "invalid": "contracts/examples/catalog_release/invalid.json",
+    "schema": "contracts/schemas/catalog_release.json"
+  },
+  {
+    "name": "AccessContext",
+    "kind": "access_context",
+    "valid": "contracts/examples/access_context/valid.json",
+    "invalid": "contracts/examples/access_context/invalid.json",
+    "schema": "contracts/schemas/access_context.json"
+  },
+  {
+    "name": "PolicyRelease",
+    "kind": "policy_release",
+    "valid": "contracts/examples/policy_release/valid.json",
+    "invalid": "contracts/examples/policy_release/invalid.json",
+    "schema": "contracts/schemas/policy_release.json"
+  },
+  {
+    "name": "RequestProposal",
+    "kind": "request_proposal",
+    "valid": "contracts/examples/request_proposal/valid.json",
+    "invalid": "contracts/examples/request_proposal/invalid.json",
+    "schema": "contracts/schemas/request_proposal.json"
+  },
+  {
+    "name": "RequestSubmission",
+    "kind": "request_submission",
+    "valid": "contracts/examples/request_submission/valid.json",
+    "invalid": "contracts/examples/request_submission/invalid.json",
+    "schema": "contracts/schemas/request_submission.json"
+  },
+  {
+    "name": "EditProposal",
+    "kind": "edit_proposal",
+    "valid": "contracts/examples/edit_proposal/valid.json",
+    "invalid": "contracts/examples/edit_proposal/invalid.json",
+    "schema": "contracts/schemas/edit_proposal.json"
+  },
+  {
+    "name": "ClarificationSet",
+    "kind": "clarification_set",
+    "valid": "contracts/examples/clarification_set/valid.json",
+    "invalid": "contracts/examples/clarification_set/invalid.json",
+    "schema": "contracts/schemas/clarification_set.json"
+  },
+  {
+    "name": "GovernedPlan",
+    "kind": "governed_plan",
+    "valid": "contracts/examples/governed_plan/valid.json",
+    "invalid": "contracts/examples/governed_plan/invalid.json",
+    "schema": "contracts/schemas/governed_plan.json"
+  },
+  {
+    "name": "QueryIR",
+    "kind": "query_ir",
+    "valid": "contracts/examples/query_ir/valid.json",
+    "invalid": "contracts/examples/query_ir/invalid.json",
+    "schema": "contracts/schemas/query_ir.json"
+  },
+  {
+    "name": "ExecutionBundle",
+    "kind": "execution_bundle",
+    "valid": "contracts/examples/execution_bundle/valid.json",
+    "invalid": "contracts/examples/execution_bundle/invalid.json",
+    "schema": "contracts/schemas/execution_bundle.json"
+  },
+  {
+    "name": "QueryEvidence",
+    "kind": "query_evidence",
+    "valid": "contracts/examples/query_evidence/valid.json",
+    "invalid": "contracts/examples/query_evidence/invalid.json",
+    "schema": "contracts/schemas/query_evidence.json"
+  },
+  {
+    "name": "ResultEnvelope",
+    "kind": "result_envelope",
+    "valid": "contracts/examples/result_envelope/valid.json",
+    "invalid": "contracts/examples/result_envelope/invalid.json",
+    "schema": "contracts/schemas/result_envelope.json"
+  },
+  {
+    "name": "FactSet",
+    "kind": "fact_set",
+    "valid": "contracts/examples/fact_set/valid.json",
+    "invalid": "contracts/examples/fact_set/invalid.json",
+    "schema": "contracts/schemas/fact_set.json"
+  },
+  {
+    "name": "DashboardDocument",
+    "kind": "dashboard_document",
+    "valid": "contracts/examples/dashboard_document/valid.json",
+    "invalid": "contracts/examples/dashboard_document/invalid.json",
+    "schema": "contracts/schemas/dashboard_document.json"
+  },
+  {
+    "name": "DocumentVersion",
+    "kind": "document_version",
+    "valid": "contracts/examples/document_version/valid.json",
+    "invalid": "contracts/examples/document_version/invalid.json",
+    "schema": "contracts/schemas/document_version.json"
+  },
+  {
+    "name": "JobSnapshot",
+    "kind": "job_snapshot",
+    "valid": "contracts/examples/job_snapshot/valid.json",
+    "invalid": "contracts/examples/job_snapshot/invalid.json",
+    "schema": "contracts/schemas/job_snapshot.json"
+  },
+  {
+    "name": "TaskEvent",
+    "kind": "task_event",
+    "valid": "contracts/examples/task_event/valid.json",
+    "invalid": "contracts/examples/task_event/invalid.json",
+    "schema": "contracts/schemas/task_event.json"
+  },
+  {
+    "name": "VersionPins",
+    "kind": "VersionPins",
+    "valid": "contracts/auxiliary/examples/VersionPins/valid.json",
+    "invalid": "contracts/auxiliary/examples/VersionPins/invalid.json",
+    "schema": "contracts/auxiliary/VersionPins.schema.json"
+  },
+  {
+    "name": "FieldRef",
+    "kind": "FieldRef",
+    "valid": "contracts/auxiliary/examples/FieldRef/valid.json",
+    "invalid": "contracts/auxiliary/examples/FieldRef/invalid.json",
+    "schema": "contracts/auxiliary/FieldRef.schema.json"
+  },
+  {
+    "name": "EvidenceRef",
+    "kind": "EvidenceRef",
+    "valid": "contracts/auxiliary/examples/EvidenceRef/valid.json",
+    "invalid": "contracts/auxiliary/examples/EvidenceRef/invalid.json",
+    "schema": "contracts/auxiliary/EvidenceRef.schema.json"
+  },
+  {
+    "name": "ParamValue",
+    "kind": "ParamValue",
+    "valid": "contracts/auxiliary/examples/ParamValue/valid.json",
+    "invalid": "contracts/auxiliary/examples/ParamValue/invalid.json",
+    "schema": "contracts/auxiliary/ParamValue.schema.json"
+  },
+  {
+    "name": "Predicate",
+    "kind": "Predicate",
+    "valid": "contracts/auxiliary/examples/Predicate/valid.json",
+    "invalid": "contracts/auxiliary/examples/Predicate/invalid.json",
+    "schema": "contracts/auxiliary/Predicate.schema.json"
+  },
+  {
+    "name": "TimeWindow",
+    "kind": "TimeWindow",
+    "valid": "contracts/auxiliary/examples/TimeWindow/valid.json",
+    "invalid": "contracts/auxiliary/examples/TimeWindow/invalid.json",
+    "schema": "contracts/auxiliary/TimeWindow.schema.json"
+  },
+  {
+    "name": "ColumnSpec",
+    "kind": "ColumnSpec",
+    "valid": "contracts/auxiliary/examples/ColumnSpec/valid.json",
+    "invalid": "contracts/auxiliary/examples/ColumnSpec/invalid.json",
+    "schema": "contracts/auxiliary/ColumnSpec.schema.json"
+  },
+  {
+    "name": "Completeness",
+    "kind": "Completeness",
+    "valid": "contracts/auxiliary/examples/Completeness/valid.json",
+    "invalid": "contracts/auxiliary/examples/Completeness/invalid.json",
+    "schema": "contracts/auxiliary/Completeness.schema.json"
+  },
+  {
+    "name": "OutputRefs",
+    "kind": "OutputRefs",
+    "valid": "contracts/auxiliary/examples/OutputRefs/valid.json",
+    "invalid": "contracts/auxiliary/examples/OutputRefs/invalid.json",
+    "schema": "contracts/auxiliary/OutputRefs.schema.json"
+  },
+  {
+    "name": "ErrorInfo",
+    "kind": "ErrorInfo",
+    "valid": "contracts/auxiliary/examples/ErrorInfo/valid.json",
+    "invalid": "contracts/auxiliary/examples/ErrorInfo/invalid.json",
+    "schema": "contracts/auxiliary/ErrorInfo.schema.json"
+  },
+  {
+    "name": "BudgetReceipt",
+    "kind": "BudgetReceipt",
+    "valid": "contracts/auxiliary/examples/BudgetReceipt/valid.json",
+    "invalid": "contracts/auxiliary/examples/BudgetReceipt/invalid.json",
+    "schema": "contracts/auxiliary/BudgetReceipt.schema.json"
+  },
+  {
+    "name": "WorkspaceCreateInput",
+    "kind": "WorkspaceCreateInput",
+    "valid": "contracts/auxiliary/examples/WorkspaceCreateInput/valid.json",
+    "invalid": "contracts/auxiliary/examples/WorkspaceCreateInput/invalid.json",
+    "schema": "contracts/auxiliary/WorkspaceCreateInput.schema.json"
+  },
+  {
+    "name": "WorkspaceReceipt",
+    "kind": "WorkspaceReceipt",
+    "valid": "contracts/auxiliary/examples/WorkspaceReceipt/valid.json",
+    "invalid": "contracts/auxiliary/examples/WorkspaceReceipt/invalid.json",
+    "schema": "contracts/auxiliary/WorkspaceReceipt.schema.json"
+  },
+  {
+    "name": "ResourceRegisterInput",
+    "kind": "ResourceRegisterInput",
+    "valid": "contracts/auxiliary/examples/ResourceRegisterInput/valid.json",
+    "invalid": "contracts/auxiliary/examples/ResourceRegisterInput/invalid.json",
+    "schema": "contracts/auxiliary/ResourceRegisterInput.schema.json"
+  },
+  {
+    "name": "ResourceRecord",
+    "kind": "ResourceRecord",
+    "valid": "contracts/auxiliary/examples/ResourceRecord/valid.json",
+    "invalid": "contracts/auxiliary/examples/ResourceRecord/invalid.json",
+    "schema": "contracts/auxiliary/ResourceRecord.schema.json"
+  },
+  {
+    "name": "PublicResource",
+    "kind": "PublicResource",
+    "valid": "contracts/auxiliary/examples/PublicResource/valid.json",
+    "invalid": "contracts/auxiliary/examples/PublicResource/invalid.json",
+    "schema": "contracts/auxiliary/PublicResource.schema.json"
+  },
+  {
+    "name": "CatalogDraft",
+    "kind": "CatalogDraft",
+    "valid": "contracts/auxiliary/examples/CatalogDraft/valid.json",
+    "invalid": "contracts/auxiliary/examples/CatalogDraft/invalid.json",
+    "schema": "contracts/auxiliary/CatalogDraft.schema.json"
+  },
+  {
+    "name": "CatalogApproval",
+    "kind": "CatalogApproval",
+    "valid": "contracts/auxiliary/examples/CatalogApproval/valid.json",
+    "invalid": "contracts/auxiliary/examples/CatalogApproval/invalid.json",
+    "schema": "contracts/auxiliary/CatalogApproval.schema.json"
+  },
+  {
+    "name": "ConfirmationRecord",
+    "kind": "ConfirmationRecord",
+    "valid": "contracts/auxiliary/examples/ConfirmationRecord/valid.json",
+    "invalid": "contracts/auxiliary/examples/ConfirmationRecord/invalid.json",
+    "schema": "contracts/auxiliary/ConfirmationRecord.schema.json"
+  },
+  {
+    "name": "PublishReceipt",
+    "kind": "PublishReceipt",
+    "valid": "contracts/auxiliary/examples/PublishReceipt/valid.json",
+    "invalid": "contracts/auxiliary/examples/PublishReceipt/invalid.json",
+    "schema": "contracts/auxiliary/PublishReceipt.schema.json"
+  },
+  {
+    "name": "EvidenceRecord",
+    "kind": "EvidenceRecord",
+    "valid": "contracts/auxiliary/examples/EvidenceRecord/valid.json",
+    "invalid": "contracts/auxiliary/examples/EvidenceRecord/invalid.json",
+    "schema": "contracts/auxiliary/EvidenceRecord.schema.json"
+  },
+  {
+    "name": "ConnectionRecord",
+    "kind": "ConnectionRecord",
+    "valid": "contracts/auxiliary/examples/ConnectionRecord/valid.json",
+    "invalid": "contracts/auxiliary/examples/ConnectionRecord/invalid.json",
+    "schema": "contracts/auxiliary/ConnectionRecord.schema.json"
+  },
+  {
+    "name": "ArtifactACL",
+    "kind": "ArtifactACL",
+    "valid": "contracts/auxiliary/examples/ArtifactACL/valid.json",
+    "invalid": "contracts/auxiliary/examples/ArtifactACL/invalid.json",
+    "schema": "contracts/auxiliary/ArtifactACL.schema.json"
+  },
+  {
+    "name": "QueryRecipe",
+    "kind": "QueryRecipe",
+    "valid": "contracts/auxiliary/examples/QueryRecipe/valid.json",
+    "invalid": "contracts/auxiliary/examples/QueryRecipe/invalid.json",
+    "schema": "contracts/auxiliary/QueryRecipe.schema.json"
+  },
+  {
+    "name": "ExecutionRecord",
+    "kind": "ExecutionRecord",
+    "valid": "contracts/auxiliary/examples/ExecutionRecord/valid.json",
+    "invalid": "contracts/auxiliary/examples/ExecutionRecord/invalid.json",
+    "schema": "contracts/auxiliary/ExecutionRecord.schema.json"
+  },
+  {
+    "name": "ModelAttempt",
+    "kind": "ModelAttempt",
+    "valid": "contracts/auxiliary/examples/ModelAttempt/valid.json",
+    "invalid": "contracts/auxiliary/examples/ModelAttempt/invalid.json",
+    "schema": "contracts/auxiliary/ModelAttempt.schema.json"
+  },
+  {
+    "name": "PublicAttempt",
+    "kind": "PublicAttempt",
+    "valid": "contracts/auxiliary/examples/PublicAttempt/valid.json",
+    "invalid": "contracts/auxiliary/examples/PublicAttempt/invalid.json",
+    "schema": "contracts/auxiliary/PublicAttempt.schema.json"
+  },
+  {
+    "name": "LocalSessionInput",
+    "kind": "LocalSessionInput",
+    "valid": "contracts/auxiliary/examples/LocalSessionInput/valid.json",
+    "invalid": "contracts/auxiliary/examples/LocalSessionInput/invalid.json",
+    "schema": "contracts/auxiliary/LocalSessionInput.schema.json"
+  },
+  {
+    "name": "SyntheticSessionInput",
+    "kind": "SyntheticSessionInput",
+    "valid": "contracts/auxiliary/examples/SyntheticSessionInput/valid.json",
+    "invalid": "contracts/auxiliary/examples/SyntheticSessionInput/invalid.json",
+    "schema": "contracts/auxiliary/SyntheticSessionInput.schema.json"
+  },
+  {
+    "name": "SessionView",
+    "kind": "SessionView",
+    "valid": "contracts/auxiliary/examples/SessionView/valid.json",
+    "invalid": "contracts/auxiliary/examples/SessionView/invalid.json",
+    "schema": "contracts/auxiliary/SessionView.schema.json"
+  },
+  {
+    "name": "ClarificationAnswer",
+    "kind": "ClarificationAnswer",
+    "valid": "contracts/auxiliary/examples/ClarificationAnswer/valid.json",
+    "invalid": "contracts/auxiliary/examples/ClarificationAnswer/invalid.json",
+    "schema": "contracts/auxiliary/ClarificationAnswer.schema.json"
+  },
+  {
+    "name": "CancelInput",
+    "kind": "CancelInput",
+    "valid": "contracts/auxiliary/examples/CancelInput/valid.json",
+    "invalid": "contracts/auxiliary/examples/CancelInput/invalid.json",
+    "schema": "contracts/auxiliary/CancelInput.schema.json"
+  },
+  {
+    "name": "PolicyPublishInput",
+    "kind": "PolicyPublishInput",
+    "valid": "contracts/auxiliary/examples/PolicyPublishInput/valid.json",
+    "invalid": "contracts/auxiliary/examples/PolicyPublishInput/invalid.json",
+    "schema": "contracts/auxiliary/PolicyPublishInput.schema.json"
+  },
+  {
+    "name": "PolicyReceipt",
+    "kind": "PolicyReceipt",
+    "valid": "contracts/auxiliary/examples/PolicyReceipt/valid.json",
+    "invalid": "contracts/auxiliary/examples/PolicyReceipt/invalid.json",
+    "schema": "contracts/auxiliary/PolicyReceipt.schema.json"
+  },
+  {
+    "name": "TerminalCommit",
+    "kind": "TerminalCommit",
+    "valid": "contracts/auxiliary/examples/TerminalCommit/valid.json",
+    "invalid": "contracts/auxiliary/examples/TerminalCommit/invalid.json",
+    "schema": "contracts/auxiliary/TerminalCommit.schema.json"
+  },
+  {
+    "name": "CommitReceipt",
+    "kind": "CommitReceipt",
+    "valid": "contracts/auxiliary/examples/CommitReceipt/valid.json",
+    "invalid": "contracts/auxiliary/examples/CommitReceipt/invalid.json",
+    "schema": "contracts/auxiliary/CommitReceipt.schema.json"
+  },
+  {
+    "name": "ServiceResult",
+    "kind": "ServiceResult",
+    "valid": "contracts/auxiliary/examples/ServiceResult/valid.json",
+    "invalid": "contracts/auxiliary/examples/ServiceResult/invalid.json",
+    "schema": "contracts/auxiliary/ServiceResult.schema.json"
+  },
+  {
+    "name": "QuerySettings",
+    "kind": "QuerySettings",
+    "valid": "contracts/auxiliary/examples/QuerySettings/valid.json",
+    "invalid": "contracts/auxiliary/examples/QuerySettings/invalid.json",
+    "schema": "contracts/auxiliary/QuerySettings.schema.json"
+  },
+  {
+    "name": "ImportLimits",
+    "kind": "ImportLimits",
+    "valid": "contracts/auxiliary/examples/ImportLimits/valid.json",
+    "invalid": "contracts/auxiliary/examples/ImportLimits/invalid.json",
+    "schema": "contracts/auxiliary/ImportLimits.schema.json"
+  },
+  {
+    "name": "ProviderSetting",
+    "kind": "ProviderSetting",
+    "valid": "contracts/auxiliary/examples/ProviderSetting/valid.json",
+    "invalid": "contracts/auxiliary/examples/ProviderSetting/invalid.json",
+    "schema": "contracts/auxiliary/ProviderSetting.schema.json"
+  },
+  {
+    "name": "ModelSettings",
+    "kind": "ModelSettings",
+    "valid": "contracts/auxiliary/examples/ModelSettings/valid.json",
+    "invalid": "contracts/auxiliary/examples/ModelSettings/invalid.json",
+    "schema": "contracts/auxiliary/ModelSettings.schema.json"
+  },
+  {
+    "name": "RuntimeSettings",
+    "kind": "RuntimeSettings",
+    "valid": "contracts/auxiliary/examples/RuntimeSettings/valid.json",
+    "invalid": "contracts/auxiliary/examples/RuntimeSettings/invalid.json",
+    "schema": "contracts/auxiliary/RuntimeSettings.schema.json"
+  },
+  {
+    "name": "BuildSettings",
+    "kind": "BuildSettings",
+    "valid": "contracts/auxiliary/examples/BuildSettings/valid.json",
+    "invalid": "contracts/auxiliary/examples/BuildSettings/invalid.json",
+    "schema": "contracts/auxiliary/BuildSettings.schema.json"
+  },
+  {
+    "name": "ProviderConfig",
+    "kind": "ProviderConfig",
+    "valid": "contracts/auxiliary/examples/ProviderConfig/valid.json",
+    "invalid": "contracts/auxiliary/examples/ProviderConfig/invalid.json",
+    "schema": "contracts/auxiliary/ProviderConfig.schema.json"
+  },
+  {
+    "name": "PublicSettings",
+    "kind": "PublicSettings",
+    "valid": "contracts/auxiliary/examples/PublicSettings/valid.json",
+    "invalid": "contracts/auxiliary/examples/PublicSettings/invalid.json",
+    "schema": "contracts/auxiliary/PublicSettings.schema.json"
+  },
+  {
+    "name": "ErrorResponse",
+    "kind": "ErrorResponse",
+    "valid": "contracts/auxiliary/examples/ErrorResponse/valid.json",
+    "invalid": "contracts/auxiliary/examples/ErrorResponse/invalid.json",
+    "schema": "contracts/auxiliary/ErrorResponse.schema.json"
+  },
+  {
+    "name": "ImportReceipt",
+    "kind": "ImportReceipt",
+    "valid": "contracts/auxiliary/examples/ImportReceipt/valid.json",
+    "invalid": "contracts/auxiliary/examples/ImportReceipt/invalid.json",
+    "schema": "contracts/auxiliary/ImportReceipt.schema.json"
+  },
+  {
+    "name": "VersionSummary",
+    "kind": "VersionSummary",
+    "valid": "contracts/auxiliary/examples/VersionSummary/valid.json",
+    "invalid": "contracts/auxiliary/examples/VersionSummary/invalid.json",
+    "schema": "contracts/auxiliary/VersionSummary.schema.json"
+  },
+  {
+    "name": "CursorPage",
+    "kind": "CursorPage",
+    "valid": "contracts/auxiliary/examples/CursorPage/valid.json",
+    "invalid": "contracts/auxiliary/examples/CursorPage/invalid.json",
+    "schema": "contracts/auxiliary/CursorPage.schema.json"
+  },
+  {
+    "name": "CursorPageInput",
+    "kind": "CursorPageInput",
+    "valid": "contracts/auxiliary/examples/CursorPageInput/valid.json",
+    "invalid": "contracts/auxiliary/examples/CursorPageInput/invalid.json",
+    "schema": "contracts/auxiliary/CursorPageInput.schema.json"
+  },
+  {
+    "name": "HealthReport",
+    "kind": "HealthReport",
+    "valid": "contracts/auxiliary/examples/HealthReport/valid.json",
+    "invalid": "contracts/auxiliary/examples/HealthReport/invalid.json",
+    "schema": "contracts/auxiliary/HealthReport.schema.json"
+  },
+  {
+    "name": "PresentationSpec",
+    "kind": "PresentationSpec",
+    "valid": "contracts/auxiliary/examples/PresentationSpec/valid.json",
+    "invalid": "contracts/auxiliary/examples/PresentationSpec/invalid.json",
+    "schema": "contracts/auxiliary/PresentationSpec.schema.json"
+  },
+  {
+    "name": "ConnectionReceipt",
+    "kind": "ConnectionReceipt",
+    "valid": "contracts/auxiliary/examples/ConnectionReceipt/valid.json",
+    "invalid": "contracts/auxiliary/examples/ConnectionReceipt/invalid.json",
+    "schema": "contracts/auxiliary/ConnectionReceipt.schema.json"
+  },
+  {
+    "name": "ImportInput",
+    "kind": "ImportInput",
+    "valid": "contracts/auxiliary/examples/ImportInput/valid.json",
+    "invalid": "contracts/auxiliary/examples/ImportInput/invalid.json",
+    "schema": "contracts/auxiliary/ImportInput.schema.json"
+  },
+  {
+    "name": "CatalogPublishInput",
+    "kind": "CatalogPublishInput",
+    "valid": "contracts/auxiliary/examples/CatalogPublishInput/valid.json",
+    "invalid": "contracts/auxiliary/examples/CatalogPublishInput/invalid.json",
+    "schema": "contracts/auxiliary/CatalogPublishInput.schema.json"
+  },
+  {
+    "name": "SessionCreateInput",
+    "kind": "SessionCreateInput",
+    "valid": "contracts/auxiliary/examples/SessionCreateInput/valid.json",
+    "invalid": "contracts/auxiliary/examples/SessionCreateInput/invalid.json",
+    "schema": "contracts/auxiliary/SessionCreateInput.schema.json"
+  },
+  {
+    "name": "SafeSessionReceipt",
+    "kind": "SafeSessionReceipt",
+    "valid": "contracts/auxiliary/examples/SafeSessionReceipt/valid.json",
+    "invalid": "contracts/auxiliary/examples/SafeSessionReceipt/invalid.json",
+    "schema": "contracts/auxiliary/SafeSessionReceipt.schema.json"
+  },
+  {
+    "name": "AuthorizedCatalog",
+    "kind": "AuthorizedCatalog",
+    "valid": "contracts/auxiliary/examples/AuthorizedCatalog/valid.json",
+    "invalid": "contracts/auxiliary/examples/AuthorizedCatalog/invalid.json",
+    "schema": "contracts/auxiliary/AuthorizedCatalog.schema.json"
+  },
+  {
+    "name": "AuthorizedScope",
+    "kind": "AuthorizedScope",
+    "valid": "contracts/auxiliary/examples/AuthorizedScope/valid.json",
+    "invalid": "contracts/auxiliary/examples/AuthorizedScope/invalid.json",
+    "schema": "contracts/auxiliary/AuthorizedScope.schema.json"
+  },
+  {
+    "name": "PlanningOutput",
+    "kind": "PlanningOutput",
+    "valid": "contracts/auxiliary/examples/PlanningOutput/valid.json",
+    "invalid": "contracts/auxiliary/examples/PlanningOutput/invalid.json",
+    "schema": "contracts/auxiliary/PlanningOutput.schema.json"
+  },
+  {
+    "name": "CompilationOutput",
+    "kind": "CompilationOutput",
+    "valid": "contracts/auxiliary/examples/CompilationOutput/valid.json",
+    "invalid": "contracts/auxiliary/examples/CompilationOutput/invalid.json",
+    "schema": "contracts/auxiliary/CompilationOutput.schema.json"
+  },
+  {
+    "name": "ExecutionOutput",
+    "kind": "ExecutionOutput",
+    "valid": "contracts/auxiliary/examples/ExecutionOutput/valid.json",
+    "invalid": "contracts/auxiliary/examples/ExecutionOutput/invalid.json",
+    "schema": "contracts/auxiliary/ExecutionOutput.schema.json"
+  },
+  {
+    "name": "PlanResult",
+    "kind": "PlanResult",
+    "valid": "contracts/auxiliary/examples/PlanResult/valid.json",
+    "invalid": "contracts/auxiliary/examples/PlanResult/invalid.json",
+    "schema": "contracts/auxiliary/PlanResult.schema.json"
+  },
+  {
+    "name": "CatalogInspectInput",
+    "kind": "CatalogInspectInput",
+    "valid": "contracts/auxiliary/examples/CatalogInspectInput/valid.json",
+    "invalid": "contracts/auxiliary/examples/CatalogInspectInput/invalid.json",
+    "schema": "contracts/auxiliary/CatalogInspectInput.schema.json"
+  },
+  {
+    "name": "CatalogInspectReceipt",
+    "kind": "CatalogInspectReceipt",
+    "valid": "contracts/auxiliary/examples/CatalogInspectReceipt/valid.json",
+    "invalid": "contracts/auxiliary/examples/CatalogInspectReceipt/invalid.json",
+    "schema": "contracts/auxiliary/CatalogInspectReceipt.schema.json"
+  },
+  {
+    "name": "CatalogConfirmationReceipt",
+    "kind": "CatalogConfirmationReceipt",
+    "valid": "contracts/auxiliary/examples/CatalogConfirmationReceipt/valid.json",
+    "invalid": "contracts/auxiliary/examples/CatalogConfirmationReceipt/invalid.json",
+    "schema": "contracts/auxiliary/CatalogConfirmationReceipt.schema.json"
+  },
+  {
+    "name": "RunBindingEntry",
+    "kind": "RunBindingEntry",
+    "valid": "contracts/auxiliary/examples/RunBindingEntry/valid.json",
+    "invalid": "contracts/auxiliary/examples/RunBindingEntry/invalid.json",
+    "schema": "contracts/auxiliary/RunBindingEntry.schema.json"
+  },
+  {
+    "name": "RunBinding",
+    "kind": "RunBinding",
+    "valid": "contracts/auxiliary/examples/RunBinding/valid.json",
+    "invalid": "contracts/auxiliary/examples/RunBinding/invalid.json",
+    "schema": "contracts/auxiliary/RunBinding.schema.json"
+  },
+  {
+    "name": "RefreshRequest",
+    "kind": "RefreshRequest",
+    "valid": "contracts/auxiliary/examples/RefreshRequest/valid.json",
+    "invalid": "contracts/auxiliary/examples/RefreshRequest/invalid.json",
+    "schema": "contracts/auxiliary/RefreshRequest.schema.json"
+  },
+  {
+    "name": "RefreshStatus",
+    "kind": "RefreshStatus",
+    "valid": "contracts/auxiliary/examples/RefreshStatus/valid.json",
+    "invalid": "contracts/auxiliary/examples/RefreshStatus/invalid.json",
+    "schema": "contracts/auxiliary/RefreshStatus.schema.json"
+  },
+  {
+    "name": "DashboardReadView",
+    "kind": "DashboardReadView",
+    "valid": "contracts/auxiliary/examples/DashboardReadView/valid.json",
+    "invalid": "contracts/auxiliary/examples/DashboardReadView/invalid.json",
+    "schema": "contracts/auxiliary/DashboardReadView.schema.json"
+  },
+  {
+    "name": "UpReceipt",
+    "kind": "UpReceipt",
+    "valid": "contracts/auxiliary/examples/UpReceipt/valid.json",
+    "invalid": "contracts/auxiliary/examples/UpReceipt/invalid.json",
+    "schema": "contracts/auxiliary/UpReceipt.schema.json"
+  },
+  {
+    "name": "StopReceipt",
+    "kind": "StopReceipt",
+    "valid": "contracts/auxiliary/examples/StopReceipt/valid.json",
+    "invalid": "contracts/auxiliary/examples/StopReceipt/invalid.json",
+    "schema": "contracts/auxiliary/StopReceipt.schema.json"
+  },
+  {
+    "name": "PreparedInputFile",
+    "kind": "PreparedInputFile",
+    "valid": "contracts/auxiliary/examples/PreparedInputFile/valid.json",
+    "invalid": "contracts/auxiliary/examples/PreparedInputFile/invalid.json",
+    "schema": "contracts/auxiliary/PreparedInputFile.schema.json"
+  },
+  {
+    "name": "ContentArtifact",
+    "kind": "ContentArtifact",
+    "valid": "contracts/auxiliary/examples/ContentArtifact/valid.json",
+    "invalid": "contracts/auxiliary/examples/ContentArtifact/invalid.json",
+    "schema": "contracts/auxiliary/ContentArtifact.schema.json"
+  },
+  {
+    "name": "ArtifactRecord",
+    "kind": "ArtifactRecord",
+    "valid": "contracts/auxiliary/examples/ArtifactRecord/valid.json",
+    "invalid": "contracts/auxiliary/examples/ArtifactRecord/invalid.json",
+    "schema": "contracts/auxiliary/ArtifactRecord.schema.json"
+  },
+  {
+    "name": "SamplePackFile",
+    "kind": "SamplePackFile",
+    "valid": "contracts/auxiliary/examples/SamplePackFile/valid.json",
+    "invalid": "contracts/auxiliary/examples/SamplePackFile/invalid.json",
+    "schema": "contracts/auxiliary/SamplePackFile.schema.json"
+  },
+  {
+    "name": "SamplePackColumn",
+    "kind": "SamplePackColumn",
+    "valid": "contracts/auxiliary/examples/SamplePackColumn/valid.json",
+    "invalid": "contracts/auxiliary/examples/SamplePackColumn/invalid.json",
+    "schema": "contracts/auxiliary/SamplePackColumn.schema.json"
+  },
+  {
+    "name": "SamplePackPrimaryKey",
+    "kind": "SamplePackPrimaryKey",
+    "valid": "contracts/auxiliary/examples/SamplePackPrimaryKey/valid.json",
+    "invalid": "contracts/auxiliary/examples/SamplePackPrimaryKey/invalid.json",
+    "schema": "contracts/auxiliary/SamplePackPrimaryKey.schema.json"
+  },
+  {
+    "name": "SamplePackProvenance",
+    "kind": "SamplePackProvenance",
+    "valid": "contracts/auxiliary/examples/SamplePackProvenance/valid.json",
+    "invalid": "contracts/auxiliary/examples/SamplePackProvenance/invalid.json",
+    "schema": "contracts/auxiliary/SamplePackProvenance.schema.json"
+  },
+  {
+    "name": "SamplePackManifest",
+    "kind": "SamplePackManifest",
+    "valid": "contracts/auxiliary/examples/SamplePackManifest/valid.json",
+    "invalid": "contracts/auxiliary/examples/SamplePackManifest/invalid.json",
+    "schema": "contracts/auxiliary/SamplePackManifest.schema.json"
+  }
+]

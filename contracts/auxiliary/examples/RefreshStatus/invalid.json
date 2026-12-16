@@ -1,0 +1,6 @@
+{
+  "state": "ready",
+  "job_id": "job1",
+  "error": null,
+  "unexpected_field": "must_reject"
+}

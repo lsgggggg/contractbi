@@ -1,0 +1,10 @@
+{
+  "status": "ready",
+  "mode": "offline",
+  "checks": [
+    {
+      "code": "storage",
+      "status": "pass"
+    }
+  ]
+}

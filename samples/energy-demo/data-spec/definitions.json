@@ -1,0 +1,1 @@
+{"coverage":{"d_site":["A","B","C"]},"m_meter_end":"独立表计日末读数，站点间可求和，时间仅 exact_period_end；与 used 差分无关系。","m_rows":"COUNT(*)；缺测仍计行，空集 0。","m_used":"当日新增用电，缺测传播，空集 null。"}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "openbi/policy_release/v1",
+  "object_id": "pol_template",
+  "workspace_id": "w_demo",
+  "provenance": {
+    "origin": "synthetic",
+    "producer": "manual_specification",
+    "parents": []
+  },
+  "version": 1,
+  "default": "deny",
+  "grants": [
+    {
+      "actor_id": "owner1",
+      "actions": [
+        "admin"
+      ],
+      "metric_ids": [],
+      "column_ids": [],
+      "row_filters": []
+    },
+    {
+      "actor_id": "owner1",
+      "actions": [
+        "edit",
+        "query",
+        "read"
+      ],
+      "metric_ids": [
+        "m_parcels",
+        "m_receipts"
+      ],
+      "column_ids": [
+        "f_delivery_date",
+        "f_depot",
+        "f_parcels"
+      ],
+      "row_filters": []
+    }
+  ],
+  "denies": [],
+  "synthetic_only": false,
+  "content_hash": "sha256:b462f774a457a3483f25a6d910d195993b7ff460615d3cdf6918d9696ec8dcb3"
+}

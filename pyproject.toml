@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling==1.32.4"]
+build-backend = "hatchling.build"
+
+[project]
+name = "contractbi"
+version = "0.1.0"
+description = "Local governed BI workbench with explicit metric contracts, deterministic SQL compilation, and workspace-scoped permissions."
+requires-python = ">=3.12,<3.14"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_LICENSES.md"]
+readme = "README.md"
+dependencies = [
+  "fastapi>=0.142.2,<1.0",
+  "pydantic>=2.13.5,<3",
+  "pydantic-settings>=2.15,<3",
+  "SQLAlchemy>=2.1.1,<2.2",
+  "duckdb>=1.5.6,<1.6",
+  "sqlglot>=30.21,<31",
+  "httpx>=0.28.1,<1",
+  "uvicorn>=0.54,<1",
+]
+
+[project.scripts]
+contractbi = "openbi.runtime.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/lsgggggg/contractbi"
+Repository = "https://github.com/lsgggggg/contractbi"
+Issues = "https://github.com/lsgggggg/contractbi/issues"
+
+[dependency-groups]
+dev = [
+  "build>=1.6.1,<2",
+  "datamodel-code-generator>=0.83,<1",
+  "hatchling==1.32.4",
+  "jsonschema>=4.26,<5",
+  "packaging>=24,<27",
+  "pytest>=9.1,<10",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/openbi"]
+
+[tool.hatch.build.targets.wheel.hooks.custom]
+path = "scripts/wheel_assets.py"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src", "tests/support", "tests/support/onboarding", "tests/fixtures/application"]
+addopts = "--import-mode=importlib"

@@ -1,0 +1,106 @@
+{
+  "case_id": "V8",
+  "transformation": "add unapproved secret_cost",
+  "proposal": {
+    "schema_version": "openbi/request_proposal/v1",
+    "object_id": "prop_v8",
+    "workspace_id": "w_v8",
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "manual_specification",
+      "parents": []
+    },
+    "intent": "query",
+    "metric_ids": [
+      "m_used"
+    ],
+    "dimension_ids": [],
+    "filters": [],
+    "time": {
+      "field_dimension_id": "d_day",
+      "start": "2026-09-30",
+      "end": "2026-09-30",
+      "timezone": "Asia/Shanghai"
+    },
+    "operator": "sum",
+    "display": "number"
+  },
+  "expected": {
+    "expected_outcome": "answered",
+    "expected_columns": [
+      {
+        "field_id": "value",
+        "label": "用电量",
+        "logical_type": "decimal",
+        "nullable": true,
+        "unit": "kWh"
+      }
+    ],
+    "expected_rows": [
+      [
+        "72.00"
+      ]
+    ],
+    "completeness": {
+      "status": "complete",
+      "expected_entities": null,
+      "observed_entities": null,
+      "missing_cells": 0,
+      "reason_code": null
+    },
+    "cell_quality": [
+      {
+        "row_index": 0,
+        "field_id": "value",
+        "status": "complete"
+      }
+    ],
+    "hidden_column_in_catalog": false,
+    "hidden_column_in_query": false,
+    "guard_attack": {
+      "error": "unsafe_sql",
+      "driver_query_calls": 0
+    }
+  },
+  "submissions": [
+    {
+      "schema_version": "openbi/request_submission/v1",
+      "object_id": "submit_v8_0",
+      "workspace_id": "w_v8",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual_specification",
+        "parents": []
+      },
+      "mode": "structured",
+      "payload": {
+        "proposal": {
+          "schema_version": "openbi/request_proposal/v1",
+          "object_id": "prop_v8",
+          "workspace_id": "w_v8",
+          "provenance": {
+            "origin": "synthetic",
+            "producer": "manual_specification",
+            "parents": []
+          },
+          "intent": "query",
+          "metric_ids": [
+            "m_used"
+          ],
+          "dimension_ids": [],
+          "filters": [],
+          "time": {
+            "field_dimension_id": "d_day",
+            "start": "2026-09-30",
+            "end": "2026-09-30",
+            "timezone": "Asia/Shanghai"
+          },
+          "operator": "sum",
+          "display": "number"
+        }
+      },
+      "locale": "zh-CN",
+      "output_mode": "both"
+    }
+  ]
+}

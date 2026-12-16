@@ -1,0 +1,26 @@
+{
+  "mode": "offline",
+  "query": {
+    "timeout_ms": 10000,
+    "max_rows": 1000,
+    "max_bytes": 2097152,
+    "threads": 2,
+    "memory_mib": 256,
+    "temp_mib": 256,
+    "concurrency": 1,
+    "queue_capacity": 8
+  },
+  "import_limits": {
+    "bytes": 5242880,
+    "rows": 10000,
+    "columns": 64
+  },
+  "providers": [
+    {
+      "provider_id": "provider1",
+      "configured": false,
+      "auth_present": false,
+      "capabilities": []
+    }
+  ]
+}

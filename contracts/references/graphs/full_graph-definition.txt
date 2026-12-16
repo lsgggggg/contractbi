@@ -1,0 +1,1 @@
+Synthetic energy tiny manual confirmation. used_kwh is an additive daily flow, unit kWh, NULL propagates, empty SUM is NULL. meter_kwh is an independent end-of-day stock and must not be summed across dates. Entity coverage is independently declared as A, B, C in Asia/Shanghai.

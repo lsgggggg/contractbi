@@ -1,0 +1,25 @@
+{
+  "schema_version": "openbi/request_proposal/v1",
+  "object_id": "prop1",
+  "workspace_id": "w_demo",
+  "provenance": {
+    "origin": "synthetic",
+    "producer": "manual",
+    "parents": []
+  },
+  "intent": "query",
+  "metric_ids": [
+    "m_used"
+  ],
+  "dimension_ids": [],
+  "filters": [],
+  "time": {
+    "field_dimension_id": "d_day",
+    "start": "2026-09-30",
+    "end": "2026-09-30",
+    "timezone": "Asia/Shanghai"
+  },
+  "operator": "sum",
+  "display": "number",
+  "title": "当日用电"
+}

@@ -1,0 +1,219 @@
+{
+  "$defs": {
+    "BooleanParam": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "boolean",
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "title": "BooleanParam",
+      "type": "object"
+    },
+    "DateParam": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "date",
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "title": "DateParam",
+      "type": "object"
+    },
+    "DecimalParam": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "decimal",
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "maxLength": 256,
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "title": "DecimalParam",
+      "type": "object"
+    },
+    "EqPredicate": {
+      "additionalProperties": false,
+      "properties": {
+        "dimension_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Dimension Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "eq",
+          "title": "Op",
+          "type": "string"
+        },
+        "value": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/StringParam"
+            },
+            {
+              "$ref": "#/$defs/IntegerParam"
+            },
+            {
+              "$ref": "#/$defs/DecimalParam"
+            },
+            {
+              "$ref": "#/$defs/BooleanParam"
+            },
+            {
+              "$ref": "#/$defs/DateParam"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "dimension_id",
+        "op",
+        "value"
+      ],
+      "title": "EqPredicate",
+      "type": "object"
+    },
+    "InPredicate": {
+      "additionalProperties": false,
+      "properties": {
+        "dimension_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Dimension Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "in",
+          "title": "Op",
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/StringParam"
+              },
+              {
+                "$ref": "#/$defs/IntegerParam"
+              },
+              {
+                "$ref": "#/$defs/DecimalParam"
+              },
+              {
+                "$ref": "#/$defs/BooleanParam"
+              },
+              {
+                "$ref": "#/$defs/DateParam"
+              }
+            ]
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Values",
+          "type": "array"
+        }
+      },
+      "required": [
+        "dimension_id",
+        "op",
+        "values"
+      ],
+      "title": "InPredicate",
+      "type": "object"
+    },
+    "IntegerParam": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "integer",
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "title": "Value",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "title": "IntegerParam",
+      "type": "object"
+    },
+    "StringParam": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "string",
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "maxLength": 256,
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "title": "StringParam",
+      "type": "object"
+    }
+  },
+  "$id": "urn:openbi:auxiliary:Predicate:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/EqPredicate"
+    },
+    {
+      "$ref": "#/$defs/InPredicate"
+    }
+  ]
+}

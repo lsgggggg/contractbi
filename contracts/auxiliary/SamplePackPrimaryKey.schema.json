@@ -1,0 +1,32 @@
+{
+  "$id": "urn:openbi:auxiliary:SamplePackPrimaryKey:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "column_ids": {
+      "items": {
+        "not": {
+          "pattern": "[\\r\\n\\u2028\\u2029]"
+        },
+        "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+        "type": "string"
+      },
+      "title": "Column Ids",
+      "type": "array"
+    },
+    "table_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Table Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "table_id",
+    "column_ids"
+  ],
+  "title": "SamplePackPrimaryKey",
+  "type": "object"
+}

@@ -1,0 +1,8 @@
+{
+  "source_snapshot_id": "snap1",
+  "catalog_draft_id": "draft1",
+  "data_revision": "data1",
+  "manifest_hash": "sha256:f9787c8479a0f9310a0096b57ef27976d546e967f8ad546dbe5f3b66ad7c36cc",
+  "reused": false,
+  "unexpected_field": "must_reject"
+}

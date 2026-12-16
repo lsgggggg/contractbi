@@ -1,0 +1,7 @@
+{
+  "connection_id": "conn1",
+  "location_ref": "res_energy",
+  "source_snapshot_id": "snap1",
+  "read_only": true,
+  "unexpected_field": "must_reject"
+}

@@ -1,0 +1,32 @@
+{
+  "$id": "urn:openbi:auxiliary:ContentArtifact:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Metadata for the existing raw content artifact reference; bytes stored separately.",
+  "properties": {
+    "content_hash": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Content Hash",
+      "type": "string"
+    },
+    "media_type": {
+      "enum": [
+        "text/plain",
+        "application/json",
+        "text/csv",
+        "application/octet-stream"
+      ],
+      "title": "Media Type",
+      "type": "string"
+    }
+  },
+  "required": [
+    "content_hash",
+    "media_type"
+  ],
+  "title": "ContentArtifact",
+  "type": "object"
+}

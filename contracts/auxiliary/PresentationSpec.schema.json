@@ -1,0 +1,44 @@
+{
+  "$id": "urn:openbi:auxiliary:PresentationSpec:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "display": {
+      "enum": [
+        "number",
+        "table",
+        "bar",
+        "line"
+      ],
+      "title": "Display",
+      "type": "string"
+    },
+    "locale": {
+      "enum": [
+        "zh-CN",
+        "en"
+      ],
+      "title": "Locale",
+      "type": "string"
+    },
+    "title": {
+      "anyOf": [
+        {
+          "maxLength": 120,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Title"
+    }
+  },
+  "required": [
+    "display",
+    "title",
+    "locale"
+  ],
+  "title": "PresentationSpec",
+  "type": "object"
+}

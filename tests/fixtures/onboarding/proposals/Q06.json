@@ -1,0 +1,58 @@
+{
+  "scenario_id": "q06",
+  "case_id": "Q06",
+  "actor_id": "owner1",
+  "proposal": {
+    "schema_version": "openbi/request_proposal/v1",
+    "object_id": "prop_q06",
+    "workspace_id": "w_demo",
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "manual_specification",
+      "parents": []
+    },
+    "intent": "query",
+    "metric_ids": [
+      "m_rows"
+    ],
+    "dimension_ids": [],
+    "filters": [],
+    "time": {
+      "field_dimension_id": "d_day",
+      "start": "2026-09-27",
+      "end": "2026-09-30",
+      "timezone": "Asia/Shanghai"
+    },
+    "operator": "count",
+    "display": "number"
+  },
+  "expected_outcome": "answered",
+  "expected_columns": [
+    {
+      "field_id": "value",
+      "label": "记录数",
+      "logical_type": "integer",
+      "nullable": false,
+      "unit": "行"
+    }
+  ],
+  "expected_rows": [
+    [
+      12
+    ]
+  ],
+  "completeness": {
+    "status": "complete",
+    "expected_entities": null,
+    "observed_entities": null,
+    "missing_cells": 0,
+    "reason_code": null
+  },
+  "cell_quality": [
+    {
+      "row_index": 0,
+      "field_id": "value",
+      "status": "complete"
+    }
+  ]
+}

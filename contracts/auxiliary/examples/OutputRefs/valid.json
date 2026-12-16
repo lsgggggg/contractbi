@@ -1,0 +1,10 @@
+{
+  "plan_id": "plan1",
+  "result_ids": [
+    "result1"
+  ],
+  "fact_set_id": "facts1",
+  "document_id": "dash1",
+  "version_id": "ver1",
+  "run_binding_id": "binding1"
+}

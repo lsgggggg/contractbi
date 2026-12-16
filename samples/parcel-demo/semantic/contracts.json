@@ -1,0 +1,115 @@
+[
+  {
+    "schema_version": "openbi/contract_record/v1",
+    "object_id": "c_parcels",
+    "workspace_id": "w_demo",
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "manual_specification",
+      "parents": []
+    },
+    "metric_id": "m_parcels",
+    "revision": 1,
+    "source_snapshot_id": "snap_template",
+    "family": "flow",
+    "expression": {
+      "kind": "field",
+      "field": {
+        "table_id": "t_parcel",
+        "column_id": "f_parcels"
+      }
+    },
+    "unit": "件",
+    "grain": [
+      "d_depot",
+      "d_delivery_date"
+    ],
+    "dimension_ops": [
+      {
+        "dimension_id": "d_depot",
+        "operators": [
+          "sum"
+        ]
+      },
+      {
+        "dimension_id": "d_delivery_date",
+        "operators": [
+          "sum"
+        ]
+      }
+    ],
+    "time": {
+      "dimension_id": "d_delivery_date",
+      "rule": "range_sum",
+      "timezone": "UTC"
+    },
+    "null_policy": "propagate",
+    "empty_policy": "null",
+    "confirmation": "draft",
+    "evidence": [
+      {
+        "evidence_id": "ev_definition",
+        "kind": "definition",
+        "content_hash": "sha256:f6ab9d2315b823a85a728ce687dd0b6c6a34a0a29b4f18d20eff3aca19fc7aac",
+        "scope": "synthetic definitions",
+        "observed_at": "2026-09-30T16:00:00Z"
+      }
+    ],
+    "guarantee_status": "none"
+  },
+  {
+    "schema_version": "openbi/contract_record/v1",
+    "object_id": "c_receipts",
+    "workspace_id": "w_demo",
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "manual_specification",
+      "parents": []
+    },
+    "metric_id": "m_receipts",
+    "revision": 1,
+    "source_snapshot_id": "snap_template",
+    "family": "row_count",
+    "expression": {
+      "kind": "rows",
+      "table_id": "t_parcel"
+    },
+    "unit": "行",
+    "grain": [
+      "d_depot",
+      "d_delivery_date"
+    ],
+    "dimension_ops": [
+      {
+        "dimension_id": "d_depot",
+        "operators": [
+          "count"
+        ]
+      },
+      {
+        "dimension_id": "d_delivery_date",
+        "operators": [
+          "count"
+        ]
+      }
+    ],
+    "time": {
+      "dimension_id": "d_delivery_date",
+      "rule": "row_count",
+      "timezone": "UTC"
+    },
+    "null_policy": "not_applicable",
+    "empty_policy": "zero",
+    "confirmation": "draft",
+    "evidence": [
+      {
+        "evidence_id": "ev_definition",
+        "kind": "definition",
+        "content_hash": "sha256:f6ab9d2315b823a85a728ce687dd0b6c6a34a0a29b4f18d20eff3aca19fc7aac",
+        "scope": "synthetic definitions",
+        "observed_at": "2026-09-30T16:00:00Z"
+      }
+    ],
+    "guarantee_status": "none"
+  }
+]

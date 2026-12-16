@@ -1,0 +1,38 @@
+{
+  "mode": "live",
+  "host": "127.0.0.1",
+  "port": 18080,
+  "data_dir": "/absolute/path/to/private-data",
+  "allowed_resource_roots": [
+    "/absolute/path/to/private-data"
+  ],
+  "query": {
+    "timeout_ms": 10000,
+    "max_rows": 1000,
+    "max_bytes": 2097152,
+    "threads": 2,
+    "memory_mib": 256,
+    "temp_mib": 256,
+    "concurrency": 1,
+    "queue_capacity": 8
+  },
+  "import_limits": {
+    "bytes": 5242880,
+    "rows": 10000,
+    "columns": 64
+  },
+  "model": {
+    "max_attempts": 2,
+    "max_output_tokens": 2048,
+    "timeout_seconds": 60,
+    "providers": [
+      {
+        "provider_id": "primary",
+        "base_url": "https://api.openai.com/v1",
+        "model": "gpt-5.4-mini",
+        "auth": "bearer",
+        "secret_ref": "primary"
+      }
+    ]
+  }
+}

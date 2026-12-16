@@ -1,0 +1,6 @@
+{
+  "metric_id": "m_used",
+  "contract_id": "c_used",
+  "label": "用电量",
+  "unexpected_field": "must_reject"
+}

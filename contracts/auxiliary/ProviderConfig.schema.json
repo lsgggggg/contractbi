@@ -1,0 +1,39 @@
+{
+  "$id": "urn:openbi:auxiliary:ProviderConfig:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "auth_present": {
+      "title": "Auth Present",
+      "type": "boolean"
+    },
+    "capabilities": {
+      "items": {
+        "maxLength": 256,
+        "type": "string"
+      },
+      "title": "Capabilities",
+      "type": "array"
+    },
+    "configured": {
+      "title": "Configured",
+      "type": "boolean"
+    },
+    "provider_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Provider Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "provider_id",
+    "configured",
+    "auth_present",
+    "capabilities"
+  ],
+  "title": "ProviderConfig",
+  "type": "object"
+}

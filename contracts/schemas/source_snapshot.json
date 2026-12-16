@@ -1,0 +1,239 @@
+{
+  "$defs": {
+    "PhysicalColumn": {
+      "additionalProperties": false,
+      "properties": {
+        "column_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Column Id",
+          "type": "string"
+        },
+        "logical_type": {
+          "enum": [
+            "string",
+            "integer",
+            "decimal",
+            "boolean",
+            "date",
+            "datetime"
+          ],
+          "title": "Logical Type",
+          "type": "string"
+        },
+        "nullable": {
+          "title": "Nullable",
+          "type": "boolean"
+        },
+        "physical_name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Physical Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "column_id",
+        "physical_name",
+        "logical_type",
+        "nullable"
+      ],
+      "title": "PhysicalColumn",
+      "type": "object"
+    },
+    "PhysicalTable": {
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "items": {
+            "$ref": "#/$defs/PhysicalColumn"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "physical_name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Physical Name",
+          "type": "string"
+        },
+        "physical_schema": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Physical Schema",
+          "type": "string"
+        },
+        "primary_key": {
+          "items": {
+            "not": {
+              "pattern": "[\\r\\n\\u2028\\u2029]"
+            },
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "title": "Primary Key",
+          "type": "array"
+        },
+        "row_count": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Row Count"
+        },
+        "table_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Table Id",
+          "type": "string"
+        },
+        "uniqueness": {
+          "enum": [
+            "verified_full",
+            "unknown"
+          ],
+          "title": "Uniqueness",
+          "type": "string"
+        }
+      },
+      "required": [
+        "table_id",
+        "physical_schema",
+        "physical_name",
+        "columns",
+        "primary_key",
+        "row_count",
+        "uniqueness"
+      ],
+      "title": "PhysicalTable",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "origin": {
+          "enum": [
+            "synthetic",
+            "user",
+            "public",
+            "derived"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "parents": {
+          "items": {
+            "not": {
+              "pattern": "[\\r\\n\\u2028\\u2029]"
+            },
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "title": "Parents",
+          "type": "array"
+        },
+        "producer": {
+          "maxLength": 2000,
+          "title": "Producer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "origin",
+        "producer",
+        "parents"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    }
+  },
+  "$id": "urn:openbi:contract:source_snapshot:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "captured_at": {
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$",
+      "title": "Captured At",
+      "type": "string"
+    },
+    "connection_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Connection Id",
+      "type": "string"
+    },
+    "content_hash": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Content Hash",
+      "type": "string"
+    },
+    "data_revision": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Data Revision",
+      "type": "string"
+    },
+    "object_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Object Id",
+      "type": "string"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "schema_version": {
+      "const": "openbi/source_snapshot/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "tables": {
+      "items": {
+        "$ref": "#/$defs/PhysicalTable"
+      },
+      "title": "Tables",
+      "type": "array"
+    },
+    "workspace_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Workspace Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "object_id",
+    "workspace_id",
+    "provenance",
+    "connection_id",
+    "data_revision",
+    "captured_at",
+    "content_hash",
+    "tables"
+  ],
+  "title": "SourceSnapshot",
+  "type": "object"
+}

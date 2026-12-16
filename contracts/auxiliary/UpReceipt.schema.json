@@ -1,0 +1,51 @@
+{
+  "$id": "urn:openbi:auxiliary:UpReceipt:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "bootstrap_file_ref": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Bootstrap File Ref",
+      "type": "string"
+    },
+    "instance_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Instance Id",
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "offline",
+        "live"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "pid": {
+      "maximum": 9007199254740991,
+      "minimum": 1,
+      "title": "Pid",
+      "type": "integer"
+    },
+    "url": {
+      "maxLength": 256,
+      "title": "Url",
+      "type": "string"
+    }
+  },
+  "required": [
+    "instance_id",
+    "pid",
+    "url",
+    "mode",
+    "bootstrap_file_ref"
+  ],
+  "title": "UpReceipt",
+  "type": "object"
+}

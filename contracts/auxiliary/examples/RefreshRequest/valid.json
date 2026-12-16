@@ -1,0 +1,7 @@
+{
+  "base_version_id": "ver1",
+  "expected_binding_revision": 1,
+  "target": {
+    "kind": "same_snapshot"
+  }
+}

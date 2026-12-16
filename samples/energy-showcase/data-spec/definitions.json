@@ -1,0 +1,5 @@
+{
+  "m_used": "Daily electricity use. Missing observations propagate through sums.",
+  "m_rows": "Count of usage records, including records with a missing value.",
+  "m_meter_end": "Cumulative meter reading on the exact requested closing date."
+}

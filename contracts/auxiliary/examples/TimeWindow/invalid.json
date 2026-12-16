@@ -1,0 +1,7 @@
+{
+  "field_dimension_id": "d_day",
+  "start": "2026-09-30",
+  "end": "2026-09-30",
+  "timezone": "Asia/Shanghai",
+  "unexpected_field": "must_reject"
+}

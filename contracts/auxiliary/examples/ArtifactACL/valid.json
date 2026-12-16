@@ -1,0 +1,14 @@
+{
+  "workspace_id": "w_demo",
+  "owner_actor_id": "owner1",
+  "readers": [],
+  "required_metric_ids": [
+    "m_used"
+  ],
+  "required_column_ids": [
+    "f_day",
+    "f_site",
+    "f_used"
+  ],
+  "authorization_fingerprint": "sha256:f9787c8479a0f9310a0096b57ef27976d546e967f8ad546dbe5f3b66ad7c36cc"
+}

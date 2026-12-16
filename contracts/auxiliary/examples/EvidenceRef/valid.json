@@ -1,0 +1,7 @@
+{
+  "evidence_id": "ev1",
+  "kind": "manual_confirmation",
+  "content_hash": "sha256:f9787c8479a0f9310a0096b57ef27976d546e967f8ad546dbe5f3b66ad7c36cc",
+  "scope": "energy tiny definition",
+  "observed_at": "2026-09-30T16:00:00Z"
+}

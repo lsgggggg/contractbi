@@ -1,0 +1,81 @@
+{
+  "$id": "urn:openbi:auxiliary:ArtifactACL:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "authorization_fingerprint": {
+      "anyOf": [
+        {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Authorization Fingerprint"
+    },
+    "owner_actor_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Owner Actor Id",
+      "type": "string"
+    },
+    "readers": {
+      "items": {
+        "not": {
+          "pattern": "[\\r\\n\\u2028\\u2029]"
+        },
+        "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+        "type": "string"
+      },
+      "title": "Readers",
+      "type": "array"
+    },
+    "required_column_ids": {
+      "items": {
+        "not": {
+          "pattern": "[\\r\\n\\u2028\\u2029]"
+        },
+        "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+        "type": "string"
+      },
+      "title": "Required Column Ids",
+      "type": "array"
+    },
+    "required_metric_ids": {
+      "items": {
+        "not": {
+          "pattern": "[\\r\\n\\u2028\\u2029]"
+        },
+        "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+        "type": "string"
+      },
+      "title": "Required Metric Ids",
+      "type": "array"
+    },
+    "workspace_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Workspace Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "workspace_id",
+    "owner_actor_id",
+    "readers",
+    "required_metric_ids",
+    "required_column_ids",
+    "authorization_fingerprint"
+  ],
+  "title": "ArtifactACL",
+  "type": "object"
+}

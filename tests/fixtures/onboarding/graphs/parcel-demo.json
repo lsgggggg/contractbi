@@ -1,0 +1,614 @@
+{
+  "connection": {
+    "schema_version": "openbi/connection_spec/v1",
+    "object_id": "conn_fixture",
+    "workspace_id": "w_demo",
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "independent_fixture",
+      "parents": []
+    },
+    "kind": "csv_import",
+    "location_ref": "res_data",
+    "scope": [
+      {
+        "table_id": "t_parcel",
+        "column_ids": [
+          "f_depot",
+          "f_delivery_date",
+          "f_parcels"
+        ]
+      }
+    ],
+    "read_only": true,
+    "sample_limit": 0,
+    "egress": "none"
+  },
+  "snapshot": {
+    "schema_version": "openbi/source_snapshot/v1",
+    "object_id": "snap_fixture",
+    "workspace_id": "w_demo",
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "controlled_import",
+      "parents": [
+        "conn_fixture"
+      ]
+    },
+    "connection_id": "conn_fixture",
+    "data_revision": "data_5b6d75a64225d20d56a0cd078f2000c6cac31dd1",
+    "captured_at": "2026-09-30T16:00:00Z",
+    "content_hash": "sha256:5b6d75a64225d20d56a0cd078f2000c6cac31dd14a66b152e2a05ff4122abd49",
+    "tables": [
+      {
+        "table_id": "t_parcel",
+        "physical_schema": "main",
+        "physical_name": "parcel_receipts",
+        "columns": [
+          {
+            "column_id": "f_depot",
+            "physical_name": "depot_key",
+            "logical_type": "string",
+            "nullable": false
+          },
+          {
+            "column_id": "f_delivery_date",
+            "physical_name": "delivery_date",
+            "logical_type": "date",
+            "nullable": false
+          },
+          {
+            "column_id": "f_parcels",
+            "physical_name": "parcel_units",
+            "logical_type": "integer",
+            "nullable": false
+          }
+        ],
+        "primary_key": [
+          "f_depot",
+          "f_delivery_date"
+        ],
+        "row_count": 4,
+        "uniqueness": "verified_full"
+      }
+    ]
+  },
+  "catalog_draft": {
+    "draft_id": "draft_fixture",
+    "source_snapshot_id": "snap_fixture",
+    "contract_ids": [
+      "c_parcels",
+      "c_receipts"
+    ],
+    "dimensions": [
+      {
+        "dimension_id": "d_depot",
+        "field": {
+          "table_id": "t_parcel",
+          "column_id": "f_depot"
+        },
+        "label": "配送点",
+        "entity_domain": [
+          "X",
+          "Y"
+        ]
+      },
+      {
+        "dimension_id": "d_delivery_date",
+        "field": {
+          "table_id": "t_parcel",
+          "column_id": "f_delivery_date"
+        },
+        "label": "配送日期",
+        "entity_domain": null
+      }
+    ],
+    "content_hash": "sha256:b10203809ccc529d7dde36fb108e9b7c1a6a5be74900240cde8b8662c2499afa",
+    "state": "draft"
+  },
+  "contracts": [
+    {
+      "schema_version": "openbi/contract_record/v1",
+      "object_id": "c_parcels",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual_specification",
+        "parents": []
+      },
+      "metric_id": "m_parcels",
+      "revision": 1,
+      "source_snapshot_id": "snap_fixture",
+      "family": "flow",
+      "expression": {
+        "kind": "field",
+        "field": {
+          "table_id": "t_parcel",
+          "column_id": "f_parcels"
+        }
+      },
+      "unit": "件",
+      "grain": [
+        "d_depot",
+        "d_delivery_date"
+      ],
+      "dimension_ops": [
+        {
+          "dimension_id": "d_depot",
+          "operators": [
+            "sum"
+          ]
+        },
+        {
+          "dimension_id": "d_delivery_date",
+          "operators": [
+            "sum"
+          ]
+        }
+      ],
+      "time": {
+        "dimension_id": "d_delivery_date",
+        "rule": "range_sum",
+        "timezone": "UTC"
+      },
+      "null_policy": "propagate",
+      "empty_policy": "null",
+      "confirmation": "draft",
+      "evidence": [
+        {
+          "evidence_id": "ev_fixture",
+          "kind": "full_scan",
+          "content_hash": "sha256:f84ff13db1fdab6993321416144d9c14ef86c60781417d257d2f8e4c1ef95d04",
+          "scope": "approved source full scan",
+          "observed_at": "2026-09-30T16:00:00Z"
+        },
+        {
+          "evidence_id": "ev_configuration",
+          "kind": "definition",
+          "content_hash": "sha256:160e0092c3978a98781b817e507821231cc0b4b6e6a601c7f0fe6d82512b2220",
+          "scope": "explicit catalog configuration",
+          "observed_at": "2026-09-30T16:00:00Z"
+        }
+      ],
+      "guarantee_status": "none"
+    },
+    {
+      "schema_version": "openbi/contract_record/v1",
+      "object_id": "c_receipts",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual_specification",
+        "parents": []
+      },
+      "metric_id": "m_receipts",
+      "revision": 1,
+      "source_snapshot_id": "snap_fixture",
+      "family": "row_count",
+      "expression": {
+        "kind": "rows",
+        "table_id": "t_parcel"
+      },
+      "unit": "行",
+      "grain": [
+        "d_depot",
+        "d_delivery_date"
+      ],
+      "dimension_ops": [
+        {
+          "dimension_id": "d_depot",
+          "operators": [
+            "count"
+          ]
+        },
+        {
+          "dimension_id": "d_delivery_date",
+          "operators": [
+            "count"
+          ]
+        }
+      ],
+      "time": {
+        "dimension_id": "d_delivery_date",
+        "rule": "row_count",
+        "timezone": "UTC"
+      },
+      "null_policy": "not_applicable",
+      "empty_policy": "zero",
+      "confirmation": "draft",
+      "evidence": [
+        {
+          "evidence_id": "ev_fixture",
+          "kind": "full_scan",
+          "content_hash": "sha256:f84ff13db1fdab6993321416144d9c14ef86c60781417d257d2f8e4c1ef95d04",
+          "scope": "approved source full scan",
+          "observed_at": "2026-09-30T16:00:00Z"
+        },
+        {
+          "evidence_id": "ev_configuration",
+          "kind": "definition",
+          "content_hash": "sha256:160e0092c3978a98781b817e507821231cc0b4b6e6a601c7f0fe6d82512b2220",
+          "scope": "explicit catalog configuration",
+          "observed_at": "2026-09-30T16:00:00Z"
+        }
+      ],
+      "guarantee_status": "none"
+    }
+  ],
+  "confirmation_fixture": {
+    "approval": {
+      "draft_id": "draft_fixture",
+      "draft_hash": "sha256:b10203809ccc529d7dde36fb108e9b7c1a6a5be74900240cde8b8662c2499afa",
+      "contract_ids": [
+        "c_parcels",
+        "c_receipts"
+      ],
+      "evidence_ids": [
+        "ev_fixture",
+        "ev_configuration"
+      ],
+      "decision": "confirm",
+      "note": "核对名称、类型、单位、覆盖与手算定义"
+    },
+    "approved_by": "owner1",
+    "approved_at": "2026-09-30T16:00:00Z"
+  },
+  "policy_fixture": {
+    "schema_version": "openbi/policy_release/v1",
+    "object_id": "pol_template",
+    "workspace_id": "w_demo",
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "manual_specification",
+      "parents": []
+    },
+    "version": 1,
+    "default": "deny",
+    "grants": [
+      {
+        "actor_id": "owner1",
+        "actions": [
+          "admin"
+        ],
+        "metric_ids": [],
+        "column_ids": [],
+        "row_filters": []
+      },
+      {
+        "actor_id": "owner1",
+        "actions": [
+          "edit",
+          "query",
+          "read"
+        ],
+        "metric_ids": [
+          "m_parcels",
+          "m_receipts"
+        ],
+        "column_ids": [
+          "f_delivery_date",
+          "f_depot",
+          "f_parcels"
+        ],
+        "row_filters": []
+      }
+    ],
+    "denies": [],
+    "synthetic_only": false,
+    "content_hash": "sha256:b462f774a457a3483f25a6d910d195993b7ff460615d3cdf6918d9696ec8dcb3"
+  },
+  "publication_result": {
+    "kind": "ok",
+    "value": {
+      "draft_id": "draft_fixture",
+      "catalog_release_id": "cat_1",
+      "source_snapshot_id": "snap_fixture",
+      "policy_version": 1,
+      "active": true
+    }
+  },
+  "repository": "test-only storage substitute",
+  "catalog_release_fixture": {
+    "schema_version": "openbi/catalog_release/v1",
+    "object_id": "cat_1",
+    "workspace_id": "w_demo",
+    "provenance": {
+      "origin": "derived",
+      "producer": "catalog_publish",
+      "parents": []
+    },
+    "release_no": 1,
+    "source_snapshot_id": "snap_fixture",
+    "contract_ids": [
+      "confirmed_1_0",
+      "confirmed_1_1"
+    ],
+    "metrics": [
+      {
+        "metric_id": "m_parcels",
+        "contract_id": "confirmed_1_0",
+        "label": "配送件数"
+      },
+      {
+        "metric_id": "m_receipts",
+        "contract_id": "confirmed_1_1",
+        "label": "记录数"
+      }
+    ],
+    "dimensions": [
+      {
+        "dimension_id": "d_depot",
+        "field": {
+          "table_id": "t_parcel",
+          "column_id": "f_depot"
+        },
+        "label": "配送点",
+        "entity_domain": [
+          "X",
+          "Y"
+        ]
+      },
+      {
+        "dimension_id": "d_delivery_date",
+        "field": {
+          "table_id": "t_parcel",
+          "column_id": "f_delivery_date"
+        },
+        "label": "配送日期",
+        "entity_domain": null
+      }
+    ],
+    "relations": [],
+    "status": "published",
+    "approved_by": "owner1",
+    "published_at": "2026-09-30T16:00:00Z",
+    "content_hash": "sha256:b40e51de5cab4157db1ff29e2f665cc0218957f8681f769f50fb4e2643cee952"
+  },
+  "confirmed_contracts_fixture": [
+    {
+      "schema_version": "openbi/contract_record/v1",
+      "object_id": "confirmed_1_0",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "derived",
+        "producer": "manual_confirmation",
+        "parents": [
+          "c_parcels"
+        ]
+      },
+      "metric_id": "m_parcels",
+      "revision": 2,
+      "source_snapshot_id": "snap_fixture",
+      "family": "flow",
+      "expression": {
+        "kind": "field",
+        "field": {
+          "table_id": "t_parcel",
+          "column_id": "f_parcels"
+        }
+      },
+      "unit": "件",
+      "grain": [
+        "d_depot",
+        "d_delivery_date"
+      ],
+      "dimension_ops": [
+        {
+          "dimension_id": "d_depot",
+          "operators": [
+            "sum"
+          ]
+        },
+        {
+          "dimension_id": "d_delivery_date",
+          "operators": [
+            "sum"
+          ]
+        }
+      ],
+      "time": {
+        "dimension_id": "d_delivery_date",
+        "rule": "range_sum",
+        "timezone": "UTC"
+      },
+      "null_policy": "propagate",
+      "empty_policy": "null",
+      "confirmation": "confirmed",
+      "evidence": [
+        {
+          "evidence_id": "ev_fixture",
+          "kind": "full_scan",
+          "content_hash": "sha256:f84ff13db1fdab6993321416144d9c14ef86c60781417d257d2f8e4c1ef95d04",
+          "scope": "approved source full scan",
+          "observed_at": "2026-09-30T16:00:00Z"
+        },
+        {
+          "evidence_id": "ev_configuration",
+          "kind": "definition",
+          "content_hash": "sha256:160e0092c3978a98781b817e507821231cc0b4b6e6a601c7f0fe6d82512b2220",
+          "scope": "explicit catalog configuration",
+          "observed_at": "2026-09-30T16:00:00Z"
+        }
+      ],
+      "guarantee_status": "none"
+    },
+    {
+      "schema_version": "openbi/contract_record/v1",
+      "object_id": "confirmed_1_1",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "derived",
+        "producer": "manual_confirmation",
+        "parents": [
+          "c_receipts"
+        ]
+      },
+      "metric_id": "m_receipts",
+      "revision": 2,
+      "source_snapshot_id": "snap_fixture",
+      "family": "row_count",
+      "expression": {
+        "kind": "rows",
+        "table_id": "t_parcel"
+      },
+      "unit": "行",
+      "grain": [
+        "d_depot",
+        "d_delivery_date"
+      ],
+      "dimension_ops": [
+        {
+          "dimension_id": "d_depot",
+          "operators": [
+            "count"
+          ]
+        },
+        {
+          "dimension_id": "d_delivery_date",
+          "operators": [
+            "count"
+          ]
+        }
+      ],
+      "time": {
+        "dimension_id": "d_delivery_date",
+        "rule": "row_count",
+        "timezone": "UTC"
+      },
+      "null_policy": "not_applicable",
+      "empty_policy": "zero",
+      "confirmation": "confirmed",
+      "evidence": [
+        {
+          "evidence_id": "ev_fixture",
+          "kind": "full_scan",
+          "content_hash": "sha256:f84ff13db1fdab6993321416144d9c14ef86c60781417d257d2f8e4c1ef95d04",
+          "scope": "approved source full scan",
+          "observed_at": "2026-09-30T16:00:00Z"
+        },
+        {
+          "evidence_id": "ev_configuration",
+          "kind": "definition",
+          "content_hash": "sha256:160e0092c3978a98781b817e507821231cc0b4b6e6a601c7f0fe6d82512b2220",
+          "scope": "explicit catalog configuration",
+          "observed_at": "2026-09-30T16:00:00Z"
+        }
+      ],
+      "guarantee_status": "none"
+    }
+  ],
+  "evidence_fixture": {
+    "record_id": "ev_fixture",
+    "workspace_id": "w_demo",
+    "content_hash": "sha256:9d157dbb2d5fe2141930ceb6f8c8e103622c35916a232bf6c4a522c6af822a6b",
+    "record_type": "evidence_record",
+    "payload": {
+      "evidence_id": "ev_fixture",
+      "kind": "full_scan",
+      "content_hash": "sha256:f84ff13db1fdab6993321416144d9c14ef86c60781417d257d2f8e4c1ef95d04",
+      "scope": "approved source full scan",
+      "observed_at": "2026-09-30T16:00:00Z",
+      "content_artifact_id": "content_fixture",
+      "visibility": "admin"
+    }
+  },
+  "evidence_content": {
+    "declared_domains": {
+      "d_delivery_date": null,
+      "d_depot": [
+        "X",
+        "Y"
+      ]
+    },
+    "declared_units": [
+      [
+        "t_parcel",
+        "f_depot",
+        null
+      ],
+      [
+        "t_parcel",
+        "f_delivery_date",
+        null
+      ],
+      [
+        "t_parcel",
+        "f_parcels",
+        "件"
+      ]
+    ],
+    "observed_unit_values": [],
+    "source_hash": "sha256:5b6d75a64225d20d56a0cd078f2000c6cac31dd14a66b152e2a05ff4122abd49"
+  },
+  "definition_evidence_fixture": {
+    "record_id": "ev_configuration",
+    "workspace_id": "w_demo",
+    "content_hash": "sha256:399ddfc5d1836d3aeb9ba9a9d767e58cb6bd1609a138f907d0b111e0fa56a00b",
+    "record_type": "evidence_record",
+    "payload": {
+      "evidence_id": "ev_configuration",
+      "kind": "definition",
+      "content_hash": "sha256:160e0092c3978a98781b817e507821231cc0b4b6e6a601c7f0fe6d82512b2220",
+      "scope": "explicit catalog configuration",
+      "observed_at": "2026-09-30T16:00:00Z",
+      "content_artifact_id": "content_configuration",
+      "visibility": "admin"
+    }
+  },
+  "catalog_configuration_fixture": {
+    "approved_by": null,
+    "content_hash": "sha256:4accd36d74894e4ab41da58cc10944ddc909f90f8d8c1309113f355b5cde372d",
+    "contract_ids": [
+      "c_parcels",
+      "c_receipts"
+    ],
+    "dimensions": [
+      {
+        "dimension_id": "d_depot",
+        "entity_domain": [
+          "X",
+          "Y"
+        ],
+        "field": {
+          "column_id": "f_depot",
+          "table_id": "t_parcel"
+        },
+        "label": "配送点"
+      },
+      {
+        "dimension_id": "d_delivery_date",
+        "entity_domain": null,
+        "field": {
+          "column_id": "f_delivery_date",
+          "table_id": "t_parcel"
+        },
+        "label": "配送日期"
+      }
+    ],
+    "metrics": [
+      {
+        "contract_id": "c_parcels",
+        "label": "配送件数",
+        "metric_id": "m_parcels"
+      },
+      {
+        "contract_id": "c_receipts",
+        "label": "记录数",
+        "metric_id": "m_receipts"
+      }
+    ],
+    "object_id": "configuration_template",
+    "provenance": {
+      "origin": "synthetic",
+      "parents": [],
+      "producer": "manual_specification"
+    },
+    "published_at": null,
+    "relations": [],
+    "release_no": 1,
+    "schema_version": "openbi/catalog_release/v1",
+    "source_snapshot_id": "snap_fixture",
+    "status": "draft",
+    "workspace_id": "w_demo"
+  }
+}

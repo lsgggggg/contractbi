@@ -1,0 +1,32 @@
+{
+  "$id": "urn:openbi:auxiliary:ImportLimits:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "bytes": {
+      "maximum": 9007199254740991,
+      "minimum": 1,
+      "title": "Bytes",
+      "type": "integer"
+    },
+    "columns": {
+      "maximum": 9007199254740991,
+      "minimum": 1,
+      "title": "Columns",
+      "type": "integer"
+    },
+    "rows": {
+      "maximum": 9007199254740991,
+      "minimum": 1,
+      "title": "Rows",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "bytes",
+    "rows",
+    "columns"
+  ],
+  "title": "ImportLimits",
+  "type": "object"
+}

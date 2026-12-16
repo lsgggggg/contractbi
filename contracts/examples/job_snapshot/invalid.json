@@ -1,0 +1,36 @@
+{
+  "schema_version": "openbi/job_snapshot/v1",
+  "object_id": "job1",
+  "workspace_id": "w_demo",
+  "provenance": {
+    "origin": "synthetic",
+    "producer": "manual",
+    "parents": []
+  },
+  "request_id": "req1",
+  "state": "completed",
+  "outcome": "answered",
+  "mode": "offline_scenario",
+  "output_mode": "both",
+  "outputs": {
+    "plan_id": "plan1",
+    "result_ids": [
+      "result1"
+    ],
+    "fact_set_id": "facts1",
+    "document_id": "dash1",
+    "version_id": "ver1",
+    "run_binding_id": "binding1"
+  },
+  "clarification_id": null,
+  "error": null,
+  "budget": {
+    "attempts_reserved": 0,
+    "attempts_used": 0,
+    "input_tokens": null,
+    "output_tokens": null,
+    "usage_status": "not_called"
+  },
+  "last_seq": 8,
+  "unexpected_field": "must_reject"
+}

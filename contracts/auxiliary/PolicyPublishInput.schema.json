@@ -1,0 +1,421 @@
+{
+  "$defs": {
+    "BooleanParam": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "boolean",
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "title": "BooleanParam",
+      "type": "object"
+    },
+    "DateParam": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "date",
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "title": "DateParam",
+      "type": "object"
+    },
+    "DecimalParam": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "decimal",
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "maxLength": 256,
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "title": "DecimalParam",
+      "type": "object"
+    },
+    "EqPredicate": {
+      "additionalProperties": false,
+      "properties": {
+        "dimension_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Dimension Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "eq",
+          "title": "Op",
+          "type": "string"
+        },
+        "value": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/StringParam"
+            },
+            {
+              "$ref": "#/$defs/IntegerParam"
+            },
+            {
+              "$ref": "#/$defs/DecimalParam"
+            },
+            {
+              "$ref": "#/$defs/BooleanParam"
+            },
+            {
+              "$ref": "#/$defs/DateParam"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "dimension_id",
+        "op",
+        "value"
+      ],
+      "title": "EqPredicate",
+      "type": "object"
+    },
+    "InPredicate": {
+      "additionalProperties": false,
+      "properties": {
+        "dimension_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Dimension Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "in",
+          "title": "Op",
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/StringParam"
+              },
+              {
+                "$ref": "#/$defs/IntegerParam"
+              },
+              {
+                "$ref": "#/$defs/DecimalParam"
+              },
+              {
+                "$ref": "#/$defs/BooleanParam"
+              },
+              {
+                "$ref": "#/$defs/DateParam"
+              }
+            ]
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Values",
+          "type": "array"
+        }
+      },
+      "required": [
+        "dimension_id",
+        "op",
+        "values"
+      ],
+      "title": "InPredicate",
+      "type": "object"
+    },
+    "IntegerParam": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "integer",
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "title": "Value",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "title": "IntegerParam",
+      "type": "object"
+    },
+    "PolicyEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "enum": [
+              "read",
+              "query",
+              "edit",
+              "admin"
+            ],
+            "type": "string"
+          },
+          "title": "Actions",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "actor_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "column_ids": {
+          "items": {
+            "not": {
+              "pattern": "[\\r\\n\\u2028\\u2029]"
+            },
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "title": "Column Ids",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "metric_ids": {
+          "items": {
+            "not": {
+              "pattern": "[\\r\\n\\u2028\\u2029]"
+            },
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "title": "Metric Ids",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "row_filters": {
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/EqPredicate"
+              },
+              {
+                "$ref": "#/$defs/InPredicate"
+              }
+            ]
+          },
+          "title": "Row Filters",
+          "type": "array"
+        }
+      },
+      "required": [
+        "actor_id",
+        "actions",
+        "metric_ids",
+        "column_ids",
+        "row_filters"
+      ],
+      "title": "PolicyEntry",
+      "type": "object"
+    },
+    "PolicyRelease": {
+      "additionalProperties": false,
+      "properties": {
+        "content_hash": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Content Hash",
+          "type": "string"
+        },
+        "default": {
+          "const": "deny",
+          "title": "Default",
+          "type": "string"
+        },
+        "denies": {
+          "items": {
+            "$ref": "#/$defs/PolicyEntry"
+          },
+          "title": "Denies",
+          "type": "array"
+        },
+        "grants": {
+          "items": {
+            "$ref": "#/$defs/PolicyEntry"
+          },
+          "title": "Grants",
+          "type": "array"
+        },
+        "object_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Object Id",
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "schema_version": {
+          "const": "openbi/policy_release/v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "synthetic_only": {
+          "title": "Synthetic Only",
+          "type": "boolean"
+        },
+        "version": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "workspace_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Workspace Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "object_id",
+        "workspace_id",
+        "provenance",
+        "version",
+        "default",
+        "grants",
+        "denies",
+        "synthetic_only",
+        "content_hash"
+      ],
+      "title": "PolicyRelease",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "origin": {
+          "enum": [
+            "synthetic",
+            "user",
+            "public",
+            "derived"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "parents": {
+          "items": {
+            "not": {
+              "pattern": "[\\r\\n\\u2028\\u2029]"
+            },
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "title": "Parents",
+          "type": "array"
+        },
+        "producer": {
+          "maxLength": 2000,
+          "title": "Producer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "origin",
+        "producer",
+        "parents"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "StringParam": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "string",
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "maxLength": 256,
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "title": "StringParam",
+      "type": "object"
+    }
+  },
+  "$id": "urn:openbi:auxiliary:PolicyPublishInput:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "base_policy_version": {
+      "maximum": 9007199254740991,
+      "minimum": 1,
+      "title": "Base Policy Version",
+      "type": "integer"
+    },
+    "policy": {
+      "$ref": "#/$defs/PolicyRelease"
+    }
+  },
+  "required": [
+    "base_policy_version",
+    "policy"
+  ],
+  "title": "PolicyPublishInput",
+  "type": "object"
+}

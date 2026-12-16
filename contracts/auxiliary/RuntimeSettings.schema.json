@@ -1,0 +1,240 @@
+{
+  "$defs": {
+    "ImportLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Bytes",
+          "type": "integer"
+        },
+        "columns": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Columns",
+          "type": "integer"
+        },
+        "rows": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Rows",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "bytes",
+        "rows",
+        "columns"
+      ],
+      "title": "ImportLimits",
+      "type": "object"
+    },
+    "ModelSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "max_attempts": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Max Attempts",
+          "type": "integer"
+        },
+        "max_output_tokens": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Max Output Tokens",
+          "type": "integer"
+        },
+        "providers": {
+          "items": {
+            "$ref": "#/$defs/ProviderSetting"
+          },
+          "title": "Providers",
+          "type": "array"
+        },
+        "timeout_seconds": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Timeout Seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "max_attempts",
+        "max_output_tokens",
+        "timeout_seconds",
+        "providers"
+      ],
+      "title": "ModelSettings",
+      "type": "object"
+    },
+    "ProviderSetting": {
+      "additionalProperties": false,
+      "properties": {
+        "auth": {
+          "const": "bearer",
+          "title": "Auth",
+          "type": "string"
+        },
+        "base_url": {
+          "pattern": "^https://[^/@\\s:]+(?::[0-9]+)?(?:/[^#\\s]*)?$",
+          "title": "Base Url",
+          "type": "string"
+        },
+        "model": {
+          "maxLength": 256,
+          "title": "Model",
+          "type": "string"
+        },
+        "provider_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Provider Id",
+          "type": "string"
+        },
+        "secret_ref": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Secret Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider_id",
+        "base_url",
+        "model",
+        "auth",
+        "secret_ref"
+      ],
+      "title": "ProviderSetting",
+      "type": "object"
+    },
+    "QuerySettings": {
+      "additionalProperties": false,
+      "properties": {
+        "concurrency": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Concurrency",
+          "type": "integer"
+        },
+        "max_bytes": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Max Bytes",
+          "type": "integer"
+        },
+        "max_rows": {
+          "maximum": 1000,
+          "minimum": 1,
+          "title": "Max Rows",
+          "type": "integer"
+        },
+        "memory_mib": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Memory Mib",
+          "type": "integer"
+        },
+        "queue_capacity": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Queue Capacity",
+          "type": "integer"
+        },
+        "temp_mib": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Temp Mib",
+          "type": "integer"
+        },
+        "threads": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Threads",
+          "type": "integer"
+        },
+        "timeout_ms": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Timeout Ms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "timeout_ms",
+        "max_rows",
+        "max_bytes",
+        "threads",
+        "memory_mib",
+        "temp_mib",
+        "concurrency",
+        "queue_capacity"
+      ],
+      "title": "QuerySettings",
+      "type": "object"
+    }
+  },
+  "$id": "urn:openbi:auxiliary:RuntimeSettings:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "allowed_resource_roots": {
+      "items": {
+        "pattern": "^/[^\\x00]*$",
+        "type": "string"
+      },
+      "title": "Allowed Resource Roots",
+      "type": "array"
+    },
+    "data_dir": {
+      "pattern": "^/[^\\x00]*$",
+      "title": "Data Dir",
+      "type": "string"
+    },
+    "host": {
+      "maxLength": 256,
+      "title": "Host",
+      "type": "string"
+    },
+    "import_limits": {
+      "$ref": "#/$defs/ImportLimits"
+    },
+    "mode": {
+      "enum": [
+        "offline",
+        "live"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "model": {
+      "$ref": "#/$defs/ModelSettings"
+    },
+    "port": {
+      "maximum": 65535,
+      "minimum": 1,
+      "title": "Port",
+      "type": "integer"
+    },
+    "query": {
+      "$ref": "#/$defs/QuerySettings"
+    }
+  },
+  "required": [
+    "mode",
+    "host",
+    "port",
+    "data_dir",
+    "allowed_resource_roots",
+    "query",
+    "import_limits",
+    "model"
+  ],
+  "title": "RuntimeSettings",
+  "type": "object"
+}

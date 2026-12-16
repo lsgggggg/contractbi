@@ -1,0 +1,17 @@
+{
+  "seed": 20261001,
+  "reference_clock": "2026-10-01T00:00:00+08:00",
+  "row_counts": {
+    "parcel_receipts": 4
+  },
+  "total_rows": 4,
+  "content_hash": "sha256:b8b81943fcf609e2299e39139883d81eee9afa65d42e9afe3877f6bafd8eda6a",
+  "file_hashes": {
+    "data-spec/parcel_receipts.csv": "b41a6e99b592cc758395920ea659cfab925a20c5667a16cb842f6253f8a37003",
+    "semantic/catalog.json": "97d7dffab4babf6df7fc2f3d11cdcc8070485f2cb31ebc155d6e25c211e950dd"
+  },
+  "source": "manual_specification",
+  "oracle_generated_by_product": false,
+  "catalog_configuration_ref": "semantic/catalog.json",
+  "catalog_configuration_hash": "sha256:c4723e552b7ab0ecdfb15f237ebb4fcf641bf0081b50269aa6a9d2911e31844f"
+}

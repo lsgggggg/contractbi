@@ -1,0 +1,17 @@
+{
+  "schema_version": "openbi/edit_proposal/v1",
+  "object_id": "edit1",
+  "workspace_id": "w_demo",
+  "provenance": {
+    "origin": "synthetic",
+    "producer": "manual",
+    "parents": []
+  },
+  "dashboard_id": "dash1",
+  "base_version_id": "ver1",
+  "target_widget_id": "widget1",
+  "action": {
+    "kind": "switch_table"
+  },
+  "unexpected_field": "must_reject"
+}

@@ -1,0 +1,8 @@
+{
+  "workspace_id": "w_demo",
+  "kind": "synthetic_demo",
+  "owner_actor_id": "owner1",
+  "policy_version": 1,
+  "reused": false,
+  "unexpected_field": "must_reject"
+}

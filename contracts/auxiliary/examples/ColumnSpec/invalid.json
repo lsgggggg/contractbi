@@ -1,0 +1,8 @@
+{
+  "field_id": "value",
+  "label": "用电量",
+  "logical_type": "decimal",
+  "nullable": true,
+  "unit": "kWh",
+  "unexpected_field": "must_reject"
+}

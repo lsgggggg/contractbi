@@ -1,0 +1,175 @@
+{
+  "$defs": {
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "origin": {
+          "enum": [
+            "synthetic",
+            "user",
+            "public",
+            "derived"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "parents": {
+          "items": {
+            "not": {
+              "pattern": "[\\r\\n\\u2028\\u2029]"
+            },
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "title": "Parents",
+          "type": "array"
+        },
+        "producer": {
+          "maxLength": 2000,
+          "title": "Producer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "origin",
+        "producer",
+        "parents"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Restyle": {
+      "additionalProperties": false,
+      "properties": {
+        "color_token": {
+          "enum": [
+            "ink",
+            "slate",
+            "blue"
+          ],
+          "title": "Color Token",
+          "type": "string"
+        },
+        "display": {
+          "enum": [
+            "table",
+            "bar",
+            "line"
+          ],
+          "title": "Display",
+          "type": "string"
+        },
+        "kind": {
+          "const": "restyle",
+          "title": "Kind",
+          "type": "string"
+        },
+        "show_labels": {
+          "title": "Show Labels",
+          "type": "boolean"
+        },
+        "title": {
+          "maxLength": 120,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "Restyle",
+      "type": "object"
+    },
+    "SwitchTable": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "switch_table",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "SwitchTable",
+      "type": "object"
+    }
+  },
+  "$id": "urn:openbi:contract:edit_proposal:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Restyle"
+        },
+        {
+          "$ref": "#/$defs/SwitchTable"
+        }
+      ],
+      "title": "Action"
+    },
+    "base_version_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Base Version Id",
+      "type": "string"
+    },
+    "dashboard_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Dashboard Id",
+      "type": "string"
+    },
+    "object_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Object Id",
+      "type": "string"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "schema_version": {
+      "const": "openbi/edit_proposal/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "target_widget_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Target Widget Id",
+      "type": "string"
+    },
+    "workspace_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Workspace Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "object_id",
+    "workspace_id",
+    "provenance",
+    "dashboard_id",
+    "base_version_id",
+    "target_widget_id",
+    "action"
+  ],
+  "title": "EditProposal",
+  "type": "object"
+}

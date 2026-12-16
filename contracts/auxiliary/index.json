@@ -1,0 +1,417 @@
+{
+  "format_version": 1,
+  "types": [
+    {
+      "type": "VersionPins",
+      "group": "common",
+      "schema_ref": "contracts/auxiliary/VersionPins.schema.json"
+    },
+    {
+      "type": "FieldRef",
+      "group": "common",
+      "schema_ref": "contracts/auxiliary/FieldRef.schema.json"
+    },
+    {
+      "type": "EvidenceRef",
+      "group": "common",
+      "schema_ref": "contracts/auxiliary/EvidenceRef.schema.json"
+    },
+    {
+      "type": "ParamValue",
+      "group": "common",
+      "schema_ref": "contracts/auxiliary/ParamValue.schema.json"
+    },
+    {
+      "type": "Predicate",
+      "group": "common",
+      "schema_ref": "contracts/auxiliary/Predicate.schema.json"
+    },
+    {
+      "type": "TimeWindow",
+      "group": "common",
+      "schema_ref": "contracts/auxiliary/TimeWindow.schema.json"
+    },
+    {
+      "type": "ColumnSpec",
+      "group": "common",
+      "schema_ref": "contracts/auxiliary/ColumnSpec.schema.json"
+    },
+    {
+      "type": "Completeness",
+      "group": "common",
+      "schema_ref": "contracts/auxiliary/Completeness.schema.json"
+    },
+    {
+      "type": "OutputRefs",
+      "group": "common",
+      "schema_ref": "contracts/auxiliary/OutputRefs.schema.json"
+    },
+    {
+      "type": "ErrorInfo",
+      "group": "common",
+      "schema_ref": "contracts/auxiliary/ErrorInfo.schema.json"
+    },
+    {
+      "type": "BudgetReceipt",
+      "group": "common",
+      "schema_ref": "contracts/auxiliary/BudgetReceipt.schema.json"
+    },
+    {
+      "type": "WorkspaceCreateInput",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/WorkspaceCreateInput.schema.json"
+    },
+    {
+      "type": "WorkspaceReceipt",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/WorkspaceReceipt.schema.json"
+    },
+    {
+      "type": "ResourceRegisterInput",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/ResourceRegisterInput.schema.json"
+    },
+    {
+      "type": "ResourceRecord",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/ResourceRecord.schema.json"
+    },
+    {
+      "type": "PublicResource",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/PublicResource.schema.json"
+    },
+    {
+      "type": "CatalogDraft",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/CatalogDraft.schema.json"
+    },
+    {
+      "type": "CatalogApproval",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/CatalogApproval.schema.json"
+    },
+    {
+      "type": "ConfirmationRecord",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/ConfirmationRecord.schema.json"
+    },
+    {
+      "type": "PublishReceipt",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/PublishReceipt.schema.json"
+    },
+    {
+      "type": "EvidenceRecord",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/EvidenceRecord.schema.json"
+    },
+    {
+      "type": "ConnectionRecord",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/ConnectionRecord.schema.json"
+    },
+    {
+      "type": "ArtifactACL",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/ArtifactACL.schema.json"
+    },
+    {
+      "type": "QueryRecipe",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/QueryRecipe.schema.json"
+    },
+    {
+      "type": "ExecutionRecord",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/ExecutionRecord.schema.json"
+    },
+    {
+      "type": "ModelAttempt",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/ModelAttempt.schema.json"
+    },
+    {
+      "type": "PublicAttempt",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/PublicAttempt.schema.json"
+    },
+    {
+      "type": "LocalSessionInput",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/LocalSessionInput.schema.json"
+    },
+    {
+      "type": "SyntheticSessionInput",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/SyntheticSessionInput.schema.json"
+    },
+    {
+      "type": "SessionView",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/SessionView.schema.json"
+    },
+    {
+      "type": "ClarificationAnswer",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/ClarificationAnswer.schema.json"
+    },
+    {
+      "type": "CancelInput",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/CancelInput.schema.json"
+    },
+    {
+      "type": "PolicyPublishInput",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/PolicyPublishInput.schema.json"
+    },
+    {
+      "type": "PolicyReceipt",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/PolicyReceipt.schema.json"
+    },
+    {
+      "type": "ServiceResult",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/ServiceResult.schema.json"
+    },
+    {
+      "type": "PlanResult",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/PlanResult.schema.json"
+    },
+    {
+      "type": "TerminalCommit",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/TerminalCommit.schema.json"
+    },
+    {
+      "type": "CommitReceipt",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/CommitReceipt.schema.json"
+    },
+    {
+      "type": "RuntimeSettings",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/RuntimeSettings.schema.json"
+    },
+    {
+      "type": "ProviderSetting",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/ProviderSetting.schema.json"
+    },
+    {
+      "type": "QuerySettings",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/QuerySettings.schema.json"
+    },
+    {
+      "type": "ImportLimits",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/ImportLimits.schema.json"
+    },
+    {
+      "type": "ModelSettings",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/ModelSettings.schema.json"
+    },
+    {
+      "type": "BuildSettings",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/BuildSettings.schema.json"
+    },
+    {
+      "type": "PublicSettings",
+      "group": "artifact_and_management",
+      "schema_ref": "contracts/auxiliary/PublicSettings.schema.json"
+    },
+    {
+      "type": "ErrorResponse",
+      "group": "http",
+      "schema_ref": "contracts/auxiliary/ErrorResponse.schema.json"
+    },
+    {
+      "type": "ImportReceipt",
+      "group": "http",
+      "schema_ref": "contracts/auxiliary/ImportReceipt.schema.json"
+    },
+    {
+      "type": "VersionSummary",
+      "group": "http",
+      "schema_ref": "contracts/auxiliary/VersionSummary.schema.json"
+    },
+    {
+      "type": "CursorPage",
+      "group": "http",
+      "schema_ref": "contracts/auxiliary/CursorPage.schema.json"
+    },
+    {
+      "type": "CursorPageInput",
+      "group": "http",
+      "schema_ref": "contracts/auxiliary/CursorPageInput.schema.json"
+    },
+    {
+      "type": "HealthReport",
+      "group": "http",
+      "schema_ref": "contracts/auxiliary/HealthReport.schema.json"
+    },
+    {
+      "type": "ProviderConfig",
+      "group": "http",
+      "schema_ref": "contracts/auxiliary/ProviderConfig.schema.json"
+    },
+    {
+      "type": "PresentationSpec",
+      "group": "http",
+      "schema_ref": "contracts/auxiliary/PresentationSpec.schema.json"
+    },
+    {
+      "type": "ConnectionReceipt",
+      "group": "http",
+      "schema_ref": "contracts/auxiliary/ConnectionReceipt.schema.json"
+    },
+    {
+      "type": "ImportInput",
+      "group": "http",
+      "schema_ref": "contracts/auxiliary/ImportInput.schema.json"
+    },
+    {
+      "type": "CatalogPublishInput",
+      "group": "http",
+      "schema_ref": "contracts/auxiliary/CatalogPublishInput.schema.json"
+    },
+    {
+      "type": "SessionCreateInput",
+      "group": "http",
+      "schema_ref": "contracts/auxiliary/SessionCreateInput.schema.json"
+    },
+    {
+      "type": "SafeSessionReceipt",
+      "group": "http",
+      "schema_ref": "contracts/auxiliary/SafeSessionReceipt.schema.json"
+    },
+    {
+      "type": "AuthorizedCatalog",
+      "group": "protocol",
+      "schema_ref": "contracts/auxiliary/AuthorizedCatalog.schema.json"
+    },
+    {
+      "type": "AuthorizedScope",
+      "group": "protocol",
+      "schema_ref": "contracts/auxiliary/AuthorizedScope.schema.json"
+    },
+    {
+      "type": "PlanningOutput",
+      "group": "protocol",
+      "schema_ref": "contracts/auxiliary/PlanningOutput.schema.json"
+    },
+    {
+      "type": "CompilationOutput",
+      "group": "protocol",
+      "schema_ref": "contracts/auxiliary/CompilationOutput.schema.json"
+    },
+    {
+      "type": "ExecutionOutput",
+      "group": "protocol",
+      "schema_ref": "contracts/auxiliary/ExecutionOutput.schema.json"
+    },
+    {
+      "type": "CatalogInspectInput",
+      "group": "protocol",
+      "schema_ref": "contracts/auxiliary/CatalogInspectInput.schema.json"
+    },
+    {
+      "type": "CatalogInspectReceipt",
+      "group": "protocol",
+      "schema_ref": "contracts/auxiliary/CatalogInspectReceipt.schema.json"
+    },
+    {
+      "type": "CatalogConfirmationReceipt",
+      "group": "protocol",
+      "schema_ref": "contracts/auxiliary/CatalogConfirmationReceipt.schema.json"
+    },
+    {
+      "type": "RunBinding",
+      "group": "binding",
+      "schema_ref": "contracts/auxiliary/RunBinding.schema.json"
+    },
+    {
+      "type": "RunBindingEntry",
+      "group": "binding",
+      "schema_ref": "contracts/auxiliary/RunBindingEntry.schema.json"
+    },
+    {
+      "type": "RefreshRequest",
+      "group": "binding",
+      "schema_ref": "contracts/auxiliary/RefreshRequest.schema.json"
+    },
+    {
+      "type": "DashboardReadView",
+      "group": "binding",
+      "schema_ref": "contracts/auxiliary/DashboardReadView.schema.json"
+    },
+    {
+      "type": "RefreshStatus",
+      "group": "binding",
+      "schema_ref": "contracts/auxiliary/RefreshStatus.schema.json"
+    },
+    {
+      "type": "UpReceipt",
+      "group": "tool",
+      "schema_ref": "contracts/auxiliary/UpReceipt.schema.json"
+    },
+    {
+      "type": "StopReceipt",
+      "group": "tool",
+      "schema_ref": "contracts/auxiliary/StopReceipt.schema.json"
+    },
+    {
+      "type": "PreparedInputFile",
+      "group": "tool",
+      "schema_ref": "contracts/auxiliary/PreparedInputFile.schema.json"
+    },
+    {
+      "type": "ArtifactRecord",
+      "group": "persisted_artifact",
+      "schema_ref": "contracts/auxiliary/ArtifactRecord.schema.json"
+    },
+    {
+      "type": "ContentArtifact",
+      "group": "persisted_artifact",
+      "schema_ref": "contracts/auxiliary/ContentArtifact.schema.json"
+    },
+    {
+      "type": "SamplePackFile",
+      "group": "sample_pack",
+      "schema_ref": "contracts/auxiliary/SamplePackFile.schema.json"
+    },
+    {
+      "type": "SamplePackColumn",
+      "group": "sample_pack",
+      "schema_ref": "contracts/auxiliary/SamplePackColumn.schema.json"
+    },
+    {
+      "type": "SamplePackPrimaryKey",
+      "group": "sample_pack",
+      "schema_ref": "contracts/auxiliary/SamplePackPrimaryKey.schema.json"
+    },
+    {
+      "type": "SamplePackProvenance",
+      "group": "sample_pack",
+      "schema_ref": "contracts/auxiliary/SamplePackProvenance.schema.json"
+    },
+    {
+      "type": "SamplePackManifest",
+      "group": "sample_pack",
+      "schema_ref": "contracts/auxiliary/SamplePackManifest.schema.json"
+    },
+    {
+      "type": "CatalogMetric",
+      "group": "catalog",
+      "schema_ref": "contracts/auxiliary/CatalogMetric.schema.json"
+    }
+  ],
+  "type_count": 82,
+  "source": "contracts/models/registry.py"
+}

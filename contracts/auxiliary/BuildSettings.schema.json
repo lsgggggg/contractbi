@@ -1,0 +1,49 @@
+{
+  "$id": "urn:openbi:auxiliary:BuildSettings:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "evidence_dir": {
+      "pattern": "^/[^\\x00]*$",
+      "title": "Evidence Dir",
+      "type": "string"
+    },
+    "node_heap_mib": {
+      "maximum": 9007199254740991,
+      "minimum": 1,
+      "title": "Node Heap Mib",
+      "type": "integer"
+    },
+    "run_dir": {
+      "pattern": "^/[^\\x00]*$",
+      "title": "Run Dir",
+      "type": "string"
+    },
+    "test_workers": {
+      "maximum": 9007199254740991,
+      "minimum": 1,
+      "title": "Test Workers",
+      "type": "integer"
+    },
+    "tool_root": {
+      "pattern": "^/[^\\x00]*$",
+      "title": "Tool Root",
+      "type": "string"
+    },
+    "toolchain_file": {
+      "pattern": "^/[^\\x00]*$",
+      "title": "Toolchain File",
+      "type": "string"
+    }
+  },
+  "required": [
+    "toolchain_file",
+    "tool_root",
+    "run_dir",
+    "evidence_dir",
+    "node_heap_mib",
+    "test_workers"
+  ],
+  "title": "BuildSettings",
+  "type": "object"
+}

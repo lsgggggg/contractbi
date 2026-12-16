@@ -1,0 +1,8 @@
+{
+  "toolchain_file": "/approved/toolchain.json",
+  "tool_root": "/approved/tools",
+  "run_dir": "/approved/run",
+  "evidence_dir": "/approved/evidence",
+  "node_heap_mib": 1024,
+  "test_workers": 1
+}

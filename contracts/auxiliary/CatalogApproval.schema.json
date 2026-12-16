@@ -1,0 +1,65 @@
+{
+  "$id": "urn:openbi:auxiliary:CatalogApproval:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "contract_ids": {
+      "items": {
+        "not": {
+          "pattern": "[\\r\\n\\u2028\\u2029]"
+        },
+        "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+        "type": "string"
+      },
+      "title": "Contract Ids",
+      "type": "array"
+    },
+    "decision": {
+      "const": "confirm",
+      "title": "Decision",
+      "type": "string"
+    },
+    "draft_hash": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Draft Hash",
+      "type": "string"
+    },
+    "draft_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Draft Id",
+      "type": "string"
+    },
+    "evidence_ids": {
+      "items": {
+        "not": {
+          "pattern": "[\\r\\n\\u2028\\u2029]"
+        },
+        "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+        "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "note": {
+      "maxLength": 2000,
+      "title": "Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "draft_id",
+    "draft_hash",
+    "contract_ids",
+    "evidence_ids",
+    "decision",
+    "note"
+  ],
+  "title": "CatalogApproval",
+  "type": "object"
+}

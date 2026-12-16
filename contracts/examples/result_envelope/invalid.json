@@ -1,0 +1,53 @@
+{
+  "schema_version": "openbi/result_envelope/v1",
+  "object_id": "result1",
+  "workspace_id": "w_demo",
+  "provenance": {
+    "origin": "synthetic",
+    "producer": "manual",
+    "parents": []
+  },
+  "execution_id": "exec1",
+  "query_id": "query1",
+  "data_revision": "data1",
+  "pins": {
+    "source_snapshot_id": "snap1",
+    "catalog_release_id": "cat1",
+    "policy_version": 1,
+    "compiler_version": "0.1.0",
+    "contract_schema_version": "1.0.0",
+    "renderer_version": "0.1.0"
+  },
+  "as_of": "2026-09-30T16:00:00Z",
+  "columns": [
+    {
+      "field_id": "value",
+      "label": "用电量",
+      "logical_type": "decimal",
+      "nullable": true,
+      "unit": "kWh"
+    }
+  ],
+  "rows": [
+    [
+      "72.00"
+    ]
+  ],
+  "row_count": 1,
+  "completeness": {
+    "status": "complete",
+    "expected_entities": null,
+    "observed_entities": null,
+    "missing_cells": 0,
+    "reason_code": null
+  },
+  "cell_quality": [
+    {
+      "row_index": 0,
+      "field_id": "value",
+      "status": "complete"
+    }
+  ],
+  "authorization_fingerprint": "sha256:f9787c8479a0f9310a0096b57ef27976d546e967f8ad546dbe5f3b66ad7c36cc",
+  "unexpected_field": "must_reject"
+}

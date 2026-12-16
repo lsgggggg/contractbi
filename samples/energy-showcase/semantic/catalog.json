@@ -1,0 +1,93 @@
+{
+  "schema_version": "openbi/catalog_release/v1",
+  "object_id": "configuration_template",
+  "workspace_id": "w_demo",
+  "provenance": {
+    "origin": "synthetic",
+    "producer": "manual_specification",
+    "parents": []
+  },
+  "release_no": 1,
+  "source_snapshot_id": "snap_template",
+  "contract_ids": [
+    "c_used",
+    "c_rows",
+    "c_meter_end"
+  ],
+  "metrics": [
+    {
+      "metric_id": "m_used",
+      "contract_id": "c_used",
+      "label": "Energy Used"
+    },
+    {
+      "metric_id": "m_rows",
+      "contract_id": "c_rows",
+      "label": "Record Count"
+    },
+    {
+      "metric_id": "m_meter_end",
+      "contract_id": "c_meter_end",
+      "label": "Closing Meter"
+    }
+  ],
+  "dimensions": [
+    {
+      "dimension_id": "d_site",
+      "field": {
+        "table_id": "t_energy",
+        "column_id": "f_site"
+      },
+      "label": "Station",
+      "entity_domain": null
+    },
+    {
+      "dimension_id": "d_day",
+      "field": {
+        "table_id": "t_energy",
+        "column_id": "f_day"
+      },
+      "label": "Date",
+      "entity_domain": null
+    },
+    {
+      "dimension_id": "d_report",
+      "field": {
+        "table_id": "t_energy",
+        "column_id": "f_report"
+      },
+      "label": "Usage Report Status",
+      "entity_domain": null
+    },
+    {
+      "dimension_id": "d_meter_site",
+      "field": {
+        "table_id": "t_meter",
+        "column_id": "f_meter_site"
+      },
+      "label": "Meter Station",
+      "entity_domain": [
+        "North-A",
+        "North-B",
+        "East-C",
+        "East-D",
+        "South-E",
+        "South-F"
+      ]
+    },
+    {
+      "dimension_id": "d_meter_day",
+      "field": {
+        "table_id": "t_meter",
+        "column_id": "f_meter_day"
+      },
+      "label": "Meter Date",
+      "entity_domain": null
+    }
+  ],
+  "relations": [],
+  "status": "draft",
+  "approved_by": null,
+  "published_at": null,
+  "content_hash": "sha256:f2c974032a27fba436e0427b7cb3aa7059261094b0a9dfffcfc97cf77564cf26"
+}

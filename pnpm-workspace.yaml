@@ -1,0 +1,14 @@
+packages:
+  - web
+strictPeerDependencies: true
+pmOnFail: error
+runtimeOnFail: error
+verifyDepsBeforeRun: error
+minimumReleaseAge: 1440
+minimumReleaseAgeStrict: true
+minimumReleaseAgeIgnoreMissingTime: false
+minimumReleaseAgeExclude: []
+strictDepBuilds: true
+allowBuilds:
+  "pnpm@12.8.1": false
+  "fsevents@2.3.3": false

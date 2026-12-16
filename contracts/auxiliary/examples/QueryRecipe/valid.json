@@ -1,0 +1,42 @@
+{
+  "recipe_id": "recipe1",
+  "document_query_id": "query1",
+  "proposal": {
+    "schema_version": "openbi/request_proposal/v1",
+    "object_id": "prop1",
+    "workspace_id": "w_demo",
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "manual",
+      "parents": []
+    },
+    "intent": "query",
+    "metric_ids": [
+      "m_used"
+    ],
+    "dimension_ids": [],
+    "filters": [],
+    "time": {
+      "field_dimension_id": "d_day",
+      "start": "2026-09-30",
+      "end": "2026-09-30",
+      "timezone": "Asia/Shanghai"
+    },
+    "operator": "sum",
+    "display": "number",
+    "title": "当日用电"
+  },
+  "initial_plan_id": "plan1",
+  "initial_pins": {
+    "source_snapshot_id": "snap1",
+    "catalog_release_id": "cat1",
+    "policy_version": 1,
+    "compiler_version": "0.1.0",
+    "contract_schema_version": "1.0.0",
+    "renderer_version": "0.1.0"
+  },
+  "contract_ids": [
+    "c_used"
+  ],
+  "semantic_signature": "sha256:f9787c8479a0f9310a0096b57ef27976d546e967f8ad546dbe5f3b66ad7c36cc"
+}

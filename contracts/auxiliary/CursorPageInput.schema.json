@@ -1,0 +1,23 @@
+{
+  "$id": "urn:openbi:auxiliary:CursorPageInput:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "cursor": {
+      "maxLength": 256,
+      "title": "Cursor",
+      "type": "string"
+    },
+    "limit": {
+      "maximum": 100,
+      "minimum": 1,
+      "title": "Limit",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "limit"
+  ],
+  "title": "CursorPageInput",
+  "type": "object"
+}

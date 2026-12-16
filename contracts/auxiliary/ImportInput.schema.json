@@ -1,0 +1,29 @@
+{
+  "$id": "urn:openbi:auxiliary:ImportInput:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "manifest_ref": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Manifest Ref",
+      "type": "string"
+    },
+    "resource_ref": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Resource Ref",
+      "type": "string"
+    }
+  },
+  "required": [
+    "resource_ref",
+    "manifest_ref"
+  ],
+  "title": "ImportInput",
+  "type": "object"
+}

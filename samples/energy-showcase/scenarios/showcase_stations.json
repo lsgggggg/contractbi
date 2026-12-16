@@ -1,0 +1,39 @@
+{
+  "scenario_id": "showcase_stations",
+  "proposal": {
+    "schema_version": "openbi/request_proposal/v1",
+    "object_id": "prop_showcase_stations",
+    "workspace_id": "w_showcase",
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "energy_showcase",
+      "parents": []
+    },
+    "intent": "query",
+    "metric_ids": [
+      "m_used"
+    ],
+    "dimension_ids": [
+      "d_site"
+    ],
+    "filters": [
+      {
+        "dimension_id": "d_report",
+        "op": "eq",
+        "value": {
+          "type": "string",
+          "value": "reported"
+        }
+      }
+    ],
+    "time": {
+      "field_dimension_id": "d_day",
+      "start": "2026-09-01",
+      "end": "2026-09-30",
+      "timezone": "Asia/Shanghai"
+    },
+    "operator": "sum",
+    "display": "bar",
+    "title": "Reported energy use by station"
+  }
+}

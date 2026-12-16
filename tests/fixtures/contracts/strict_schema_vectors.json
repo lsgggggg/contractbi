@@ -1,0 +1,416 @@
+{
+  "format_version": 1,
+  "status": "INPUTS_ONLY_NOT_EXECUTED",
+  "cases": [
+    {
+      "case_suffix": "V01",
+      "expected": "accept",
+      "input": {
+        "schema_version": "openbi/probe/v1",
+        "kind": "flow",
+        "evidence": null,
+        "operation": {
+          "op": "sum",
+          "field_id": "f_used"
+        },
+        "version": 1,
+        "probe_id": "probe1",
+        "amount": "72.00"
+      }
+    },
+    {
+      "case_suffix": "V02",
+      "expected": "accept",
+      "input": {
+        "schema_version": "openbi/probe/v1",
+        "kind": "flow",
+        "evidence": "定义证据",
+        "operation": {
+          "op": "sum",
+          "field_id": "f_used"
+        },
+        "version": 1,
+        "probe_id": "probe1",
+        "amount": "72.00"
+      }
+    },
+    {
+      "case_suffix": "V03",
+      "expected": "accept",
+      "input": {
+        "schema_version": "openbi/probe/v1",
+        "kind": "flow",
+        "evidence": null,
+        "operation": {
+          "op": "sum",
+          "field_id": "f_used"
+        },
+        "version": 1,
+        "probe_id": "probe1",
+        "amount": "72.00",
+        "note": "中文说明"
+      }
+    },
+    {
+      "case_suffix": "V04",
+      "expected": "accept",
+      "input": {
+        "schema_version": "openbi/probe/v1",
+        "kind": "flow",
+        "evidence": "定义证据",
+        "operation": {
+          "op": "sum",
+          "field_id": "f_used"
+        },
+        "version": 1,
+        "probe_id": "probe1",
+        "amount": "72.00",
+        "note": "中文说明"
+      }
+    },
+    {
+      "case_suffix": "V05",
+      "expected": "accept",
+      "input": {
+        "schema_version": "openbi/probe/v1",
+        "kind": "snapshot",
+        "evidence": null,
+        "operation": {
+          "op": "period_end",
+          "field_id": "f_used",
+          "day": "2026-09-30"
+        },
+        "version": 1,
+        "probe_id": "probe1",
+        "amount": "72.00"
+      }
+    },
+    {
+      "case_suffix": "V06",
+      "expected": "accept",
+      "input": {
+        "schema_version": "openbi/probe/v1",
+        "kind": "snapshot",
+        "evidence": "定义证据",
+        "operation": {
+          "op": "period_end",
+          "field_id": "f_used",
+          "day": "2026-09-30"
+        },
+        "version": 1,
+        "probe_id": "probe1",
+        "amount": "72.00"
+      }
+    },
+    {
+      "case_suffix": "V07",
+      "expected": "accept",
+      "input": {
+        "schema_version": "openbi/probe/v1",
+        "kind": "snapshot",
+        "evidence": null,
+        "operation": {
+          "op": "period_end",
+          "field_id": "f_used",
+          "day": "2026-09-30"
+        },
+        "version": 1,
+        "probe_id": "probe1",
+        "amount": "72.00",
+        "note": "中文说明"
+      }
+    },
+    {
+      "case_suffix": "V08",
+      "expected": "accept",
+      "input": {
+        "schema_version": "openbi/probe/v1",
+        "kind": "snapshot",
+        "evidence": "定义证据",
+        "operation": {
+          "op": "period_end",
+          "field_id": "f_used",
+          "day": "2026-09-30"
+        },
+        "version": 1,
+        "probe_id": "probe1",
+        "amount": "72.00",
+        "note": "中文说明"
+      }
+    },
+    {
+      "case_suffix": "I01",
+      "description": "缺版本",
+      "expected": "reject",
+      "input": {
+        "kind": "flow",
+        "evidence": null,
+        "operation": {
+          "op": "sum",
+          "field_id": "f_used"
+        },
+        "version": 1,
+        "probe_id": "probe1",
+        "amount": "72.00"
+      }
+    },
+    {
+      "case_suffix": "I02",
+      "description": "错版本",
+      "expected": "reject",
+      "input": {
+        "schema_version": "openbi/probe/v2",
+        "kind": "flow",
+        "evidence": null,
+        "operation": {
+          "op": "sum",
+          "field_id": "f_used"
+        },
+        "version": 1,
+        "probe_id": "probe1",
+        "amount": "72.00"
+      }
+    },
+    {
+      "case_suffix": "I03",
+      "description": "错枚举",
+      "expected": "reject",
+      "input": {
+        "schema_version": "openbi/probe/v1",
+        "kind": "ratio",
+        "evidence": null,
+        "operation": {
+          "op": "sum",
+          "field_id": "f_used"
+        },
+        "version": 1,
+        "probe_id": "probe1",
+        "amount": "72.00"
+      }
+    },
+    {
+      "case_suffix": "I04",
+      "description": "缺required-nullable",
+      "expected": "reject",
+      "input": {
+        "schema_version": "openbi/probe/v1",
+        "kind": "flow",
+        "operation": {
+          "op": "sum",
+          "field_id": "f_used"
+        },
+        "version": 1,
+        "probe_id": "probe1",
+        "amount": "72.00"
+      }
+    },
+    {
+      "case_suffix": "I05",
+      "description": "note为null",
+      "expected": "reject",
+      "input": {
+        "schema_version": "openbi/probe/v1",
+        "kind": "flow",
+        "evidence": null,
+        "operation": {
+          "op": "sum",
+          "field_id": "f_used"
+        },
+        "version": 1,
+        "probe_id": "probe1",
+        "amount": "72.00",
+        "note": null
+      }
+    },
+    {
+      "case_suffix": "I06",
+      "description": "version为零",
+      "expected": "reject",
+      "input": {
+        "schema_version": "openbi/probe/v1",
+        "kind": "flow",
+        "evidence": null,
+        "operation": {
+          "op": "sum",
+          "field_id": "f_used"
+        },
+        "version": 0,
+        "probe_id": "probe1",
+        "amount": "72.00"
+      }
+    },
+    {
+      "case_suffix": "I07",
+      "description": "version为字符串",
+      "expected": "reject",
+      "input": {
+        "schema_version": "openbi/probe/v1",
+        "kind": "flow",
+        "evidence": null,
+        "operation": {
+          "op": "sum",
+          "field_id": "f_used"
+        },
+        "version": "1",
+        "probe_id": "probe1",
+        "amount": "72.00"
+      }
+    },
+    {
+      "case_suffix": "I08",
+      "description": "bool充当整数",
+      "expected": "reject",
+      "input": {
+        "schema_version": "openbi/probe/v1",
+        "kind": "flow",
+        "evidence": null,
+        "operation": {
+          "op": "sum",
+          "field_id": "f_used"
+        },
+        "version": true,
+        "probe_id": "probe1",
+        "amount": "72.00"
+      }
+    },
+    {
+      "case_suffix": "I09",
+      "description": "错误日期",
+      "expected": "reject",
+      "input": {
+        "schema_version": "openbi/probe/v1",
+        "kind": "flow",
+        "evidence": null,
+        "operation": {
+          "op": "period_end",
+          "field_id": "f_used",
+          "day": "2026-02-30"
+        },
+        "version": 1,
+        "probe_id": "probe1",
+        "amount": "72.00"
+      }
+    },
+    {
+      "case_suffix": "I10",
+      "description": "未知根字段",
+      "expected": "reject",
+      "input": {
+        "schema_version": "openbi/probe/v1",
+        "kind": "flow",
+        "evidence": null,
+        "operation": {
+          "op": "sum",
+          "field_id": "f_used"
+        },
+        "version": 1,
+        "probe_id": "probe1",
+        "amount": "72.00",
+        "unexpected": "x"
+      }
+    },
+    {
+      "case_suffix": "I11",
+      "description": "未知子字段",
+      "expected": "reject",
+      "input": {
+        "schema_version": "openbi/probe/v1",
+        "kind": "flow",
+        "evidence": null,
+        "operation": {
+          "op": "sum",
+          "field_id": "f_used",
+          "unexpected": "x"
+        },
+        "version": 1,
+        "probe_id": "probe1",
+        "amount": "72.00"
+      }
+    },
+    {
+      "case_suffix": "I12",
+      "description": "混合联合",
+      "expected": "reject",
+      "input": {
+        "schema_version": "openbi/probe/v1",
+        "kind": "flow",
+        "evidence": null,
+        "operation": {
+          "op": "sum",
+          "field_id": "f_used",
+          "day": "2026-09-30"
+        },
+        "version": 1,
+        "probe_id": "probe1",
+        "amount": "72.00"
+      }
+    },
+    {
+      "case_suffix": "I13",
+      "description": "未知分支",
+      "expected": "reject",
+      "input": {
+        "schema_version": "openbi/probe/v1",
+        "kind": "flow",
+        "evidence": null,
+        "operation": {
+          "op": "avg",
+          "field_id": "f_used"
+        },
+        "version": 1,
+        "probe_id": "probe1",
+        "amount": "72.00"
+      }
+    },
+    {
+      "case_suffix": "I14",
+      "description": "缺field",
+      "expected": "reject",
+      "input": {
+        "schema_version": "openbi/probe/v1",
+        "kind": "flow",
+        "evidence": null,
+        "operation": {
+          "op": "sum"
+        },
+        "version": 1,
+        "probe_id": "probe1",
+        "amount": "72.00"
+      }
+    },
+    {
+      "case_suffix": "I15",
+      "description": "非法ID",
+      "expected": "reject",
+      "input": {
+        "schema_version": "openbi/probe/v1",
+        "kind": "flow",
+        "evidence": null,
+        "operation": {
+          "op": "sum",
+          "field_id": "f_used"
+        },
+        "version": 1,
+        "probe_id": "A/path",
+        "amount": "72.00"
+      }
+    },
+    {
+      "case_suffix": "I16",
+      "description": "数字Decimal",
+      "expected": "reject",
+      "input": {
+        "schema_version": "openbi/probe/v1",
+        "kind": "flow",
+        "evidence": null,
+        "operation": {
+          "op": "sum",
+          "field_id": "f_used"
+        },
+        "version": 1,
+        "probe_id": "probe1",
+        "amount": 72
+      }
+    }
+  ]
+}

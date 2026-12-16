@@ -1,0 +1,71 @@
+{
+  "$id": "urn:openbi:auxiliary:Completeness:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "expected_entities": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Expected Entities"
+    },
+    "missing_cells": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "title": "Missing Cells",
+      "type": "integer"
+    },
+    "observed_entities": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Observed Entities"
+    },
+    "reason_code": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Reason Code"
+    },
+    "status": {
+      "enum": [
+        "complete",
+        "empty",
+        "incomplete",
+        "truncated",
+        "coverage_unknown"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "status",
+    "expected_entities",
+    "observed_entities",
+    "missing_cells",
+    "reason_code"
+  ],
+  "title": "Completeness",
+  "type": "object"
+}

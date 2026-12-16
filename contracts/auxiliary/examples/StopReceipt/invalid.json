@@ -1,0 +1,6 @@
+{
+  "instance_id": "instance1",
+  "stopped": true,
+  "state_preserved": true,
+  "unexpected_field": "must_reject"
+}

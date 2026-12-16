@@ -1,0 +1,29 @@
+{
+  "context": {
+    "schema_version": "openbi/access_context/v1",
+    "object_id": "ctx1",
+    "workspace_id": "w_demo",
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "manual",
+      "parents": []
+    },
+    "actor_id": "owner1",
+    "groups": [],
+    "attributes": [],
+    "auth_version": 1,
+    "policy_version": 1,
+    "permission_fingerprint": "sha256:f9787c8479a0f9310a0096b57ef27976d546e967f8ad546dbe5f3b66ad7c36cc",
+    "identity_mode": "local_owner"
+  },
+  "action": "query",
+  "metric_id": "m_used",
+  "dependency_columns": [
+    "f_day",
+    "f_site",
+    "f_used"
+  ],
+  "row_predicates": [],
+  "fingerprint": "sha256:f9787c8479a0f9310a0096b57ef27976d546e967f8ad546dbe5f3b66ad7c36cc",
+  "unexpected_field": "must_reject"
+}

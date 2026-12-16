@@ -1,0 +1,240 @@
+[
+  {
+    "record_id": "res_energy",
+    "record_type": "resource_record",
+    "workspace_id": "w_demo",
+    "payload": {
+      "resource_id": "res_energy",
+      "workspace_id": "w_demo",
+      "kind": "duckdb",
+      "canonical_path": "/synthetic/energy.duckdb",
+      "device_id": "synthetic_device",
+      "file_id": "synthetic_file",
+      "content_hash": "sha256:e4d7eeb394e3cabe1bbb369013ba1ad5891c51c602b04295289154a55ed6b96d",
+      "registered_by": "owner1",
+      "registered_at": "2026-09-30T16:00:00Z",
+      "read_only": true
+    },
+    "content_hash": "sha256:526a8e80e9bacff37716218e58fb05713a405f5b7b770448814fe9050e9e991a"
+  },
+  {
+    "schema_version": "openbi/connection_spec/v1",
+    "object_id": "conn1",
+    "workspace_id": "w_demo",
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "manual",
+      "parents": []
+    },
+    "kind": "duckdb",
+    "location_ref": "res_energy",
+    "scope": [
+      {
+        "table_id": "t_energy",
+        "column_ids": [
+          "f_day",
+          "f_used"
+        ]
+      }
+    ],
+    "read_only": true,
+    "sample_limit": 0,
+    "egress": "none"
+  },
+  {
+    "schema_version": "openbi/source_snapshot/v1",
+    "object_id": "snap1",
+    "workspace_id": "w_demo",
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "manual",
+      "parents": []
+    },
+    "connection_id": "cat1",
+    "data_revision": "data1",
+    "captured_at": "2026-09-30T16:00:00Z",
+    "content_hash": "sha256:2189f6412c175f8d9820066712ed396ad1cc9bed046ecddbc2d0ec7cda2aa984",
+    "tables": [
+      {
+        "table_id": "t_energy",
+        "physical_schema": "main",
+        "physical_name": "station_day",
+        "columns": [
+          {
+            "column_id": "f_day",
+            "physical_name": "record_day",
+            "logical_type": "date",
+            "nullable": false
+          },
+          {
+            "column_id": "f_used",
+            "physical_name": "used_kwh",
+            "logical_type": "decimal",
+            "nullable": true
+          }
+        ],
+        "primary_key": [
+          "f_day"
+        ],
+        "row_count": 1,
+        "uniqueness": "verified_full"
+      }
+    ]
+  },
+  {
+    "record_id": "def_file",
+    "record_type": "content_artifact",
+    "workspace_id": "w_demo",
+    "payload": {
+      "content_hash": "sha256:e4d7eeb394e3cabe1bbb369013ba1ad5891c51c602b04295289154a55ed6b96d",
+      "media_type": "text/plain"
+    },
+    "content_hash": "sha256:d3f9b83a8dbb09ff3216540b239454b41b5d087d762606d3eaa3bee9ec95cfc5"
+  },
+  {
+    "record_id": "ev1",
+    "record_type": "evidence_record",
+    "workspace_id": "w_demo",
+    "payload": {
+      "evidence_id": "ev1",
+      "kind": "manual_confirmation",
+      "content_hash": "sha256:e4d7eeb394e3cabe1bbb369013ba1ad5891c51c602b04295289154a55ed6b96d",
+      "scope": "energy definition",
+      "observed_at": "2026-09-30T16:00:00Z",
+      "content_artifact_id": "def_file",
+      "visibility": "admin"
+    },
+    "content_hash": "sha256:79cc37edb32be155be9a417c0d91fd290e55d29230df27660205d706b53086ff"
+  },
+  {
+    "schema_version": "openbi/contract_record/v1",
+    "object_id": "c_used",
+    "workspace_id": "w_demo",
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "manual",
+      "parents": []
+    },
+    "metric_id": "m_used",
+    "revision": 1,
+    "source_snapshot_id": "snap1",
+    "family": "flow",
+    "expression": {
+      "kind": "field",
+      "field": {
+        "table_id": "t_energy",
+        "column_id": "f_used"
+      }
+    },
+    "unit": "kWh",
+    "grain": [
+      "d_day"
+    ],
+    "dimension_ops": [
+      {
+        "dimension_id": "d_day",
+        "operators": [
+          "sum"
+        ]
+      }
+    ],
+    "time": {
+      "dimension_id": "d_day",
+      "rule": "range_sum",
+      "timezone": "Asia/Shanghai"
+    },
+    "null_policy": "propagate",
+    "empty_policy": "null",
+    "confirmation": "confirmed",
+    "evidence": [
+      {
+        "evidence_id": "ev1",
+        "kind": "manual_confirmation",
+        "content_hash": "sha256:e4d7eeb394e3cabe1bbb369013ba1ad5891c51c602b04295289154a55ed6b96d",
+        "scope": "energy definition",
+        "observed_at": "2026-09-30T16:00:00Z"
+      }
+    ],
+    "guarantee_status": "none"
+  },
+  {
+    "schema_version": "openbi/catalog_release/v1",
+    "object_id": "cat1",
+    "workspace_id": "w_demo",
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "manual",
+      "parents": []
+    },
+    "release_no": 1,
+    "source_snapshot_id": "snap1",
+    "contract_ids": [
+      "c_used"
+    ],
+    "metrics": [
+      {
+        "metric_id": "m_used",
+        "contract_id": "c_used",
+        "label": "用电量"
+      }
+    ],
+    "dimensions": [
+      {
+        "dimension_id": "d_day",
+        "field": {
+          "table_id": "t_energy",
+          "column_id": "f_day"
+        },
+        "label": "日期",
+        "entity_domain": null
+      }
+    ],
+    "relations": [],
+    "status": "published",
+    "approved_by": "owner1",
+    "published_at": "2026-09-30T16:00:00Z",
+    "content_hash": "sha256:415dee5eb14e3a5c25223448d1081f6d2fbe323806c6e275970a6f96e3b8a4ab"
+  },
+  {
+    "schema_version": "openbi/policy_release/v1",
+    "object_id": "pol1",
+    "workspace_id": "w_demo",
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "manual",
+      "parents": []
+    },
+    "version": 1,
+    "default": "deny",
+    "grants": [
+      {
+        "actor_id": "owner1",
+        "actions": [
+          "admin"
+        ],
+        "metric_ids": [],
+        "column_ids": [],
+        "row_filters": []
+      },
+      {
+        "actor_id": "owner1",
+        "actions": [
+          "edit",
+          "query",
+          "read"
+        ],
+        "metric_ids": [
+          "m_used"
+        ],
+        "column_ids": [
+          "f_day",
+          "f_used"
+        ],
+        "row_filters": []
+      }
+    ],
+    "denies": [],
+    "synthetic_only": true,
+    "content_hash": "sha256:b2393896512356a779262b37161e4fe3a7124871c9bfb293761c279a4ff14a9e"
+  }
+]

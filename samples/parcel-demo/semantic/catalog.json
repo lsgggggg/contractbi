@@ -1,0 +1,56 @@
+{
+  "schema_version": "openbi/catalog_release/v1",
+  "object_id": "configuration_template",
+  "workspace_id": "w_demo",
+  "provenance": {
+    "origin": "synthetic",
+    "producer": "manual_specification",
+    "parents": []
+  },
+  "release_no": 1,
+  "source_snapshot_id": "snap_template",
+  "contract_ids": [
+    "c_parcels",
+    "c_receipts"
+  ],
+  "metrics": [
+    {
+      "metric_id": "m_parcels",
+      "contract_id": "c_parcels",
+      "label": "配送件数"
+    },
+    {
+      "metric_id": "m_receipts",
+      "contract_id": "c_receipts",
+      "label": "记录数"
+    }
+  ],
+  "dimensions": [
+    {
+      "dimension_id": "d_depot",
+      "field": {
+        "table_id": "t_parcel",
+        "column_id": "f_depot"
+      },
+      "label": "配送点",
+      "entity_domain": [
+        "X",
+        "Y"
+      ]
+    },
+    {
+      "dimension_id": "d_delivery_date",
+      "field": {
+        "table_id": "t_parcel",
+        "column_id": "f_delivery_date"
+      },
+      "label": "配送日期",
+      "entity_domain": null
+    }
+  ],
+  "relations": [],
+  "status": "draft",
+  "approved_by": null,
+  "published_at": null,
+  "content_hash": "sha256:c4723e552b7ab0ecdfb15f237ebb4fcf641bf0081b50269aa6a9d2911e31844f"
+}

@@ -1,0 +1,12 @@
+{
+  "format_version": 1,
+  "iana_name_registry": {
+    "count": 598,
+    "sha256": "c0f402205573dfc0bb2b2244178ba97aac5fc99dbcedb244061cc28134ec4eb1",
+    "source": "contracts/schemas/common.json#/$defs/Timezone/enum"
+  },
+  "timezone_validation": {
+    "authority": "The IANA name enum in the shared contract is the structural validation authority.",
+    "conversion": "Node Intl conversion can have a narrower supported name set than the contract."
+  }
+}

@@ -1,0 +1,392 @@
+{
+  "schema_version": "openbi/sample_pack/v1",
+  "pack_id": "energy-showcase",
+  "pack_version": "1.0.0",
+  "profile": "tiny",
+  "seed": 20261001,
+  "reference_clock": "2026-10-01T00:00:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "files": [
+    {
+      "relative_path": "data-spec/station_day.csv",
+      "sha256": "d05d7512b750b00d7849215b412b0becb0a57eaf0ad27b6afdd3a3b299cb1bee",
+      "table_id": "t_energy",
+      "encoding": "utf-8",
+      "format": "csv"
+    },
+    {
+      "relative_path": "data-spec/meter_day.csv",
+      "sha256": "7bff3fc5ca2bec48d68b0f05fc14b30efc5c5daca0c4c3644757d6d89067ccce",
+      "table_id": "t_meter",
+      "encoding": "utf-8",
+      "format": "csv"
+    }
+  ],
+  "columns": [
+    {
+      "table_id": "t_energy",
+      "column_id": "f_site",
+      "physical_name": "station_code",
+      "logical_type": "string",
+      "nullable": false,
+      "unit": null
+    },
+    {
+      "table_id": "t_energy",
+      "column_id": "f_day",
+      "physical_name": "record_day",
+      "logical_type": "date",
+      "nullable": false,
+      "unit": null
+    },
+    {
+      "table_id": "t_energy",
+      "column_id": "f_used",
+      "physical_name": "used_kwh",
+      "logical_type": "decimal",
+      "nullable": true,
+      "unit": "kWh"
+    },
+    {
+      "table_id": "t_energy",
+      "column_id": "f_report",
+      "physical_name": "report_status",
+      "logical_type": "string",
+      "nullable": false,
+      "unit": null
+    },
+    {
+      "table_id": "t_meter",
+      "column_id": "f_meter_site",
+      "physical_name": "station_code",
+      "logical_type": "string",
+      "nullable": false,
+      "unit": null
+    },
+    {
+      "table_id": "t_meter",
+      "column_id": "f_meter_day",
+      "physical_name": "record_day",
+      "logical_type": "date",
+      "nullable": false,
+      "unit": null
+    },
+    {
+      "table_id": "t_meter",
+      "column_id": "f_meter",
+      "physical_name": "meter_kwh",
+      "logical_type": "decimal",
+      "nullable": false,
+      "unit": "kWh"
+    }
+  ],
+  "primary_keys": [
+    {
+      "table_id": "t_energy",
+      "column_ids": [
+        "f_site",
+        "f_day"
+      ]
+    },
+    {
+      "table_id": "t_meter",
+      "column_ids": [
+        "f_meter_site",
+        "f_meter_day"
+      ]
+    }
+  ],
+  "contracts": [
+    {
+      "schema_version": "openbi/contract_record/v1",
+      "object_id": "c_used",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual_specification",
+        "parents": []
+      },
+      "metric_id": "m_used",
+      "revision": 1,
+      "source_snapshot_id": "snap_template",
+      "family": "flow",
+      "expression": {
+        "kind": "field",
+        "field": {
+          "table_id": "t_energy",
+          "column_id": "f_used"
+        }
+      },
+      "unit": "kWh",
+      "grain": [
+        "d_site",
+        "d_day"
+      ],
+      "dimension_ops": [
+        {
+          "dimension_id": "d_site",
+          "operators": [
+            "sum"
+          ]
+        },
+        {
+          "dimension_id": "d_day",
+          "operators": [
+            "sum"
+          ]
+        },
+        {
+          "dimension_id": "d_report",
+          "operators": [
+            "sum"
+          ]
+        }
+      ],
+      "time": {
+        "dimension_id": "d_day",
+        "rule": "range_sum",
+        "timezone": "Asia/Shanghai"
+      },
+      "null_policy": "propagate",
+      "empty_policy": "null",
+      "confirmation": "draft",
+      "evidence": [
+        {
+          "evidence_id": "ev_definition",
+          "kind": "definition",
+          "content_hash": "sha256:1227620908bd246f099ec15c29265a5ba32bf22674dee8264080d0d3d4be5d9b",
+          "scope": "synthetic definitions",
+          "observed_at": "2026-09-30T16:00:00Z"
+        }
+      ],
+      "guarantee_status": "none"
+    },
+    {
+      "schema_version": "openbi/contract_record/v1",
+      "object_id": "c_rows",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual_specification",
+        "parents": []
+      },
+      "metric_id": "m_rows",
+      "revision": 1,
+      "source_snapshot_id": "snap_template",
+      "family": "row_count",
+      "expression": {
+        "kind": "rows",
+        "table_id": "t_energy"
+      },
+      "unit": "records",
+      "grain": [
+        "d_site",
+        "d_day"
+      ],
+      "dimension_ops": [
+        {
+          "dimension_id": "d_site",
+          "operators": [
+            "count"
+          ]
+        },
+        {
+          "dimension_id": "d_day",
+          "operators": [
+            "count"
+          ]
+        }
+      ],
+      "time": {
+        "dimension_id": "d_day",
+        "rule": "row_count",
+        "timezone": "Asia/Shanghai"
+      },
+      "null_policy": "not_applicable",
+      "empty_policy": "zero",
+      "confirmation": "draft",
+      "evidence": [
+        {
+          "evidence_id": "ev_definition",
+          "kind": "definition",
+          "content_hash": "sha256:1227620908bd246f099ec15c29265a5ba32bf22674dee8264080d0d3d4be5d9b",
+          "scope": "synthetic definitions",
+          "observed_at": "2026-09-30T16:00:00Z"
+        }
+      ],
+      "guarantee_status": "none"
+    },
+    {
+      "schema_version": "openbi/contract_record/v1",
+      "object_id": "c_meter_end",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual_specification",
+        "parents": []
+      },
+      "metric_id": "m_meter_end",
+      "revision": 1,
+      "source_snapshot_id": "snap_template",
+      "family": "snapshot",
+      "expression": {
+        "kind": "field",
+        "field": {
+          "table_id": "t_meter",
+          "column_id": "f_meter"
+        }
+      },
+      "unit": "kWh",
+      "grain": [
+        "d_meter_site",
+        "d_meter_day"
+      ],
+      "dimension_ops": [
+        {
+          "dimension_id": "d_meter_site",
+          "operators": [
+            "sum"
+          ]
+        },
+        {
+          "dimension_id": "d_meter_day",
+          "operators": [
+            "period_end"
+          ]
+        }
+      ],
+      "time": {
+        "dimension_id": "d_meter_day",
+        "rule": "exact_period_end",
+        "timezone": "Asia/Shanghai"
+      },
+      "null_policy": "propagate",
+      "empty_policy": "null",
+      "confirmation": "draft",
+      "evidence": [
+        {
+          "evidence_id": "ev_definition",
+          "kind": "definition",
+          "content_hash": "sha256:1227620908bd246f099ec15c29265a5ba32bf22674dee8264080d0d3d4be5d9b",
+          "scope": "synthetic definitions",
+          "observed_at": "2026-09-30T16:00:00Z"
+        }
+      ],
+      "guarantee_status": "none"
+    }
+  ],
+  "dimensions": [
+    {
+      "dimension_id": "d_site",
+      "field": {
+        "table_id": "t_energy",
+        "column_id": "f_site"
+      },
+      "label": "Station",
+      "entity_domain": null
+    },
+    {
+      "dimension_id": "d_day",
+      "field": {
+        "table_id": "t_energy",
+        "column_id": "f_day"
+      },
+      "label": "Date",
+      "entity_domain": null
+    },
+    {
+      "dimension_id": "d_report",
+      "field": {
+        "table_id": "t_energy",
+        "column_id": "f_report"
+      },
+      "label": "Usage Report Status",
+      "entity_domain": null
+    },
+    {
+      "dimension_id": "d_meter_site",
+      "field": {
+        "table_id": "t_meter",
+        "column_id": "f_meter_site"
+      },
+      "label": "Meter Station",
+      "entity_domain": [
+        "North-A",
+        "North-B",
+        "East-C",
+        "East-D",
+        "South-E",
+        "South-F"
+      ]
+    },
+    {
+      "dimension_id": "d_meter_day",
+      "field": {
+        "table_id": "t_meter",
+        "column_id": "f_meter_day"
+      },
+      "label": "Meter Date",
+      "entity_domain": null
+    }
+  ],
+  "policy_template": {
+    "schema_version": "openbi/policy_release/v1",
+    "object_id": "pol_template",
+    "workspace_id": "w_demo",
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "manual_specification",
+      "parents": []
+    },
+    "version": 1,
+    "default": "deny",
+    "grants": [
+      {
+        "actor_id": "owner1",
+        "actions": [
+          "admin"
+        ],
+        "metric_ids": [],
+        "column_ids": [],
+        "row_filters": []
+      },
+      {
+        "actor_id": "owner1",
+        "actions": [
+          "edit",
+          "query",
+          "read"
+        ],
+        "metric_ids": [
+          "m_meter_end",
+          "m_rows",
+          "m_used"
+        ],
+        "column_ids": [
+          "f_day",
+          "f_meter",
+          "f_meter_day",
+          "f_meter_site",
+          "f_report",
+          "f_site",
+          "f_used"
+        ],
+        "row_filters": []
+      }
+    ],
+    "denies": [],
+    "synthetic_only": true,
+    "content_hash": "sha256:da23162a04c76728a9d6761da23e0fcd6827ff0d7fc16bfd4aaf41df771ed7f3"
+  },
+  "scenario_refs": [
+    "scenarios/showcase_stations.json",
+    "scenarios/showcase_trend.json",
+    "scenarios/showcase_closing.json",
+    "scenarios/showcase_total.json"
+  ],
+  "provenance": {
+    "origin": "synthetic",
+    "generator_id": null,
+    "attribution_ref": "attribution/source.json"
+  }
+}

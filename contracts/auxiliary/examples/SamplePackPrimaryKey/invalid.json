@@ -1,0 +1,8 @@
+{
+  "table_id": "t_energy",
+  "column_ids": [
+    "f_site",
+    "f_day"
+  ],
+  "unexpected_field": "must_reject"
+}

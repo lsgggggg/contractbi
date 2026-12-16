@@ -1,0 +1,47 @@
+{
+  "schema_version": "openbi/execution_bundle/v1",
+  "object_id": "bundle1",
+  "workspace_id": "w_demo",
+  "provenance": {
+    "origin": "synthetic",
+    "producer": "manual",
+    "parents": []
+  },
+  "plan_id": "plan1",
+  "query_id": "query1",
+  "connection_id": "conn1",
+  "dialect": "duckdb",
+  "sql_template": "SELECT CASE WHEN COUNT(*) = 0 OR COUNT(used_kwh) <> COUNT(*) THEN NULL ELSE SUM(used_kwh) END AS value FROM main.station_day WHERE record_day >= ? AND record_day <= ?",
+  "parameters": [
+    {
+      "name": "start",
+      "value": {
+        "type": "date",
+        "value": "2026-09-30"
+      },
+      "origin": "user"
+    },
+    {
+      "name": "end",
+      "value": {
+        "type": "date",
+        "value": "2026-09-30"
+      },
+      "origin": "user"
+    }
+  ],
+  "pins": {
+    "source_snapshot_id": "snap1",
+    "catalog_release_id": "cat1",
+    "policy_version": 1,
+    "compiler_version": "0.1.0",
+    "contract_schema_version": "1.0.0",
+    "renderer_version": "0.1.0"
+  },
+  "authorization_fingerprint": "sha256:f9787c8479a0f9310a0096b57ef27976d546e967f8ad546dbe5f3b66ad7c36cc",
+  "ast_hash": "sha256:1105695984b45e19119c9968da4067d95f5d2e4f36f6a9a67efa809b7bc86a4b",
+  "timeout_ms": 10000,
+  "max_rows": 1000,
+  "probe_max_rows": 1001,
+  "max_bytes": 2097152
+}

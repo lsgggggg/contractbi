@@ -1,0 +1,24 @@
+services:
+  contractbi:
+    build: .
+    command: ["contractbi", "demo", "--data-dir", "/data", "--port", "18080", "--no-browser"]
+    user: "10001:10001"
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:18080:18080"
+    volumes:
+      - contractbi_demo_energy_v1_data:/data
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:18080/health/ready', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+volumes:
+  contractbi_demo_energy_v1_data:

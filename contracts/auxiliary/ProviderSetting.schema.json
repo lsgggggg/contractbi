@@ -1,0 +1,47 @@
+{
+  "$id": "urn:openbi:auxiliary:ProviderSetting:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "auth": {
+      "const": "bearer",
+      "title": "Auth",
+      "type": "string"
+    },
+    "base_url": {
+      "pattern": "^https://[^/@\\s:]+(?::[0-9]+)?(?:/[^#\\s]*)?$",
+      "title": "Base Url",
+      "type": "string"
+    },
+    "model": {
+      "maxLength": 256,
+      "title": "Model",
+      "type": "string"
+    },
+    "provider_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Provider Id",
+      "type": "string"
+    },
+    "secret_ref": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Secret Ref",
+      "type": "string"
+    }
+  },
+  "required": [
+    "provider_id",
+    "base_url",
+    "model",
+    "auth",
+    "secret_ref"
+  ],
+  "title": "ProviderSetting",
+  "type": "object"
+}

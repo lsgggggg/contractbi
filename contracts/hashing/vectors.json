@@ -1,0 +1,269 @@
+{
+  "vector_format": "openbi-hash-vectors-v1",
+  "oracle": "independent json.dumps + token normalization; struct.pack + hashlib.sha256",
+  "vectors": [
+    {
+      "vector_id": "key_order",
+      "values": [
+        {
+          "z": 1,
+          "a": 2
+        },
+        {
+          "a": 2,
+          "z": 1
+        }
+      ],
+      "equal": true,
+      "expected": [
+        {
+          "canonical_hex": "7b2261223a322c227a223a317d",
+          "tag": "openbi-vector-v1",
+          "digest": "sha256:daa5809b8dcf8d7a5522256e799c58773820411b3822ff169806b79a4f0f49da"
+        },
+        {
+          "canonical_hex": "7b2261223a322c227a223a317d",
+          "tag": "openbi-vector-v1",
+          "digest": "sha256:daa5809b8dcf8d7a5522256e799c58773820411b3822ff169806b79a4f0f49da"
+        }
+      ],
+      "expected_outcome": "equal"
+    },
+    {
+      "vector_id": "array_order",
+      "values": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "equal": false,
+      "expected": [
+        {
+          "canonical_hex": "5b312c325d",
+          "tag": "openbi-vector-v1",
+          "digest": "sha256:dc2509fead5d3ab23ec0e148d50f70e5c5d1f7301d7ceab3ce1dab001316c8be"
+        },
+        {
+          "canonical_hex": "5b322c315d",
+          "tag": "openbi-vector-v1",
+          "digest": "sha256:1a5c1f22afe12035c3b76b5302704efa2ce51b723336e876000915e96a5ceca6"
+        }
+      ],
+      "expected_outcome": "different"
+    },
+    {
+      "vector_id": "unicode_combining",
+      "values": [
+        "中文é",
+        "中文é"
+      ],
+      "equal": false,
+      "expected": [
+        {
+          "canonical_hex": "22e4b8ade69687c3a922",
+          "tag": "openbi-vector-v1",
+          "digest": "sha256:f67458651cd7160ba1188e87f1c918097eb12fa0ff653b9dee13b40543567b35"
+        },
+        {
+          "canonical_hex": "22e4b8ade6968765cc8122",
+          "tag": "openbi-vector-v1",
+          "digest": "sha256:f88b7361cc136c457851b223eabb8ac92e4047842951c578285672d476f86921"
+        }
+      ],
+      "expected_outcome": "different"
+    },
+    {
+      "vector_id": "newline_quote",
+      "values": [
+        "line\n\"quoted\"\\end\t\r\b\f\u0000\u001f",
+        "literal\\n"
+      ],
+      "equal": false,
+      "expected": [
+        {
+          "canonical_hex": "226c696e655c75303030615c2271756f7465645c225c5c656e645c75303030395c75303030645c75303030385c75303030635c75303030305c753030316622",
+          "tag": "openbi-vector-v1",
+          "digest": "sha256:54d799c4c409d5183ca6689d88d015459990832abcc1f75751eb6663c06b8213"
+        },
+        {
+          "canonical_hex": "226c69746572616c5c5c6e22",
+          "tag": "openbi-vector-v1",
+          "digest": "sha256:3587dad4ec354716bbfe81f25cff9aa58dc3d6de0e0124b58dd6d71c56e49a48"
+        }
+      ],
+      "expected_outcome": "different"
+    },
+    {
+      "vector_id": "integer_vs_string",
+      "values": [
+        0,
+        "0"
+      ],
+      "equal": false,
+      "expected": [
+        {
+          "canonical_hex": "30",
+          "tag": "openbi-vector-v1",
+          "digest": "sha256:6a528b02e574ba8ceb3157f8fbb6697a23e0dd5524df0ec6c848c9f38f3ceb21"
+        },
+        {
+          "canonical_hex": "223022",
+          "tag": "openbi-vector-v1",
+          "digest": "sha256:61a384ce6d918a17019c5c8b13658b20b9df115a5eabb7ca350543571f073198"
+        }
+      ],
+      "expected_outcome": "different"
+    },
+    {
+      "vector_id": "file_frame_boundary",
+      "file_sets": [
+        [
+          [
+            "a",
+            "bc"
+          ]
+        ],
+        [
+          [
+            "ab",
+            "c"
+          ]
+        ]
+      ],
+      "equal": false,
+      "expected": [
+        {
+          "tag": "openbi-files-vector-v1",
+          "digest": "sha256:245515f87a8df202da3e9db8e665aec50e32e09bfa913ad1d446d519d67ce74f"
+        },
+        {
+          "tag": "openbi-files-vector-v1",
+          "digest": "sha256:dcbd80c5d23ab0b91c7de2f4cb70e6937e447a62c54448a904f9ab81b94ce127"
+        }
+      ],
+      "expected_outcome": "different"
+    },
+    {
+      "vector_id": "excluded_top_level",
+      "kind": "catalog_release",
+      "values": [
+        {
+          "content_hash": "old",
+          "created_at": "2026-10-01T00:00:00Z",
+          "nested": {
+            "content_hash": "keep"
+          }
+        },
+        {
+          "content_hash": "new",
+          "created_at": "2026-10-01T00:00:00Z",
+          "nested": {
+            "content_hash": "keep"
+          }
+        }
+      ],
+      "equal": true,
+      "expected": [
+        {
+          "canonical_hex": "7b22637265617465645f6174223a22323032362d31302d30315430303a30303a30305a222c226e6573746564223a7b22636f6e74656e745f68617368223a226b656570227d7d",
+          "tag": "openbi-catalog-release-v1",
+          "digest": "sha256:39008d74a88767dfbbe758deaebeeed131dc440b3e8066368148db9ef3158f58"
+        },
+        {
+          "canonical_hex": "7b22637265617465645f6174223a22323032362d31302d30315430303a30303a30305a222c226e6573746564223a7b22636f6e74656e745f68617368223a226b656570227d7d",
+          "tag": "openbi-catalog-release-v1",
+          "digest": "sha256:39008d74a88767dfbbe758deaebeeed131dc440b3e8066368148db9ef3158f58"
+        }
+      ],
+      "expected_outcome": "equal"
+    },
+    {
+      "vector_id": "nested_hash",
+      "kind": "policy_release",
+      "values": [
+        {
+          "content_hash": "old",
+          "nested": {
+            "content_hash": "one"
+          }
+        },
+        {
+          "content_hash": "old",
+          "nested": {
+            "content_hash": "two"
+          }
+        }
+      ],
+      "equal": false,
+      "expected": [
+        {
+          "canonical_hex": "7b226e6573746564223a7b22636f6e74656e745f68617368223a226f6e65227d7d",
+          "tag": "openbi-policy-release-v1",
+          "digest": "sha256:5b8ea4eafc1e166d16c4185f280587a3bc04089f1ba111f837ec408861e458ef"
+        },
+        {
+          "canonical_hex": "7b226e6573746564223a7b22636f6e74656e745f68617368223a2274776f227d7d",
+          "tag": "openbi-policy-release-v1",
+          "digest": "sha256:097352118293b33372cdf0e68e5f4c7427d7787dc762cc0eabe3959850e369b5"
+        }
+      ],
+      "expected_outcome": "different"
+    },
+    {
+      "vector_id": "float_rejected",
+      "raw_json": "[1.0,1e2,NaN,Infinity,-Infinity]",
+      "reject": true,
+      "expected_outcome": "reject"
+    },
+    {
+      "vector_id": "duplicate_keys_rejected",
+      "raw_json": "{\"a\":1,\"a\":2}",
+      "reject": true,
+      "expected_outcome": "reject"
+    },
+    {
+      "vector_id": "surrogate_rejected",
+      "raw_json": "\"\\ud800\"",
+      "reject": true,
+      "expected_outcome": "reject"
+    },
+    {
+      "vector_id": "unsafe_integer_rejected",
+      "raw_json": "9007199254740992",
+      "reject": true,
+      "expected_outcome": "reject"
+    },
+    {
+      "vector_id": "file_path_conflict_rejected",
+      "file_sets": [
+        [
+          [
+            "A.csv",
+            "x"
+          ],
+          [
+            "a.csv",
+            "y"
+          ]
+        ],
+        [
+          [
+            "é.csv",
+            "x"
+          ],
+          [
+            "é.csv",
+            "y"
+          ]
+        ]
+      ],
+      "reject": true,
+      "expected_outcome": "reject"
+    }
+  ]
+}

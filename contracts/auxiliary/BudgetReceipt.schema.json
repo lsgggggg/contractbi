@@ -1,0 +1,63 @@
+{
+  "$id": "urn:openbi:auxiliary:BudgetReceipt:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "attempts_reserved": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "title": "Attempts Reserved",
+      "type": "integer"
+    },
+    "attempts_used": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "title": "Attempts Used",
+      "type": "integer"
+    },
+    "input_tokens": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Input Tokens"
+    },
+    "output_tokens": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Output Tokens"
+    },
+    "usage_status": {
+      "enum": [
+        "known",
+        "unknown",
+        "not_called"
+      ],
+      "title": "Usage Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "attempts_reserved",
+    "attempts_used",
+    "input_tokens",
+    "output_tokens",
+    "usage_status"
+  ],
+  "title": "BudgetReceipt",
+  "type": "object"
+}

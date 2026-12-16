@@ -1,0 +1,98 @@
+{
+  "draft": {
+    "draft_id": "draft1",
+    "source_snapshot_id": "snap1",
+    "contract_ids": [
+      "c_used"
+    ],
+    "dimensions": [
+      {
+        "dimension_id": "d_site",
+        "field": {
+          "table_id": "t_energy",
+          "column_id": "f_site"
+        },
+        "label": "站点",
+        "entity_domain": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "dimension_id": "d_day",
+        "field": {
+          "table_id": "t_energy",
+          "column_id": "f_day"
+        },
+        "label": "日期",
+        "entity_domain": null
+      }
+    ],
+    "content_hash": "sha256:f9787c8479a0f9310a0096b57ef27976d546e967f8ad546dbe5f3b66ad7c36cc",
+    "state": "confirmed"
+  },
+  "contracts": [
+    {
+      "schema_version": "openbi/contract_record/v1",
+      "object_id": "c_used",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual",
+        "parents": []
+      },
+      "metric_id": "m_used",
+      "revision": 1,
+      "source_snapshot_id": "snap1",
+      "family": "flow",
+      "expression": {
+        "kind": "field",
+        "field": {
+          "table_id": "t_energy",
+          "column_id": "f_used"
+        }
+      },
+      "unit": "kWh",
+      "grain": [
+        "d_site",
+        "d_day"
+      ],
+      "dimension_ops": [
+        {
+          "dimension_id": "d_site",
+          "operators": [
+            "sum"
+          ]
+        },
+        {
+          "dimension_id": "d_day",
+          "operators": [
+            "sum"
+          ]
+        }
+      ],
+      "time": {
+        "dimension_id": "d_day",
+        "rule": "range_sum",
+        "timezone": "Asia/Shanghai"
+      },
+      "null_policy": "propagate",
+      "empty_policy": "null",
+      "confirmation": "confirmed",
+      "evidence": [
+        {
+          "evidence_id": "ev1",
+          "kind": "manual_confirmation",
+          "content_hash": "sha256:f9787c8479a0f9310a0096b57ef27976d546e967f8ad546dbe5f3b66ad7c36cc",
+          "scope": "energy tiny definition",
+          "observed_at": "2026-09-30T16:00:00Z"
+        }
+      ],
+      "guarantee_status": "none"
+    }
+  ],
+  "diagnostics": [],
+  "draft_hash": "sha256:f9787c8479a0f9310a0096b57ef27976d546e967f8ad546dbe5f3b66ad7c36cc",
+  "unexpected_field": "must_reject"
+}

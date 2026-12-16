@@ -1,0 +1,50 @@
+{
+  "$id": "urn:openbi:auxiliary:PublishReceipt:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "active": {
+      "title": "Active",
+      "type": "boolean"
+    },
+    "catalog_release_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Catalog Release Id",
+      "type": "string"
+    },
+    "draft_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Draft Id",
+      "type": "string"
+    },
+    "policy_version": {
+      "maximum": 9007199254740991,
+      "minimum": 1,
+      "title": "Policy Version",
+      "type": "integer"
+    },
+    "source_snapshot_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Source Snapshot Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "draft_id",
+    "catalog_release_id",
+    "source_snapshot_id",
+    "policy_version",
+    "active"
+  ],
+  "title": "PublishReceipt",
+  "type": "object"
+}

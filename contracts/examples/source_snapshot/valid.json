@@ -1,0 +1,53 @@
+{
+  "schema_version": "openbi/source_snapshot/v1",
+  "object_id": "snap1",
+  "workspace_id": "w_demo",
+  "provenance": {
+    "origin": "synthetic",
+    "producer": "manual",
+    "parents": []
+  },
+  "connection_id": "conn1",
+  "data_revision": "data1",
+  "captured_at": "2026-09-30T16:00:00Z",
+  "content_hash": "sha256:f9787c8479a0f9310a0096b57ef27976d546e967f8ad546dbe5f3b66ad7c36cc",
+  "tables": [
+    {
+      "table_id": "t_energy",
+      "physical_schema": "main",
+      "physical_name": "station_day",
+      "columns": [
+        {
+          "column_id": "f_site",
+          "physical_name": "station_code",
+          "logical_type": "string",
+          "nullable": false
+        },
+        {
+          "column_id": "f_day",
+          "physical_name": "record_day",
+          "logical_type": "date",
+          "nullable": false
+        },
+        {
+          "column_id": "f_used",
+          "physical_name": "used_kwh",
+          "logical_type": "decimal",
+          "nullable": true
+        },
+        {
+          "column_id": "f_meter",
+          "physical_name": "meter_kwh",
+          "logical_type": "decimal",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "f_site",
+        "f_day"
+      ],
+      "row_count": 12,
+      "uniqueness": "verified_full"
+    }
+  ]
+}

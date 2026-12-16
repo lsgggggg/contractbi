@@ -1,0 +1,6 @@
+{
+  "origin": "synthetic",
+  "description": "全新手写合成数据；名称虚构；不含外部公司、客户或公开真实数据。",
+  "license_status": "Apache-2.0",
+  "generator_id": "builtin_energy_tiny"
+}

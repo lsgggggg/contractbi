@@ -1,0 +1,47 @@
+{
+  "base_policy_version": 1,
+  "policy": {
+    "schema_version": "openbi/policy_release/v1",
+    "object_id": "pol1",
+    "workspace_id": "w_demo",
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "manual",
+      "parents": []
+    },
+    "version": 1,
+    "default": "deny",
+    "grants": [
+      {
+        "actor_id": "owner1",
+        "actions": [
+          "admin"
+        ],
+        "metric_ids": [],
+        "column_ids": [],
+        "row_filters": []
+      },
+      {
+        "actor_id": "owner1",
+        "actions": [
+          "edit",
+          "query",
+          "read"
+        ],
+        "metric_ids": [
+          "m_used"
+        ],
+        "column_ids": [
+          "f_day",
+          "f_meter",
+          "f_site",
+          "f_used"
+        ],
+        "row_filters": []
+      }
+    ],
+    "denies": [],
+    "synthetic_only": true,
+    "content_hash": "sha256:6a88b4f27ff890f988032dae744d1ac86347426acdd17f369d9666e4ddf2d9bd"
+  }
+}

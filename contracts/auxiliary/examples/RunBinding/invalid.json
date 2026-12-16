@@ -1,0 +1,38 @@
+{
+  "binding_id": "binding1",
+  "workspace_id": "w_demo",
+  "dashboard_id": "dash1",
+  "version_id": "ver1",
+  "actor_id": "owner1",
+  "auth_version": 1,
+  "authorization_fingerprint": "sha256:f9787c8479a0f9310a0096b57ef27976d546e967f8ad546dbe5f3b66ad7c36cc",
+  "revision": 1,
+  "base_binding_revision": 0,
+  "run_id": "run1",
+  "job_id": "job1",
+  "mode": "create",
+  "created_at": "2026-09-30T16:00:00Z",
+  "entries": [
+    {
+      "widget_id": "widget1",
+      "document_query_id": "query1",
+      "recipe_id": "recipe1",
+      "plan_id": "plan1",
+      "query_id": "query1",
+      "execution_id": "exec1",
+      "result_id": "result1",
+      "fact_set_id": "facts1",
+      "evidence_id": "evidence1",
+      "pins": {
+        "source_snapshot_id": "snap1",
+        "catalog_release_id": "cat1",
+        "policy_version": 1,
+        "compiler_version": "0.1.0",
+        "contract_schema_version": "1.0.0",
+        "renderer_version": "0.1.0"
+      },
+      "data_revision": "data1"
+    }
+  ],
+  "unexpected_field": "must_reject"
+}

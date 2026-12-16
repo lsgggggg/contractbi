@@ -1,0 +1,5 @@
+{
+  "resource_ref": "res_energy",
+  "manifest_ref": "res_manifest",
+  "unexpected_field": "must_reject"
+}

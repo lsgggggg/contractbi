@@ -1,0 +1,7 @@
+{
+  "instance_id": "instance1",
+  "pid": 123,
+  "url": "http://127.0.0.1:18080",
+  "mode": "offline",
+  "bootstrap_file_ref": "bootstrap1"
+}

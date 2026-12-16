@@ -1,0 +1,26 @@
+{
+  "schema_version": "openbi/connection_spec/v1",
+  "object_id": "conn1",
+  "workspace_id": "w_demo",
+  "provenance": {
+    "origin": "synthetic",
+    "producer": "manual",
+    "parents": []
+  },
+  "kind": "duckdb",
+  "location_ref": "res_energy",
+  "scope": [
+    {
+      "table_id": "t_energy",
+      "column_ids": [
+        "f_day",
+        "f_meter",
+        "f_site",
+        "f_used"
+      ]
+    }
+  ],
+  "read_only": true,
+  "sample_limit": 0,
+  "egress": "none"
+}

@@ -1,0 +1,20 @@
+{
+  "attempt_id": "attempt1",
+  "job_id": "job1",
+  "ordinal": 1,
+  "purpose": "initial",
+  "provider_id": "provider1",
+  "request_hash": "sha256:f9787c8479a0f9310a0096b57ef27976d546e967f8ad546dbe5f3b66ad7c36cc",
+  "started_at": "2026-09-30T16:00:00Z",
+  "ended_at": "2026-09-30T16:00:00Z",
+  "outcome": "failed",
+  "input_tokens": null,
+  "output_tokens": null,
+  "usage_status": "unknown",
+  "error": {
+    "code": "invalid_contract",
+    "retryable": false,
+    "message_key": "invalid_contract",
+    "safe_context": {}
+  }
+}

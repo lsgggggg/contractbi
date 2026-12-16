@@ -1,0 +1,38 @@
+{
+  "schema_version": "openbi/query_evidence/v1",
+  "object_id": "evidence1",
+  "workspace_id": "w_demo",
+  "provenance": {
+    "origin": "synthetic",
+    "producer": "manual",
+    "parents": []
+  },
+  "query_id": "query1",
+  "plan_id": "plan1",
+  "metric_ids": [
+    "m_used"
+  ],
+  "contract_ids": [
+    "c_used"
+  ],
+  "pins": {
+    "source_snapshot_id": "snap1",
+    "catalog_release_id": "cat1",
+    "policy_version": 1,
+    "compiler_version": "0.1.0",
+    "contract_schema_version": "1.0.0",
+    "renderer_version": "0.1.0"
+  },
+  "dialect": "duckdb",
+  "sql_template": null,
+  "parameter_names": [
+    "start",
+    "end"
+  ],
+  "explanation_codes": [
+    "sum_confirmed_flow"
+  ],
+  "ast_hash": "sha256:1105695984b45e19119c9968da4067d95f5d2e4f36f6a9a67efa809b7bc86a4b",
+  "redacted": true,
+  "unexpected_field": "must_reject"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "mode": "offline",
+  "checks": [
+    {
+      "code": "storage",
+      "status": "pass"
+    }
+  ],
+  "unexpected_field": "must_reject"
+}

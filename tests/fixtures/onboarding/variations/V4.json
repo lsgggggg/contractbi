@@ -1,0 +1,101 @@
+{
+  "case_id": "V4",
+  "transformation": "remove entity_domain and coverage confirmation",
+  "proposal": {
+    "schema_version": "openbi/request_proposal/v1",
+    "object_id": "prop_v4",
+    "workspace_id": "w_v4",
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "manual_specification",
+      "parents": []
+    },
+    "intent": "query",
+    "metric_ids": [
+      "m_meter_end"
+    ],
+    "dimension_ids": [],
+    "filters": [],
+    "time": {
+      "field_dimension_id": "d_day",
+      "start": "2026-09-30",
+      "end": "2026-09-30",
+      "timezone": "Asia/Shanghai"
+    },
+    "operator": "period_end",
+    "display": "number"
+  },
+  "expected": {
+    "expected_outcome": "answered",
+    "expected_columns": [
+      {
+        "field_id": "value",
+        "label": "期末读数",
+        "logical_type": "decimal",
+        "nullable": true,
+        "unit": "kWh"
+      }
+    ],
+    "expected_rows": [
+      [
+        null
+      ]
+    ],
+    "completeness": {
+      "status": "coverage_unknown",
+      "expected_entities": null,
+      "observed_entities": 3,
+      "missing_cells": 0,
+      "reason_code": "unknown_entity_domain"
+    },
+    "cell_quality": [
+      {
+        "row_index": 0,
+        "field_id": "value",
+        "status": "incomplete"
+      }
+    ],
+    "facts": []
+  },
+  "submissions": [
+    {
+      "schema_version": "openbi/request_submission/v1",
+      "object_id": "submit_v4_0",
+      "workspace_id": "w_v4",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual_specification",
+        "parents": []
+      },
+      "mode": "structured",
+      "payload": {
+        "proposal": {
+          "schema_version": "openbi/request_proposal/v1",
+          "object_id": "prop_v4",
+          "workspace_id": "w_v4",
+          "provenance": {
+            "origin": "synthetic",
+            "producer": "manual_specification",
+            "parents": []
+          },
+          "intent": "query",
+          "metric_ids": [
+            "m_meter_end"
+          ],
+          "dimension_ids": [],
+          "filters": [],
+          "time": {
+            "field_dimension_id": "d_day",
+            "start": "2026-09-30",
+            "end": "2026-09-30",
+            "timezone": "Asia/Shanghai"
+          },
+          "operator": "period_end",
+          "display": "number"
+        }
+      },
+      "locale": "zh-CN",
+      "output_mode": "both"
+    }
+  ]
+}

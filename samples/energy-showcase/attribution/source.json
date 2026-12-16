@@ -1,0 +1,6 @@
+{
+  "origin": "synthetic",
+  "license_status": "Apache-2.0",
+  "description": "Fictional station codes and deterministic load and meter series generated locally.",
+  "generator": "generate.py"
+}

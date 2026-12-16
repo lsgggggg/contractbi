@@ -1,0 +1,170 @@
+{
+  "$defs": {
+    "ImportLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Bytes",
+          "type": "integer"
+        },
+        "columns": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Columns",
+          "type": "integer"
+        },
+        "rows": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Rows",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "bytes",
+        "rows",
+        "columns"
+      ],
+      "title": "ImportLimits",
+      "type": "object"
+    },
+    "ProviderConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "auth_present": {
+          "title": "Auth Present",
+          "type": "boolean"
+        },
+        "capabilities": {
+          "items": {
+            "maxLength": 256,
+            "type": "string"
+          },
+          "title": "Capabilities",
+          "type": "array"
+        },
+        "configured": {
+          "title": "Configured",
+          "type": "boolean"
+        },
+        "provider_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Provider Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider_id",
+        "configured",
+        "auth_present",
+        "capabilities"
+      ],
+      "title": "ProviderConfig",
+      "type": "object"
+    },
+    "QuerySettings": {
+      "additionalProperties": false,
+      "properties": {
+        "concurrency": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Concurrency",
+          "type": "integer"
+        },
+        "max_bytes": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Max Bytes",
+          "type": "integer"
+        },
+        "max_rows": {
+          "maximum": 1000,
+          "minimum": 1,
+          "title": "Max Rows",
+          "type": "integer"
+        },
+        "memory_mib": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Memory Mib",
+          "type": "integer"
+        },
+        "queue_capacity": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Queue Capacity",
+          "type": "integer"
+        },
+        "temp_mib": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Temp Mib",
+          "type": "integer"
+        },
+        "threads": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Threads",
+          "type": "integer"
+        },
+        "timeout_ms": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Timeout Ms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "timeout_ms",
+        "max_rows",
+        "max_bytes",
+        "threads",
+        "memory_mib",
+        "temp_mib",
+        "concurrency",
+        "queue_capacity"
+      ],
+      "title": "QuerySettings",
+      "type": "object"
+    }
+  },
+  "$id": "urn:openbi:auxiliary:PublicSettings:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "import_limits": {
+      "$ref": "#/$defs/ImportLimits"
+    },
+    "mode": {
+      "enum": [
+        "offline",
+        "live"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "providers": {
+      "items": {
+        "$ref": "#/$defs/ProviderConfig"
+      },
+      "title": "Providers",
+      "type": "array"
+    },
+    "query": {
+      "$ref": "#/$defs/QuerySettings"
+    }
+  },
+  "required": [
+    "mode",
+    "query",
+    "import_limits",
+    "providers"
+  ],
+  "title": "PublicSettings",
+  "type": "object"
+}

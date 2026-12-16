@@ -1,0 +1,6 @@
+{
+  "ref": "input1",
+  "path": "/approved/inputs/data.csv",
+  "sha256": "f9787c8479a0f9310a0096b57ef27976d546e967f8ad546dbe5f3b66ad7c36cc",
+  "unexpected_field": "must_reject"
+}

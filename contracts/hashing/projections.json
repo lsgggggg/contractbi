@@ -1,0 +1,178 @@
+{
+  "canonical_version": "openbi-canon-v1",
+  "encoding": "UTF-8 without BOM",
+  "allowed_types": [
+    "null",
+    "boolean",
+    "safe integer",
+    "string",
+    "array",
+    "object"
+  ],
+  "integer_min": -9007199254740991,
+  "integer_max": 9007199254740991,
+  "object_keys": "ASCII, sorted by code point",
+  "arrays": "preserve order",
+  "unicode_normalization": "none",
+  "control_escape": "lowercase \\u00xx only",
+  "frame": "uint64 big-endian UTF-8 byte length followed by unchanged bytes",
+  "digest": "sha256(frame(tag UTF-8) || frame(part1) || ...)",
+  "object_tags": {
+    "model_attempt": "openbi-model-attempt-v1",
+    "confirmation_record": "openbi-confirmation-record-v1",
+    "clarification_set": "openbi-clarification-set-v1",
+    "execution_record": "openbi-execution-record-v1",
+    "contract_record": "openbi-contract-record-v1",
+    "policy_release": "openbi-policy-release-v1",
+    "connection_record": "openbi-connection-record-v1",
+    "connection_spec": "openbi-connection-spec-v1",
+    "job_snapshot": "openbi-job-snapshot-v1",
+    "catalog_draft": "openbi-catalog-draft-v1",
+    "request_submission": "openbi-request-submission-v1",
+    "governed_plan": "openbi-governed-plan-v1",
+    "query_recipe": "openbi-query-recipe-v1",
+    "catalog_release": "openbi-catalog-release-v1",
+    "artifact_acl": "openbi-artifact-acl-v1",
+    "dashboard_document": "openbi-dashboard-document-v1",
+    "source_snapshot": "openbi-source-snapshot-v1",
+    "content_artifact": "openbi-content-artifact-v1",
+    "execution_bundle": "openbi-execution-bundle-v1",
+    "evidence_record": "openbi-evidence-record-v1",
+    "query_ir": "openbi-query-ir-v1",
+    "document_version": "openbi-document-version-v1",
+    "access_context": "openbi-access-context-v1",
+    "query_evidence": "openbi-query-evidence-v1",
+    "task_event": "openbi-task-event-v1",
+    "request_proposal": "openbi-request-proposal-v1",
+    "fact_set": "openbi-fact-set-v1",
+    "edit_proposal": "openbi-edit-proposal-v1",
+    "result_envelope": "openbi-result-envelope-v1",
+    "run_binding": "openbi-run-binding-v1",
+    "resource_record": "openbi-resource-record-v1"
+  },
+  "object_exclusions": [
+    "top-level content_hash only"
+  ],
+  "schema_declared_sets": {
+    "policy_release.grants[].actions": "ASCII sort; duplicate rejected",
+    "policy_release.grants[].metric_ids": "ASCII sort; duplicate rejected",
+    "policy_release.grants[].column_ids": "ASCII sort; duplicate rejected",
+    "policy_release.denies[].actions": "ASCII sort; duplicate rejected",
+    "policy_release.denies[].metric_ids": "ASCII sort; duplicate rejected",
+    "policy_release.denies[].column_ids": "ASCII sort; duplicate rejected"
+  },
+  "object_inclusions": [
+    "all other fields",
+    "timestamps",
+    "provenance",
+    "pins",
+    "nested content_hash"
+  ],
+  "raw_artifacts": "sha256(raw bytes), no tag/framing/canonicalization",
+  "paths": {
+    "format": "POSIX relative",
+    "sort": "UTF-8 byte order",
+    "reject": [
+      "absolute",
+      "empty/. /.. segments",
+      "NUL",
+      "backslash",
+      "colon",
+      "duplicates",
+      "NFC+casefold collisions including parent directories",
+      "file/directory collision"
+    ]
+  },
+  "pack": {
+    "tag": "openbi-pack-content-v1",
+    "manifest_exclusions": [
+      "content_hash",
+      "generated_at"
+    ],
+    "file_entry_path": "relative_path",
+    "per_file_sha256": "64 lowercase hex characters (raw-byte SHA256)",
+    "parts": [
+      "canonical manifest projection",
+      "path UTF-8",
+      "raw canonical CSV bytes",
+      "repeat path/content"
+    ],
+    "retain": [
+      "seed",
+      "reference_clock",
+      "per-file sha256"
+    ],
+    "manifest_in_files": false
+  },
+  "source": {
+    "tag": "openbi-source-v1",
+    "schema_fields": [
+      "table_id",
+      "columns",
+      "primary_key",
+      "uniqueness"
+    ],
+    "column_fields": [
+      "column_id",
+      "logical_type",
+      "nullable"
+    ],
+    "uniqueness": "verified_full",
+    "parts": [
+      "canonical approved logical schema (columns sorted by column_id)",
+      "canonical rows sorted by confirmed typed primary key",
+      "repeat schema/rows for each table, sorted by table_id UTF-8; one table same as single-table API"
+    ],
+    "exclude": [
+      "captured_at",
+      "snapshot object ID",
+      "physical names",
+      "database binary layout",
+      "temporary paths"
+    ]
+  },
+  "semantic": {
+    "tag": "openbi-semantic-signature-v1",
+    "parts": [
+      "canonical semantic projection"
+    ],
+    "mapping_keys": [
+      "metric_id",
+      "dimension_id"
+    ],
+    "include": [
+      "family",
+      "expression kind/logical_type",
+      "unit",
+      "grain",
+      "dimension_ops",
+      "time rules/timezone",
+      "null_policy",
+      "empty_policy",
+      "dimension logical_type/entity_domain",
+      "authorized independent coverage definition"
+    ],
+    "exclude": [
+      "record IDs",
+      "snapshot IDs",
+      "physical field references",
+      "registration timestamps",
+      "evidence IDs",
+      "CatalogRelease.metrics (display metadata)",
+      "dimension labels"
+    ],
+    "field_type_resolver": "explicit approved table_id.column_id -> logical_type mapping"
+  },
+  "catalog_metric_metadata": {
+    "source": "CatalogRelease.metrics",
+    "required": [
+      "metric_id",
+      "contract_id",
+      "label"
+    ],
+    "content_hash": "All metadata fields included; preserve metrics array order and Unicode bytes. Exclude only top-level content_hash.",
+    "semantic_signature": "Exclude CatalogRelease.metrics and all display labels; existing QueryRecipe semantic projection is unchanged.",
+    "authorized_projection": "Preserve only entries whose metric_id is in allowed_metric_ids, with matching projected contract_ids; preserve trusted source labels, object_id and source content_hash. This is no authorization grant.",
+    "result_label": "ResultEnvelope.columns[field_id=value].label resolves QueryIR.metric_id in the pinned CatalogRelease.metrics; dimension labels resolve dimensions."
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "$defs": {
+    "ConnectionSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "egress": {
+          "enum": [
+            "metadata_only",
+            "none"
+          ],
+          "title": "Egress",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "duckdb",
+            "csv_import"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "location_ref": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Location Ref",
+          "type": "string"
+        },
+        "object_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Object Id",
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "read_only": {
+          "const": true,
+          "title": "Read Only",
+          "type": "boolean"
+        },
+        "sample_limit": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Sample Limit",
+          "type": "integer"
+        },
+        "schema_version": {
+          "const": "openbi/connection_spec/v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "scope": {
+          "items": {
+            "$ref": "#/$defs/ScopeEntry"
+          },
+          "minItems": 1,
+          "title": "Scope",
+          "type": "array"
+        },
+        "secret_ref": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Secret Ref",
+          "type": "string"
+        },
+        "workspace_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Workspace Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "object_id",
+        "workspace_id",
+        "provenance",
+        "kind",
+        "location_ref",
+        "scope",
+        "read_only",
+        "sample_limit",
+        "egress"
+      ],
+      "title": "ConnectionSpec",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "origin": {
+          "enum": [
+            "synthetic",
+            "user",
+            "public",
+            "derived"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "parents": {
+          "items": {
+            "not": {
+              "pattern": "[\\r\\n\\u2028\\u2029]"
+            },
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "title": "Parents",
+          "type": "array"
+        },
+        "producer": {
+          "maxLength": 2000,
+          "title": "Producer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "origin",
+        "producer",
+        "parents"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "ScopeEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "column_ids": {
+          "items": {
+            "not": {
+              "pattern": "[\\r\\n\\u2028\\u2029]"
+            },
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Column Ids",
+          "type": "array"
+        },
+        "table_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Table Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "table_id",
+        "column_ids"
+      ],
+      "title": "ScopeEntry",
+      "type": "object"
+    }
+  },
+  "$id": "urn:openbi:auxiliary:ConnectionRecord:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "connection": {
+      "$ref": "#/$defs/ConnectionSpec"
+    },
+    "content_hash": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Content Hash",
+      "type": "string"
+    },
+    "resource_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Resource Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "connection",
+    "resource_id",
+    "content_hash"
+  ],
+  "title": "ConnectionRecord",
+  "type": "object"
+}

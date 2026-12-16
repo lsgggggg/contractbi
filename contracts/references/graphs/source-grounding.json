@@ -1,0 +1,29 @@
+{
+  "schema": {
+    "table_id": "t_energy",
+    "columns": [
+      {
+        "column_id": "f_day",
+        "logical_type": "date",
+        "nullable": false
+      },
+      {
+        "column_id": "f_used",
+        "logical_type": "decimal",
+        "nullable": true
+      }
+    ],
+    "primary_key": [
+      "f_day"
+    ],
+    "uniqueness": "verified_full"
+  },
+  "rows": [
+    {
+      "f_day": "2026-09-30",
+      "f_used": "72.00"
+    }
+  ],
+  "evidence_content_utf8": "Independent manual definition: used_kwh is a daily flow.\n",
+  "oracle": "independent struct.pack + json.dumps/token escape normalization + hashlib.sha256"
+}

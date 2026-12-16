@@ -1,0 +1,6 @@
+{
+  "workspace_id": "w_demo",
+  "identity_mode": "synthetic",
+  "actor_id": "reader_a",
+  "unexpected_field": "must_reject"
+}

@@ -1,0 +1,314 @@
+{
+  "$defs": {
+    "ErrorInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid_contract",
+            "unsupported_schema_version",
+            "unsupported_operator",
+            "unsupported_query_shape",
+            "unsupported_display",
+            "clarification_required",
+            "access_denied",
+            "stale_source",
+            "stale_catalog",
+            "stale_authorization",
+            "illegal_aggregation",
+            "unsafe_sql",
+            "invalid_bindings",
+            "model_unavailable",
+            "invalid_model_output",
+            "model_timeout",
+            "query_timeout",
+            "resource_limit",
+            "source_unavailable",
+            "version_conflict",
+            "run_binding_conflict",
+            "idempotency_conflict",
+            "storage_unavailable",
+            "interrupted",
+            "import_rejected",
+            "unsupported_profile",
+            "unsupported_policy",
+            "missing_prerequisite",
+            "disk_pressure",
+            "unsafe_data_dir",
+            "port_in_use",
+            "init_failed",
+            "not_ready",
+            "config_drift",
+            "config_conflict",
+            "schema_drift"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "message_key": {
+          "maxLength": 256,
+          "title": "Message Key",
+          "type": "string"
+        },
+        "retryable": {
+          "title": "Retryable",
+          "type": "boolean"
+        },
+        "safe_context": {
+          "$ref": "#/$defs/SafeContext"
+        }
+      },
+      "required": [
+        "code",
+        "retryable",
+        "message_key",
+        "safe_context"
+      ],
+      "title": "ErrorInfo",
+      "type": "object"
+    },
+    "SafeContext": {
+      "additionalProperties": false,
+      "properties": {
+        "job_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Job Id",
+          "type": "string"
+        },
+        "object_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Object Id",
+          "type": "string"
+        },
+        "request_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "stage": {
+          "maxLength": 256,
+          "title": "Stage",
+          "type": "string"
+        },
+        "workspace_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Workspace Id",
+          "type": "string"
+        }
+      },
+      "title": "SafeContext",
+      "type": "object"
+    },
+    "VersionPins": {
+      "additionalProperties": false,
+      "properties": {
+        "catalog_release_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Catalog Release Id",
+          "type": "string"
+        },
+        "compiler_version": {
+          "maxLength": 256,
+          "title": "Compiler Version",
+          "type": "string"
+        },
+        "contract_schema_version": {
+          "const": "1.0.0",
+          "title": "Contract Schema Version",
+          "type": "string"
+        },
+        "policy_version": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Policy Version",
+          "type": "integer"
+        },
+        "renderer_version": {
+          "maxLength": 256,
+          "title": "Renderer Version",
+          "type": "string"
+        },
+        "source_snapshot_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Source Snapshot Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_snapshot_id",
+        "catalog_release_id",
+        "policy_version",
+        "compiler_version",
+        "contract_schema_version",
+        "renderer_version"
+      ],
+      "title": "VersionPins",
+      "type": "object"
+    }
+  },
+  "$id": "urn:openbi:auxiliary:ExecutionRecord:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "authorization_fingerprint": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Authorization Fingerprint",
+      "type": "string"
+    },
+    "data_revision": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Data Revision",
+      "type": "string"
+    },
+    "ended_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Ended At"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ErrorInfo"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "execution_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Execution Id",
+      "type": "string"
+    },
+    "job_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Job Id",
+      "type": "string"
+    },
+    "materialized_rows": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "title": "Materialized Rows",
+      "type": "integer"
+    },
+    "observed_bytes": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "title": "Observed Bytes",
+      "type": "integer"
+    },
+    "observed_rows": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "title": "Observed Rows",
+      "type": "integer"
+    },
+    "pins": {
+      "$ref": "#/$defs/VersionPins"
+    },
+    "plan_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Plan Id",
+      "type": "string"
+    },
+    "query_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Query Id",
+      "type": "string"
+    },
+    "result_id": {
+      "anyOf": [
+        {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Result Id"
+    },
+    "started_at": {
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$",
+      "title": "Started At",
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "running",
+        "completed",
+        "failed",
+        "cancelled"
+      ],
+      "title": "State",
+      "type": "string"
+    }
+  },
+  "required": [
+    "execution_id",
+    "job_id",
+    "query_id",
+    "plan_id",
+    "pins",
+    "data_revision",
+    "authorization_fingerprint",
+    "state",
+    "started_at",
+    "ended_at",
+    "result_id",
+    "error",
+    "observed_rows",
+    "materialized_rows",
+    "observed_bytes"
+  ],
+  "title": "ExecutionRecord",
+  "type": "object"
+}

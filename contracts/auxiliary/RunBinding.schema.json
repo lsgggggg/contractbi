@@ -1,0 +1,287 @@
+{
+  "$defs": {
+    "RunBindingEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "data_revision": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Data Revision",
+          "type": "string"
+        },
+        "document_query_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Document Query Id",
+          "type": "string"
+        },
+        "evidence_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "execution_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Execution Id",
+          "type": "string"
+        },
+        "fact_set_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Fact Set Id",
+          "type": "string"
+        },
+        "pins": {
+          "$ref": "#/$defs/VersionPins"
+        },
+        "plan_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "query_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Query Id",
+          "type": "string"
+        },
+        "recipe_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Recipe Id",
+          "type": "string"
+        },
+        "result_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Result Id",
+          "type": "string"
+        },
+        "widget_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Widget Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "widget_id",
+        "document_query_id",
+        "recipe_id",
+        "plan_id",
+        "query_id",
+        "execution_id",
+        "result_id",
+        "fact_set_id",
+        "evidence_id",
+        "pins",
+        "data_revision"
+      ],
+      "title": "RunBindingEntry",
+      "type": "object"
+    },
+    "VersionPins": {
+      "additionalProperties": false,
+      "properties": {
+        "catalog_release_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Catalog Release Id",
+          "type": "string"
+        },
+        "compiler_version": {
+          "maxLength": 256,
+          "title": "Compiler Version",
+          "type": "string"
+        },
+        "contract_schema_version": {
+          "const": "1.0.0",
+          "title": "Contract Schema Version",
+          "type": "string"
+        },
+        "policy_version": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Policy Version",
+          "type": "integer"
+        },
+        "renderer_version": {
+          "maxLength": 256,
+          "title": "Renderer Version",
+          "type": "string"
+        },
+        "source_snapshot_id": {
+          "not": {
+            "pattern": "[\\r\\n\\u2028\\u2029]"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Source Snapshot Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_snapshot_id",
+        "catalog_release_id",
+        "policy_version",
+        "compiler_version",
+        "contract_schema_version",
+        "renderer_version"
+      ],
+      "title": "VersionPins",
+      "type": "object"
+    }
+  },
+  "$id": "urn:openbi:auxiliary:RunBinding:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "actor_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Actor Id",
+      "type": "string"
+    },
+    "auth_version": {
+      "maximum": 9007199254740991,
+      "minimum": 1,
+      "title": "Auth Version",
+      "type": "integer"
+    },
+    "authorization_fingerprint": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Authorization Fingerprint",
+      "type": "string"
+    },
+    "base_binding_revision": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "title": "Base Binding Revision",
+      "type": "integer"
+    },
+    "binding_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Binding Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$",
+      "title": "Created At",
+      "type": "string"
+    },
+    "dashboard_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Dashboard Id",
+      "type": "string"
+    },
+    "entries": {
+      "items": {
+        "$ref": "#/$defs/RunBindingEntry"
+      },
+      "title": "Entries",
+      "type": "array"
+    },
+    "job_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Job Id",
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "create",
+        "same_snapshot",
+        "new_source",
+        "presentation_copy"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "revision": {
+      "maximum": 9007199254740991,
+      "minimum": 1,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "run_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "version_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Version Id",
+      "type": "string"
+    },
+    "workspace_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Workspace Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "binding_id",
+    "workspace_id",
+    "dashboard_id",
+    "version_id",
+    "actor_id",
+    "auth_version",
+    "authorization_fingerprint",
+    "revision",
+    "base_binding_revision",
+    "run_id",
+    "job_id",
+    "mode",
+    "created_at",
+    "entries"
+  ],
+  "title": "RunBinding",
+  "type": "object"
+}

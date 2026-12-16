@@ -1,0 +1,19 @@
+{
+  "seed": 20261001,
+  "reference_clock": "2026-10-01T00:00:00+08:00",
+  "row_counts": {
+    "stations": 3,
+    "station_day": 12
+  },
+  "total_rows": 15,
+  "content_hash": "sha256:d15021c9039b778f9761866e4daf636b56e5fef9a4be292cf1759df856a939ee",
+  "file_hashes": {
+    "data-spec/stations.csv": "5cf33ae6517e5b14e65ea247067f8f26ed7d2e3d00fad2677ca6b7481969b433",
+    "data-spec/station_day.csv": "01efa94e0c938cf81b3832a37ec564c1893cfd652697cd70a4a2ec6384a8d5b8",
+    "semantic/catalog.json": "13cc4a0426b529d3014821059748335061b6aa5a55658456c61d389395f55cb3"
+  },
+  "source": "manual_specification",
+  "oracle_generated_by_product": false,
+  "catalog_configuration_ref": "semantic/catalog.json",
+  "catalog_configuration_hash": "sha256:2e6e8e47d6bce17edfe037d7739e3c712385f3ab6a89b22392063cc8ae172aec"
+}

@@ -1,0 +1,7 @@
+{
+  "policy_release_id": "pol1",
+  "policy_version": 1,
+  "affected_actor_ids": [
+    "owner1"
+  ]
+}

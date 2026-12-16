@@ -1,0 +1,8 @@
+{
+  "dimension_id": "d_site",
+  "op": "eq",
+  "value": {
+    "type": "string",
+    "value": "A"
+  }
+}

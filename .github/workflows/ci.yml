@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: '0.10.10'
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: corepack enable
+      - run: uv sync --locked --python "${{ matrix.python }}"
+      - run: pnpm --dir web install --frozen-lockfile
+      - run: pnpm --dir web exec playwright install --with-deps chromium --only-shell
+      - run: uv run --no-sync --python "${{ matrix.python }}" pytest
+      - run: uv run --no-sync --python "${{ matrix.python }}" python tools/contracts/check_openapi.py
+      - run: uv run --no-sync --python "${{ matrix.python }}" python tools/contracts/check.py --compatibility --evidence-dir "$RUNNER_TEMP/contracts"
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: corepack enable
+      - run: pnpm --dir web install --frozen-lockfile
+      - run: pnpm --dir web exec playwright install --with-deps chromium --only-shell
+      - run: pnpm --dir web run typecheck
+      - run: pnpm --dir web test
+      - run: pnpm --dir web build
+
+  wheel-and-docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: '0.10.10'
+          python-version: '3.13'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: corepack enable
+      - run: uv sync --locked
+      - run: uv run --no-sync python scripts/build_wheel.py
+      - name: Exercise the installed wheel outside the checkout
+        run: |
+          uv export --locked --no-default-groups --no-emit-project --no-hashes --output-file "$RUNNER_TEMP/runtime.txt"
+          uv run --no-sync python scripts/verify_wheel.py dist/contractbi-*.whl --constraints "$RUNNER_TEMP/runtime.txt"
+      - name: Start the container and verify its complete UI
+        run: |
+          docker compose up --build -d --wait --wait-timeout 180
+          python3 scripts/verify_http.py http://127.0.0.1:18080
+          python3 scripts/verify_demo.py http://127.0.0.1:18080 --write-receipt "$RUNNER_TEMP/demo-receipt.json"
+          docker compose exec -T contractbi python -c 'import os, stat; p=os.stat("/data"); assert os.geteuid()==p.st_uid==p.st_gid==10001 and stat.S_IMODE(p.st_mode)==0o700'
+      - name: Verify a saved demo dashboard survives container replacement
+        run: |
+          docker compose down
+          docker compose up --build -d --wait --wait-timeout 180
+          python3 scripts/verify_http.py http://127.0.0.1:18080
+          python3 scripts/verify_demo.py http://127.0.0.1:18080 --verify-receipt "$RUNNER_TEMP/demo-receipt.json"
+      - if: failure()
+        run: docker compose logs --no-color
+      - if: always()
+        run: docker compose down --volumes --remove-orphans
+
+  hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check_hygiene.py

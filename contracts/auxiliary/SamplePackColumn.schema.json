@@ -1,0 +1,67 @@
+{
+  "$id": "urn:openbi:auxiliary:SamplePackColumn:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "column_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Column Id",
+      "type": "string"
+    },
+    "logical_type": {
+      "enum": [
+        "string",
+        "integer",
+        "decimal",
+        "boolean",
+        "date",
+        "datetime"
+      ],
+      "title": "Logical Type",
+      "type": "string"
+    },
+    "nullable": {
+      "title": "Nullable",
+      "type": "boolean"
+    },
+    "physical_name": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Physical Name",
+      "type": "string"
+    },
+    "table_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Table Id",
+      "type": "string"
+    },
+    "unit": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Unit"
+    }
+  },
+  "required": [
+    "column_id",
+    "physical_name",
+    "logical_type",
+    "nullable",
+    "table_id",
+    "unit"
+  ],
+  "title": "SamplePackColumn",
+  "type": "object"
+}

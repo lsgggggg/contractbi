@@ -1,0 +1,20 @@
+{
+  "widget_id": "widget1",
+  "document_query_id": "query1",
+  "recipe_id": "recipe1",
+  "plan_id": "plan1",
+  "query_id": "query1",
+  "execution_id": "exec1",
+  "result_id": "result1",
+  "fact_set_id": "facts1",
+  "evidence_id": "evidence1",
+  "pins": {
+    "source_snapshot_id": "snap1",
+    "catalog_release_id": "cat1",
+    "policy_version": 1,
+    "compiler_version": "0.1.0",
+    "contract_schema_version": "1.0.0",
+    "renderer_version": "0.1.0"
+  },
+  "data_revision": "data1"
+}

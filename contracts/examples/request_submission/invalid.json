@@ -1,0 +1,17 @@
+{
+  "schema_version": "openbi/request_submission/v1",
+  "object_id": "req1",
+  "workspace_id": "w_demo",
+  "provenance": {
+    "origin": "synthetic",
+    "producer": "manual",
+    "parents": []
+  },
+  "mode": "offline_scenario",
+  "payload": {
+    "scenario_id": "energy_q04"
+  },
+  "locale": "zh-CN",
+  "output_mode": "both",
+  "unexpected_field": "must_reject"
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": "openbi/governed_plan/v1",
+  "object_id": "plan1",
+  "workspace_id": "w_demo",
+  "provenance": {
+    "origin": "synthetic",
+    "producer": "manual",
+    "parents": []
+  },
+  "request_id": "req1",
+  "proposal_id": "prop1",
+  "pins": {
+    "source_snapshot_id": "snap1",
+    "catalog_release_id": "cat1",
+    "policy_version": 1,
+    "compiler_version": "0.1.0",
+    "contract_schema_version": "1.0.0",
+    "renderer_version": "0.1.0"
+  },
+  "query_ids": [
+    "query1"
+  ],
+  "dependencies": [],
+  "contract_ids": [
+    "c_used"
+  ],
+  "access_context_id": "ctx1",
+  "permit_id": null,
+  "guarantee_status": "none",
+  "unexpected_field": "must_reject"
+}

@@ -1,0 +1,860 @@
+{
+  "connection": {
+    "schema_version": "openbi/connection_spec/v1",
+    "object_id": "conn_fixture",
+    "workspace_id": "w_demo",
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "independent_fixture",
+      "parents": []
+    },
+    "kind": "csv_import",
+    "location_ref": "res_data",
+    "scope": [
+      {
+        "table_id": "t_energy",
+        "column_ids": [
+          "f_site",
+          "f_day",
+          "f_used",
+          "f_meter"
+        ]
+      },
+      {
+        "table_id": "t_stations",
+        "column_ids": [
+          "f_station",
+          "f_label",
+          "f_unit"
+        ]
+      }
+    ],
+    "read_only": true,
+    "sample_limit": 0,
+    "egress": "none"
+  },
+  "snapshot": {
+    "schema_version": "openbi/source_snapshot/v1",
+    "object_id": "snap_fixture",
+    "workspace_id": "w_demo",
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "controlled_import",
+      "parents": [
+        "conn_fixture"
+      ]
+    },
+    "connection_id": "conn_fixture",
+    "data_revision": "data_280e6434ca9f11c4573fd4ffa703274d9d6565b9",
+    "captured_at": "2026-09-30T16:00:00Z",
+    "content_hash": "sha256:280e6434ca9f11c4573fd4ffa703274d9d6565b9f1e290b70b4ef982ee747586",
+    "tables": [
+      {
+        "table_id": "t_energy",
+        "physical_schema": "main",
+        "physical_name": "station_day",
+        "columns": [
+          {
+            "column_id": "f_site",
+            "physical_name": "station_code",
+            "logical_type": "string",
+            "nullable": false
+          },
+          {
+            "column_id": "f_day",
+            "physical_name": "record_day",
+            "logical_type": "date",
+            "nullable": false
+          },
+          {
+            "column_id": "f_used",
+            "physical_name": "used_kwh",
+            "logical_type": "decimal",
+            "nullable": true
+          },
+          {
+            "column_id": "f_meter",
+            "physical_name": "meter_kwh",
+            "logical_type": "decimal",
+            "nullable": false
+          }
+        ],
+        "primary_key": [
+          "f_site",
+          "f_day"
+        ],
+        "row_count": 12,
+        "uniqueness": "verified_full"
+      },
+      {
+        "table_id": "t_stations",
+        "physical_schema": "main",
+        "physical_name": "stations",
+        "columns": [
+          {
+            "column_id": "f_station",
+            "physical_name": "station_code",
+            "logical_type": "string",
+            "nullable": false
+          },
+          {
+            "column_id": "f_label",
+            "physical_name": "station_label",
+            "logical_type": "string",
+            "nullable": false
+          },
+          {
+            "column_id": "f_unit",
+            "physical_name": "unit",
+            "logical_type": "string",
+            "nullable": false
+          }
+        ],
+        "primary_key": [
+          "f_station"
+        ],
+        "row_count": 3,
+        "uniqueness": "verified_full"
+      }
+    ]
+  },
+  "catalog_draft": {
+    "draft_id": "draft_fixture",
+    "source_snapshot_id": "snap_fixture",
+    "contract_ids": [
+      "c_used",
+      "c_rows",
+      "c_meter_end"
+    ],
+    "dimensions": [
+      {
+        "dimension_id": "d_site",
+        "field": {
+          "table_id": "t_energy",
+          "column_id": "f_site"
+        },
+        "label": "站点",
+        "entity_domain": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "dimension_id": "d_day",
+        "field": {
+          "table_id": "t_energy",
+          "column_id": "f_day"
+        },
+        "label": "日期",
+        "entity_domain": null
+      }
+    ],
+    "content_hash": "sha256:379baa22a01b8a86874426fee558ec1eb53b16164dfa9dc868d25fde451b93ef",
+    "state": "draft"
+  },
+  "contracts": [
+    {
+      "schema_version": "openbi/contract_record/v1",
+      "object_id": "c_used",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual_specification",
+        "parents": []
+      },
+      "metric_id": "m_used",
+      "revision": 1,
+      "source_snapshot_id": "snap_fixture",
+      "family": "flow",
+      "expression": {
+        "kind": "field",
+        "field": {
+          "table_id": "t_energy",
+          "column_id": "f_used"
+        }
+      },
+      "unit": "kWh",
+      "grain": [
+        "d_site",
+        "d_day"
+      ],
+      "dimension_ops": [
+        {
+          "dimension_id": "d_site",
+          "operators": [
+            "sum"
+          ]
+        },
+        {
+          "dimension_id": "d_day",
+          "operators": [
+            "sum"
+          ]
+        }
+      ],
+      "time": {
+        "dimension_id": "d_day",
+        "rule": "range_sum",
+        "timezone": "Asia/Shanghai"
+      },
+      "null_policy": "propagate",
+      "empty_policy": "null",
+      "confirmation": "draft",
+      "evidence": [
+        {
+          "evidence_id": "ev_fixture",
+          "kind": "full_scan",
+          "content_hash": "sha256:297b6911122908a22fba7b804642436761ace18fc6d24c5e5c142996140cc5d9",
+          "scope": "approved source full scan",
+          "observed_at": "2026-09-30T16:00:00Z"
+        },
+        {
+          "evidence_id": "ev_configuration",
+          "kind": "definition",
+          "content_hash": "sha256:fc51761013d5d04697593baeb11f04978783a1ee2bc49e11f36aa9672d1b5d24",
+          "scope": "explicit catalog configuration",
+          "observed_at": "2026-09-30T16:00:00Z"
+        }
+      ],
+      "guarantee_status": "none"
+    },
+    {
+      "schema_version": "openbi/contract_record/v1",
+      "object_id": "c_rows",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual_specification",
+        "parents": []
+      },
+      "metric_id": "m_rows",
+      "revision": 1,
+      "source_snapshot_id": "snap_fixture",
+      "family": "row_count",
+      "expression": {
+        "kind": "rows",
+        "table_id": "t_energy"
+      },
+      "unit": "行",
+      "grain": [
+        "d_site",
+        "d_day"
+      ],
+      "dimension_ops": [
+        {
+          "dimension_id": "d_site",
+          "operators": [
+            "count"
+          ]
+        },
+        {
+          "dimension_id": "d_day",
+          "operators": [
+            "count"
+          ]
+        }
+      ],
+      "time": {
+        "dimension_id": "d_day",
+        "rule": "row_count",
+        "timezone": "Asia/Shanghai"
+      },
+      "null_policy": "not_applicable",
+      "empty_policy": "zero",
+      "confirmation": "draft",
+      "evidence": [
+        {
+          "evidence_id": "ev_fixture",
+          "kind": "full_scan",
+          "content_hash": "sha256:297b6911122908a22fba7b804642436761ace18fc6d24c5e5c142996140cc5d9",
+          "scope": "approved source full scan",
+          "observed_at": "2026-09-30T16:00:00Z"
+        },
+        {
+          "evidence_id": "ev_configuration",
+          "kind": "definition",
+          "content_hash": "sha256:fc51761013d5d04697593baeb11f04978783a1ee2bc49e11f36aa9672d1b5d24",
+          "scope": "explicit catalog configuration",
+          "observed_at": "2026-09-30T16:00:00Z"
+        }
+      ],
+      "guarantee_status": "none"
+    },
+    {
+      "schema_version": "openbi/contract_record/v1",
+      "object_id": "c_meter_end",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual_specification",
+        "parents": []
+      },
+      "metric_id": "m_meter_end",
+      "revision": 1,
+      "source_snapshot_id": "snap_fixture",
+      "family": "snapshot",
+      "expression": {
+        "kind": "field",
+        "field": {
+          "table_id": "t_energy",
+          "column_id": "f_meter"
+        }
+      },
+      "unit": "kWh",
+      "grain": [
+        "d_site",
+        "d_day"
+      ],
+      "dimension_ops": [
+        {
+          "dimension_id": "d_site",
+          "operators": [
+            "sum"
+          ]
+        },
+        {
+          "dimension_id": "d_day",
+          "operators": [
+            "period_end"
+          ]
+        }
+      ],
+      "time": {
+        "dimension_id": "d_day",
+        "rule": "exact_period_end",
+        "timezone": "Asia/Shanghai"
+      },
+      "null_policy": "propagate",
+      "empty_policy": "null",
+      "confirmation": "draft",
+      "evidence": [
+        {
+          "evidence_id": "ev_fixture",
+          "kind": "full_scan",
+          "content_hash": "sha256:297b6911122908a22fba7b804642436761ace18fc6d24c5e5c142996140cc5d9",
+          "scope": "approved source full scan",
+          "observed_at": "2026-09-30T16:00:00Z"
+        },
+        {
+          "evidence_id": "ev_configuration",
+          "kind": "definition",
+          "content_hash": "sha256:fc51761013d5d04697593baeb11f04978783a1ee2bc49e11f36aa9672d1b5d24",
+          "scope": "explicit catalog configuration",
+          "observed_at": "2026-09-30T16:00:00Z"
+        }
+      ],
+      "guarantee_status": "none"
+    }
+  ],
+  "confirmation_fixture": {
+    "approval": {
+      "draft_id": "draft_fixture",
+      "draft_hash": "sha256:379baa22a01b8a86874426fee558ec1eb53b16164dfa9dc868d25fde451b93ef",
+      "contract_ids": [
+        "c_used",
+        "c_rows",
+        "c_meter_end"
+      ],
+      "evidence_ids": [
+        "ev_fixture",
+        "ev_configuration"
+      ],
+      "decision": "confirm",
+      "note": "核对名称、类型、单位、覆盖与手算定义"
+    },
+    "approved_by": "owner1",
+    "approved_at": "2026-09-30T16:00:00Z"
+  },
+  "policy_fixture": {
+    "schema_version": "openbi/policy_release/v1",
+    "object_id": "pol_template",
+    "workspace_id": "w_demo",
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "manual_specification",
+      "parents": []
+    },
+    "version": 1,
+    "default": "deny",
+    "grants": [
+      {
+        "actor_id": "owner1",
+        "actions": [
+          "admin"
+        ],
+        "metric_ids": [],
+        "column_ids": [],
+        "row_filters": []
+      },
+      {
+        "actor_id": "owner1",
+        "actions": [
+          "edit",
+          "query",
+          "read"
+        ],
+        "metric_ids": [
+          "m_meter_end",
+          "m_rows",
+          "m_used"
+        ],
+        "column_ids": [
+          "f_day",
+          "f_meter",
+          "f_site",
+          "f_used"
+        ],
+        "row_filters": []
+      },
+      {
+        "actor_id": "reader_a",
+        "actions": [
+          "query",
+          "read"
+        ],
+        "metric_ids": [
+          "m_used"
+        ],
+        "column_ids": [
+          "f_day",
+          "f_site",
+          "f_used"
+        ],
+        "row_filters": [
+          {
+            "dimension_id": "d_site",
+            "op": "eq",
+            "value": {
+              "type": "string",
+              "value": "A"
+            }
+          }
+        ]
+      }
+    ],
+    "denies": [],
+    "synthetic_only": true,
+    "content_hash": "sha256:53fea3806d4e2e155a0119781cb1b4f1266b1322ea46fa4679668119da317bbe"
+  },
+  "publication_result": {
+    "kind": "ok",
+    "value": {
+      "draft_id": "draft_fixture",
+      "catalog_release_id": "cat_1",
+      "source_snapshot_id": "snap_fixture",
+      "policy_version": 1,
+      "active": true
+    }
+  },
+  "repository": "test-only storage substitute",
+  "catalog_release_fixture": {
+    "schema_version": "openbi/catalog_release/v1",
+    "object_id": "cat_1",
+    "workspace_id": "w_demo",
+    "provenance": {
+      "origin": "derived",
+      "producer": "catalog_publish",
+      "parents": []
+    },
+    "release_no": 1,
+    "source_snapshot_id": "snap_fixture",
+    "contract_ids": [
+      "confirmed_1_0",
+      "confirmed_1_1",
+      "confirmed_1_2"
+    ],
+    "metrics": [
+      {
+        "metric_id": "m_used",
+        "contract_id": "confirmed_1_0",
+        "label": "用电量"
+      },
+      {
+        "metric_id": "m_rows",
+        "contract_id": "confirmed_1_1",
+        "label": "记录数"
+      },
+      {
+        "metric_id": "m_meter_end",
+        "contract_id": "confirmed_1_2",
+        "label": "期末读数"
+      }
+    ],
+    "dimensions": [
+      {
+        "dimension_id": "d_site",
+        "field": {
+          "table_id": "t_energy",
+          "column_id": "f_site"
+        },
+        "label": "站点",
+        "entity_domain": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "dimension_id": "d_day",
+        "field": {
+          "table_id": "t_energy",
+          "column_id": "f_day"
+        },
+        "label": "日期",
+        "entity_domain": null
+      }
+    ],
+    "relations": [],
+    "status": "published",
+    "approved_by": "owner1",
+    "published_at": "2026-09-30T16:00:00Z",
+    "content_hash": "sha256:b4d6999990bcac829229fc6709a7eac4aa95054d3ffb4b443add45a536bce1ba"
+  },
+  "confirmed_contracts_fixture": [
+    {
+      "schema_version": "openbi/contract_record/v1",
+      "object_id": "confirmed_1_0",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "derived",
+        "producer": "manual_confirmation",
+        "parents": [
+          "c_used"
+        ]
+      },
+      "metric_id": "m_used",
+      "revision": 2,
+      "source_snapshot_id": "snap_fixture",
+      "family": "flow",
+      "expression": {
+        "kind": "field",
+        "field": {
+          "table_id": "t_energy",
+          "column_id": "f_used"
+        }
+      },
+      "unit": "kWh",
+      "grain": [
+        "d_site",
+        "d_day"
+      ],
+      "dimension_ops": [
+        {
+          "dimension_id": "d_site",
+          "operators": [
+            "sum"
+          ]
+        },
+        {
+          "dimension_id": "d_day",
+          "operators": [
+            "sum"
+          ]
+        }
+      ],
+      "time": {
+        "dimension_id": "d_day",
+        "rule": "range_sum",
+        "timezone": "Asia/Shanghai"
+      },
+      "null_policy": "propagate",
+      "empty_policy": "null",
+      "confirmation": "confirmed",
+      "evidence": [
+        {
+          "evidence_id": "ev_fixture",
+          "kind": "full_scan",
+          "content_hash": "sha256:297b6911122908a22fba7b804642436761ace18fc6d24c5e5c142996140cc5d9",
+          "scope": "approved source full scan",
+          "observed_at": "2026-09-30T16:00:00Z"
+        },
+        {
+          "evidence_id": "ev_configuration",
+          "kind": "definition",
+          "content_hash": "sha256:fc51761013d5d04697593baeb11f04978783a1ee2bc49e11f36aa9672d1b5d24",
+          "scope": "explicit catalog configuration",
+          "observed_at": "2026-09-30T16:00:00Z"
+        }
+      ],
+      "guarantee_status": "none"
+    },
+    {
+      "schema_version": "openbi/contract_record/v1",
+      "object_id": "confirmed_1_1",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "derived",
+        "producer": "manual_confirmation",
+        "parents": [
+          "c_rows"
+        ]
+      },
+      "metric_id": "m_rows",
+      "revision": 2,
+      "source_snapshot_id": "snap_fixture",
+      "family": "row_count",
+      "expression": {
+        "kind": "rows",
+        "table_id": "t_energy"
+      },
+      "unit": "行",
+      "grain": [
+        "d_site",
+        "d_day"
+      ],
+      "dimension_ops": [
+        {
+          "dimension_id": "d_site",
+          "operators": [
+            "count"
+          ]
+        },
+        {
+          "dimension_id": "d_day",
+          "operators": [
+            "count"
+          ]
+        }
+      ],
+      "time": {
+        "dimension_id": "d_day",
+        "rule": "row_count",
+        "timezone": "Asia/Shanghai"
+      },
+      "null_policy": "not_applicable",
+      "empty_policy": "zero",
+      "confirmation": "confirmed",
+      "evidence": [
+        {
+          "evidence_id": "ev_fixture",
+          "kind": "full_scan",
+          "content_hash": "sha256:297b6911122908a22fba7b804642436761ace18fc6d24c5e5c142996140cc5d9",
+          "scope": "approved source full scan",
+          "observed_at": "2026-09-30T16:00:00Z"
+        },
+        {
+          "evidence_id": "ev_configuration",
+          "kind": "definition",
+          "content_hash": "sha256:fc51761013d5d04697593baeb11f04978783a1ee2bc49e11f36aa9672d1b5d24",
+          "scope": "explicit catalog configuration",
+          "observed_at": "2026-09-30T16:00:00Z"
+        }
+      ],
+      "guarantee_status": "none"
+    },
+    {
+      "schema_version": "openbi/contract_record/v1",
+      "object_id": "confirmed_1_2",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "derived",
+        "producer": "manual_confirmation",
+        "parents": [
+          "c_meter_end"
+        ]
+      },
+      "metric_id": "m_meter_end",
+      "revision": 2,
+      "source_snapshot_id": "snap_fixture",
+      "family": "snapshot",
+      "expression": {
+        "kind": "field",
+        "field": {
+          "table_id": "t_energy",
+          "column_id": "f_meter"
+        }
+      },
+      "unit": "kWh",
+      "grain": [
+        "d_site",
+        "d_day"
+      ],
+      "dimension_ops": [
+        {
+          "dimension_id": "d_site",
+          "operators": [
+            "sum"
+          ]
+        },
+        {
+          "dimension_id": "d_day",
+          "operators": [
+            "period_end"
+          ]
+        }
+      ],
+      "time": {
+        "dimension_id": "d_day",
+        "rule": "exact_period_end",
+        "timezone": "Asia/Shanghai"
+      },
+      "null_policy": "propagate",
+      "empty_policy": "null",
+      "confirmation": "confirmed",
+      "evidence": [
+        {
+          "evidence_id": "ev_fixture",
+          "kind": "full_scan",
+          "content_hash": "sha256:297b6911122908a22fba7b804642436761ace18fc6d24c5e5c142996140cc5d9",
+          "scope": "approved source full scan",
+          "observed_at": "2026-09-30T16:00:00Z"
+        },
+        {
+          "evidence_id": "ev_configuration",
+          "kind": "definition",
+          "content_hash": "sha256:fc51761013d5d04697593baeb11f04978783a1ee2bc49e11f36aa9672d1b5d24",
+          "scope": "explicit catalog configuration",
+          "observed_at": "2026-09-30T16:00:00Z"
+        }
+      ],
+      "guarantee_status": "none"
+    }
+  ],
+  "evidence_fixture": {
+    "record_id": "ev_fixture",
+    "workspace_id": "w_demo",
+    "content_hash": "sha256:9d157dbb2d5fe2141930ceb6f8c8e103622c35916a232bf6c4a522c6af822a6b",
+    "record_type": "evidence_record",
+    "payload": {
+      "evidence_id": "ev_fixture",
+      "kind": "full_scan",
+      "content_hash": "sha256:297b6911122908a22fba7b804642436761ace18fc6d24c5e5c142996140cc5d9",
+      "scope": "approved source full scan",
+      "observed_at": "2026-09-30T16:00:00Z",
+      "content_artifact_id": "content_fixture",
+      "visibility": "admin"
+    }
+  },
+  "evidence_content": {
+    "declared_domains": {
+      "d_day": null,
+      "d_site": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "declared_units": [
+      [
+        "t_stations",
+        "f_station",
+        null
+      ],
+      [
+        "t_stations",
+        "f_label",
+        null
+      ],
+      [
+        "t_stations",
+        "f_unit",
+        "kWh"
+      ],
+      [
+        "t_energy",
+        "f_site",
+        null
+      ],
+      [
+        "t_energy",
+        "f_day",
+        null
+      ],
+      [
+        "t_energy",
+        "f_used",
+        "kWh"
+      ],
+      [
+        "t_energy",
+        "f_meter",
+        "kWh"
+      ]
+    ],
+    "observed_unit_values": [
+      "kWh",
+      "kWh",
+      "kWh"
+    ],
+    "source_hash": "sha256:280e6434ca9f11c4573fd4ffa703274d9d6565b9f1e290b70b4ef982ee747586"
+  },
+  "definition_evidence_fixture": {
+    "record_id": "ev_configuration",
+    "workspace_id": "w_demo",
+    "content_hash": "sha256:399ddfc5d1836d3aeb9ba9a9d767e58cb6bd1609a138f907d0b111e0fa56a00b",
+    "record_type": "evidence_record",
+    "payload": {
+      "evidence_id": "ev_configuration",
+      "kind": "definition",
+      "content_hash": "sha256:fc51761013d5d04697593baeb11f04978783a1ee2bc49e11f36aa9672d1b5d24",
+      "scope": "explicit catalog configuration",
+      "observed_at": "2026-09-30T16:00:00Z",
+      "content_artifact_id": "content_configuration",
+      "visibility": "admin"
+    }
+  },
+  "catalog_configuration_fixture": {
+    "approved_by": null,
+    "content_hash": "sha256:88edb512cfd34866d69747bbc8c0b204ed94b97a39572711f62a7e29cc9e4fe1",
+    "contract_ids": [
+      "c_used",
+      "c_rows",
+      "c_meter_end"
+    ],
+    "dimensions": [
+      {
+        "dimension_id": "d_site",
+        "entity_domain": [
+          "A",
+          "B",
+          "C"
+        ],
+        "field": {
+          "column_id": "f_site",
+          "table_id": "t_energy"
+        },
+        "label": "站点"
+      },
+      {
+        "dimension_id": "d_day",
+        "entity_domain": null,
+        "field": {
+          "column_id": "f_day",
+          "table_id": "t_energy"
+        },
+        "label": "日期"
+      }
+    ],
+    "metrics": [
+      {
+        "contract_id": "c_used",
+        "label": "用电量",
+        "metric_id": "m_used"
+      },
+      {
+        "contract_id": "c_rows",
+        "label": "记录数",
+        "metric_id": "m_rows"
+      },
+      {
+        "contract_id": "c_meter_end",
+        "label": "期末读数",
+        "metric_id": "m_meter_end"
+      }
+    ],
+    "object_id": "configuration_template",
+    "provenance": {
+      "origin": "synthetic",
+      "parents": [],
+      "producer": "manual_specification"
+    },
+    "published_at": null,
+    "relations": [],
+    "release_no": 1,
+    "schema_version": "openbi/catalog_release/v1",
+    "source_snapshot_id": "snap_fixture",
+    "status": "draft",
+    "workspace_id": "w_demo"
+  }
+}

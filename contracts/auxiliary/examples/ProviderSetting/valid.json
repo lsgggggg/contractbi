@@ -1,0 +1,7 @@
+{
+  "provider_id": "provider1",
+  "base_url": "https://example.invalid/v1",
+  "model": "fixture_model",
+  "auth": "bearer",
+  "secret_ref": "secret1"
+}

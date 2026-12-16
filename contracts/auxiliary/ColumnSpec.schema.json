@@ -1,0 +1,57 @@
+{
+  "$id": "urn:openbi:auxiliary:ColumnSpec:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "field_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Field Id",
+      "type": "string"
+    },
+    "label": {
+      "maxLength": 2000,
+      "title": "Label",
+      "type": "string"
+    },
+    "logical_type": {
+      "enum": [
+        "string",
+        "integer",
+        "decimal",
+        "boolean",
+        "date",
+        "datetime"
+      ],
+      "title": "Logical Type",
+      "type": "string"
+    },
+    "nullable": {
+      "title": "Nullable",
+      "type": "boolean"
+    },
+    "unit": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Unit"
+    }
+  },
+  "required": [
+    "field_id",
+    "label",
+    "logical_type",
+    "nullable",
+    "unit"
+  ],
+  "title": "ColumnSpec",
+  "type": "object"
+}

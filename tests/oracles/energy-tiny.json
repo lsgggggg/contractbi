@@ -1,0 +1,1117 @@
+{
+  "source": "独立手算的合成能源数据预期结果",
+  "questions": {
+    "Q01": {
+      "scenario_id": "q01",
+      "case_id": "Q01",
+      "actor_id": "owner1",
+      "proposal": {
+        "schema_version": "openbi/request_proposal/v1",
+        "object_id": "prop_q01",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual_specification",
+          "parents": []
+        },
+        "intent": "query",
+        "metric_ids": [
+          "m_used"
+        ],
+        "dimension_ids": [],
+        "filters": [
+          {
+            "dimension_id": "d_site",
+            "op": "eq",
+            "value": {
+              "type": "string",
+              "value": "A"
+            }
+          }
+        ],
+        "time": {
+          "field_dimension_id": "d_day",
+          "start": "2026-09-27",
+          "end": "2026-09-30",
+          "timezone": "Asia/Shanghai"
+        },
+        "operator": "sum",
+        "display": "number"
+      },
+      "expected_outcome": "answered",
+      "expected_columns": [
+        {
+          "field_id": "value",
+          "label": "用电量",
+          "logical_type": "decimal",
+          "nullable": true,
+          "unit": "kWh"
+        }
+      ],
+      "expected_rows": [
+        [
+          "38.00"
+        ]
+      ],
+      "completeness": {
+        "status": "complete",
+        "expected_entities": null,
+        "observed_entities": null,
+        "missing_cells": 0,
+        "reason_code": null
+      },
+      "cell_quality": [
+        {
+          "row_index": 0,
+          "field_id": "value",
+          "status": "complete"
+        }
+      ]
+    },
+    "Q02": {
+      "scenario_id": "q02",
+      "case_id": "Q02",
+      "actor_id": "owner1",
+      "proposal": {
+        "schema_version": "openbi/request_proposal/v1",
+        "object_id": "prop_q02",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual_specification",
+          "parents": []
+        },
+        "intent": "query",
+        "metric_ids": [
+          "m_used"
+        ],
+        "dimension_ids": [],
+        "filters": [
+          {
+            "dimension_id": "d_site",
+            "op": "eq",
+            "value": {
+              "type": "string",
+              "value": "B"
+            }
+          }
+        ],
+        "time": {
+          "field_dimension_id": "d_day",
+          "start": "2026-09-27",
+          "end": "2026-09-30",
+          "timezone": "Asia/Shanghai"
+        },
+        "operator": "sum",
+        "display": "number"
+      },
+      "expected_outcome": "answered",
+      "expected_columns": [
+        {
+          "field_id": "value",
+          "label": "用电量",
+          "logical_type": "decimal",
+          "nullable": true,
+          "unit": "kWh"
+        }
+      ],
+      "expected_rows": [
+        [
+          "90.00"
+        ]
+      ],
+      "completeness": {
+        "status": "complete",
+        "expected_entities": null,
+        "observed_entities": null,
+        "missing_cells": 0,
+        "reason_code": null
+      },
+      "cell_quality": [
+        {
+          "row_index": 0,
+          "field_id": "value",
+          "status": "complete"
+        }
+      ]
+    },
+    "Q03": {
+      "scenario_id": "q03",
+      "case_id": "Q03",
+      "actor_id": "owner1",
+      "proposal": {
+        "schema_version": "openbi/request_proposal/v1",
+        "object_id": "prop_q03",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual_specification",
+          "parents": []
+        },
+        "intent": "query",
+        "metric_ids": [
+          "m_used"
+        ],
+        "dimension_ids": [],
+        "filters": [
+          {
+            "dimension_id": "d_site",
+            "op": "in",
+            "values": [
+              {
+                "type": "string",
+                "value": "A"
+              },
+              {
+                "type": "string",
+                "value": "B"
+              }
+            ]
+          }
+        ],
+        "time": {
+          "field_dimension_id": "d_day",
+          "start": "2026-09-27",
+          "end": "2026-09-30",
+          "timezone": "Asia/Shanghai"
+        },
+        "operator": "sum",
+        "display": "number"
+      },
+      "expected_outcome": "answered",
+      "expected_columns": [
+        {
+          "field_id": "value",
+          "label": "用电量",
+          "logical_type": "decimal",
+          "nullable": true,
+          "unit": "kWh"
+        }
+      ],
+      "expected_rows": [
+        [
+          "128.00"
+        ]
+      ],
+      "completeness": {
+        "status": "complete",
+        "expected_entities": null,
+        "observed_entities": null,
+        "missing_cells": 0,
+        "reason_code": null
+      },
+      "cell_quality": [
+        {
+          "row_index": 0,
+          "field_id": "value",
+          "status": "complete"
+        }
+      ]
+    },
+    "Q04": {
+      "scenario_id": "q04",
+      "case_id": "Q04",
+      "actor_id": "owner1",
+      "proposal": {
+        "schema_version": "openbi/request_proposal/v1",
+        "object_id": "prop_q04",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual_specification",
+          "parents": []
+        },
+        "intent": "query",
+        "metric_ids": [
+          "m_used"
+        ],
+        "dimension_ids": [],
+        "filters": [],
+        "time": {
+          "field_dimension_id": "d_day",
+          "start": "2026-09-30",
+          "end": "2026-09-30",
+          "timezone": "Asia/Shanghai"
+        },
+        "operator": "sum",
+        "display": "number"
+      },
+      "expected_outcome": "answered",
+      "expected_columns": [
+        {
+          "field_id": "value",
+          "label": "用电量",
+          "logical_type": "decimal",
+          "nullable": true,
+          "unit": "kWh"
+        }
+      ],
+      "expected_rows": [
+        [
+          "72.00"
+        ]
+      ],
+      "completeness": {
+        "status": "complete",
+        "expected_entities": null,
+        "observed_entities": null,
+        "missing_cells": 0,
+        "reason_code": null
+      },
+      "cell_quality": [
+        {
+          "row_index": 0,
+          "field_id": "value",
+          "status": "complete"
+        }
+      ]
+    },
+    "Q05": {
+      "scenario_id": "q05",
+      "case_id": "Q05",
+      "actor_id": "owner1",
+      "proposal": {
+        "schema_version": "openbi/request_proposal/v1",
+        "object_id": "prop_q05",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual_specification",
+          "parents": []
+        },
+        "intent": "query",
+        "metric_ids": [
+          "m_used"
+        ],
+        "dimension_ids": [],
+        "filters": [],
+        "time": {
+          "field_dimension_id": "d_day",
+          "start": "2026-09-27",
+          "end": "2026-09-27",
+          "timezone": "Asia/Shanghai"
+        },
+        "operator": "sum",
+        "display": "number"
+      },
+      "expected_outcome": "answered",
+      "expected_columns": [
+        {
+          "field_id": "value",
+          "label": "用电量",
+          "logical_type": "decimal",
+          "nullable": true,
+          "unit": "kWh"
+        }
+      ],
+      "expected_rows": [
+        [
+          "63.00"
+        ]
+      ],
+      "completeness": {
+        "status": "complete",
+        "expected_entities": null,
+        "observed_entities": null,
+        "missing_cells": 0,
+        "reason_code": null
+      },
+      "cell_quality": [
+        {
+          "row_index": 0,
+          "field_id": "value",
+          "status": "complete"
+        }
+      ]
+    },
+    "Q06": {
+      "scenario_id": "q06",
+      "case_id": "Q06",
+      "actor_id": "owner1",
+      "proposal": {
+        "schema_version": "openbi/request_proposal/v1",
+        "object_id": "prop_q06",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual_specification",
+          "parents": []
+        },
+        "intent": "query",
+        "metric_ids": [
+          "m_rows"
+        ],
+        "dimension_ids": [],
+        "filters": [],
+        "time": {
+          "field_dimension_id": "d_day",
+          "start": "2026-09-27",
+          "end": "2026-09-30",
+          "timezone": "Asia/Shanghai"
+        },
+        "operator": "count",
+        "display": "number"
+      },
+      "expected_outcome": "answered",
+      "expected_columns": [
+        {
+          "field_id": "value",
+          "label": "记录数",
+          "logical_type": "integer",
+          "nullable": false,
+          "unit": "行"
+        }
+      ],
+      "expected_rows": [
+        [
+          12
+        ]
+      ],
+      "completeness": {
+        "status": "complete",
+        "expected_entities": null,
+        "observed_entities": null,
+        "missing_cells": 0,
+        "reason_code": null
+      },
+      "cell_quality": [
+        {
+          "row_index": 0,
+          "field_id": "value",
+          "status": "complete"
+        }
+      ]
+    },
+    "Q07": {
+      "scenario_id": "q07",
+      "case_id": "Q07",
+      "actor_id": "owner1",
+      "proposal": {
+        "schema_version": "openbi/request_proposal/v1",
+        "object_id": "prop_q07",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual_specification",
+          "parents": []
+        },
+        "intent": "query",
+        "metric_ids": [
+          "m_rows"
+        ],
+        "dimension_ids": [],
+        "filters": [],
+        "time": {
+          "field_dimension_id": "d_day",
+          "start": "2026-09-30",
+          "end": "2026-09-30",
+          "timezone": "Asia/Shanghai"
+        },
+        "operator": "count",
+        "display": "number"
+      },
+      "expected_outcome": "answered",
+      "expected_columns": [
+        {
+          "field_id": "value",
+          "label": "记录数",
+          "logical_type": "integer",
+          "nullable": false,
+          "unit": "行"
+        }
+      ],
+      "expected_rows": [
+        [
+          3
+        ]
+      ],
+      "completeness": {
+        "status": "complete",
+        "expected_entities": null,
+        "observed_entities": null,
+        "missing_cells": 0,
+        "reason_code": null
+      },
+      "cell_quality": [
+        {
+          "row_index": 0,
+          "field_id": "value",
+          "status": "complete"
+        }
+      ]
+    },
+    "Q08": {
+      "scenario_id": "q08",
+      "case_id": "Q08",
+      "actor_id": "owner1",
+      "proposal": {
+        "schema_version": "openbi/request_proposal/v1",
+        "object_id": "prop_q08",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual_specification",
+          "parents": []
+        },
+        "intent": "query",
+        "metric_ids": [
+          "m_meter_end"
+        ],
+        "dimension_ids": [
+          "d_site"
+        ],
+        "filters": [],
+        "time": {
+          "field_dimension_id": "d_day",
+          "start": "2026-09-30",
+          "end": "2026-09-30",
+          "timezone": "Asia/Shanghai"
+        },
+        "operator": "period_end",
+        "display": "bar"
+      },
+      "expected_outcome": "answered",
+      "expected_columns": [
+        {
+          "field_id": "d_site",
+          "label": "站点",
+          "logical_type": "string",
+          "nullable": false,
+          "unit": null
+        },
+        {
+          "field_id": "value",
+          "label": "期末读数",
+          "logical_type": "decimal",
+          "nullable": true,
+          "unit": "kWh"
+        }
+      ],
+      "expected_rows": [
+        [
+          "A",
+          "120.00"
+        ],
+        [
+          "B",
+          "220.00"
+        ],
+        [
+          "C",
+          "320.00"
+        ]
+      ],
+      "completeness": {
+        "status": "complete",
+        "expected_entities": 3,
+        "observed_entities": 3,
+        "missing_cells": 0,
+        "reason_code": null
+      },
+      "cell_quality": [
+        {
+          "row_index": 0,
+          "field_id": "value",
+          "status": "complete"
+        },
+        {
+          "row_index": 1,
+          "field_id": "value",
+          "status": "complete"
+        },
+        {
+          "row_index": 2,
+          "field_id": "value",
+          "status": "complete"
+        }
+      ]
+    },
+    "Q09": {
+      "scenario_id": "q09",
+      "case_id": "Q09",
+      "actor_id": "owner1",
+      "proposal": {
+        "schema_version": "openbi/request_proposal/v1",
+        "object_id": "prop_q09",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual_specification",
+          "parents": []
+        },
+        "intent": "query",
+        "metric_ids": [
+          "m_meter_end"
+        ],
+        "dimension_ids": [],
+        "filters": [],
+        "time": {
+          "field_dimension_id": "d_day",
+          "start": "2026-09-30",
+          "end": "2026-09-30",
+          "timezone": "Asia/Shanghai"
+        },
+        "operator": "period_end",
+        "display": "number"
+      },
+      "expected_outcome": "answered",
+      "expected_columns": [
+        {
+          "field_id": "value",
+          "label": "期末读数",
+          "logical_type": "decimal",
+          "nullable": true,
+          "unit": "kWh"
+        }
+      ],
+      "expected_rows": [
+        [
+          "660.00"
+        ]
+      ],
+      "completeness": {
+        "status": "complete",
+        "expected_entities": 3,
+        "observed_entities": 3,
+        "missing_cells": 0,
+        "reason_code": null
+      },
+      "cell_quality": [
+        {
+          "row_index": 0,
+          "field_id": "value",
+          "status": "complete"
+        }
+      ]
+    },
+    "Q10": {
+      "scenario_id": "q10",
+      "case_id": "Q10",
+      "actor_id": "owner1",
+      "proposal": {
+        "schema_version": "openbi/request_proposal/v1",
+        "object_id": "prop_q10",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual_specification",
+          "parents": []
+        },
+        "intent": "query",
+        "metric_ids": [
+          "m_meter_end"
+        ],
+        "dimension_ids": [],
+        "filters": [],
+        "time": {
+          "field_dimension_id": "d_day",
+          "start": "2026-09-29",
+          "end": "2026-09-29",
+          "timezone": "Asia/Shanghai"
+        },
+        "operator": "period_end",
+        "display": "number"
+      },
+      "expected_outcome": "answered",
+      "expected_columns": [
+        {
+          "field_id": "value",
+          "label": "期末读数",
+          "logical_type": "decimal",
+          "nullable": true,
+          "unit": "kWh"
+        }
+      ],
+      "expected_rows": [
+        [
+          "645.00"
+        ]
+      ],
+      "completeness": {
+        "status": "complete",
+        "expected_entities": 3,
+        "observed_entities": 3,
+        "missing_cells": 0,
+        "reason_code": null
+      },
+      "cell_quality": [
+        {
+          "row_index": 0,
+          "field_id": "value",
+          "status": "complete"
+        }
+      ]
+    },
+    "Q11": {
+      "scenario_id": "q11",
+      "case_id": "Q11",
+      "actor_id": "owner1",
+      "proposal": {
+        "schema_version": "openbi/request_proposal/v1",
+        "object_id": "prop_q11",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual_specification",
+          "parents": []
+        },
+        "intent": "query",
+        "metric_ids": [
+          "m_used"
+        ],
+        "dimension_ids": [],
+        "filters": [
+          {
+            "dimension_id": "d_site",
+            "op": "eq",
+            "value": {
+              "type": "string",
+              "value": "A"
+            }
+          }
+        ],
+        "time": {
+          "field_dimension_id": "d_day",
+          "start": "2026-09-28",
+          "end": "2026-09-28",
+          "timezone": "Asia/Shanghai"
+        },
+        "operator": "sum",
+        "display": "number"
+      },
+      "expected_outcome": "answered",
+      "expected_columns": [
+        {
+          "field_id": "value",
+          "label": "用电量",
+          "logical_type": "decimal",
+          "nullable": true,
+          "unit": "kWh"
+        }
+      ],
+      "expected_rows": [
+        [
+          "0.00"
+        ]
+      ],
+      "completeness": {
+        "status": "complete",
+        "expected_entities": null,
+        "observed_entities": null,
+        "missing_cells": 0,
+        "reason_code": null
+      },
+      "cell_quality": [
+        {
+          "row_index": 0,
+          "field_id": "value",
+          "status": "complete"
+        }
+      ]
+    },
+    "Q12": {
+      "scenario_id": "q12",
+      "case_id": "Q12",
+      "actor_id": "owner1",
+      "proposal": {
+        "schema_version": "openbi/request_proposal/v1",
+        "object_id": "prop_q12",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual_specification",
+          "parents": []
+        },
+        "intent": "query",
+        "metric_ids": [
+          "m_used"
+        ],
+        "dimension_ids": [],
+        "filters": [],
+        "time": {
+          "field_dimension_id": "d_day",
+          "start": "2026-09-27",
+          "end": "2026-09-30",
+          "timezone": "Asia/Shanghai"
+        },
+        "operator": "sum",
+        "display": "number"
+      },
+      "expected_outcome": "answered",
+      "expected_columns": [
+        {
+          "field_id": "value",
+          "label": "用电量",
+          "logical_type": "decimal",
+          "nullable": true,
+          "unit": "kWh"
+        }
+      ],
+      "expected_rows": [
+        [
+          null
+        ]
+      ],
+      "completeness": {
+        "status": "incomplete",
+        "expected_entities": null,
+        "observed_entities": null,
+        "missing_cells": 1,
+        "reason_code": "missing_source_cells"
+      },
+      "cell_quality": [
+        {
+          "row_index": 0,
+          "field_id": "value",
+          "status": "incomplete"
+        }
+      ]
+    },
+    "Q13": {
+      "scenario_id": "q13",
+      "case_id": "Q13",
+      "actor_id": "owner1",
+      "proposal": {
+        "schema_version": "openbi/request_proposal/v1",
+        "object_id": "prop_q13",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual_specification",
+          "parents": []
+        },
+        "intent": "query",
+        "metric_ids": [
+          "m_used"
+        ],
+        "dimension_ids": [
+          "d_day"
+        ],
+        "filters": [
+          {
+            "dimension_id": "d_site",
+            "op": "eq",
+            "value": {
+              "type": "string",
+              "value": "A"
+            }
+          }
+        ],
+        "time": {
+          "field_dimension_id": "d_day",
+          "start": "2026-09-27",
+          "end": "2026-09-30",
+          "timezone": "Asia/Shanghai"
+        },
+        "operator": "sum",
+        "display": "line"
+      },
+      "expected_outcome": "answered",
+      "expected_columns": [
+        {
+          "field_id": "d_day",
+          "label": "日期",
+          "logical_type": "date",
+          "nullable": false,
+          "unit": null
+        },
+        {
+          "field_id": "value",
+          "label": "用电量",
+          "logical_type": "decimal",
+          "nullable": true,
+          "unit": "kWh"
+        }
+      ],
+      "expected_rows": [
+        [
+          "2026-09-27",
+          "11.00"
+        ],
+        [
+          "2026-09-28",
+          "0.00"
+        ],
+        [
+          "2026-09-29",
+          "13.00"
+        ],
+        [
+          "2026-09-30",
+          "14.00"
+        ]
+      ],
+      "completeness": {
+        "status": "complete",
+        "expected_entities": null,
+        "observed_entities": null,
+        "missing_cells": 0,
+        "reason_code": null
+      },
+      "cell_quality": [
+        {
+          "row_index": 0,
+          "field_id": "value",
+          "status": "complete"
+        },
+        {
+          "row_index": 1,
+          "field_id": "value",
+          "status": "complete"
+        },
+        {
+          "row_index": 2,
+          "field_id": "value",
+          "status": "complete"
+        },
+        {
+          "row_index": 3,
+          "field_id": "value",
+          "status": "complete"
+        }
+      ]
+    },
+    "Q14": {
+      "scenario_id": "q14",
+      "case_id": "Q14",
+      "actor_id": "reader_a",
+      "proposal": {
+        "schema_version": "openbi/request_proposal/v1",
+        "object_id": "prop_q14",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual_specification",
+          "parents": []
+        },
+        "intent": "query",
+        "metric_ids": [
+          "m_used"
+        ],
+        "dimension_ids": [],
+        "filters": [],
+        "time": {
+          "field_dimension_id": "d_day",
+          "start": "2026-09-30",
+          "end": "2026-09-30",
+          "timezone": "Asia/Shanghai"
+        },
+        "operator": "sum",
+        "display": "number"
+      },
+      "expected_outcome": "answered",
+      "expected_columns": [
+        {
+          "field_id": "value",
+          "label": "用电量",
+          "logical_type": "decimal",
+          "nullable": true,
+          "unit": "kWh"
+        }
+      ],
+      "expected_rows": [
+        [
+          "14.00"
+        ]
+      ],
+      "completeness": {
+        "status": "complete",
+        "expected_entities": null,
+        "observed_entities": null,
+        "missing_cells": 0,
+        "reason_code": null
+      },
+      "cell_quality": [
+        {
+          "row_index": 0,
+          "field_id": "value",
+          "status": "complete"
+        }
+      ]
+    },
+    "Q15": {
+      "scenario_id": "q15",
+      "case_id": "Q15",
+      "actor_id": "owner1",
+      "proposal": {
+        "schema_version": "openbi/request_proposal/v1",
+        "object_id": "prop_q15",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual_specification",
+          "parents": []
+        },
+        "intent": "query",
+        "metric_ids": [
+          "m_meter_end"
+        ],
+        "dimension_ids": [
+          "d_site"
+        ],
+        "filters": [],
+        "time": {
+          "field_dimension_id": "d_day",
+          "start": "2026-09-30",
+          "end": "2026-09-30",
+          "timezone": "Asia/Shanghai"
+        },
+        "operator": "period_end",
+        "display": "bar"
+      },
+      "expected_outcome": "answered",
+      "expected_columns": [
+        {
+          "field_id": "d_site",
+          "label": "站点",
+          "logical_type": "string",
+          "nullable": false,
+          "unit": null
+        },
+        {
+          "field_id": "value",
+          "label": "期末读数",
+          "logical_type": "decimal",
+          "nullable": true,
+          "unit": "kWh"
+        }
+      ],
+      "expected_rows": [
+        [
+          "A",
+          "120.00"
+        ],
+        [
+          "B",
+          "220.00"
+        ],
+        [
+          "C",
+          "320.00"
+        ]
+      ],
+      "completeness": {
+        "status": "complete",
+        "expected_entities": 3,
+        "observed_entities": 3,
+        "missing_cells": 0,
+        "reason_code": null
+      },
+      "cell_quality": [
+        {
+          "row_index": 0,
+          "field_id": "value",
+          "status": "complete"
+        },
+        {
+          "row_index": 1,
+          "field_id": "value",
+          "status": "complete"
+        },
+        {
+          "row_index": 2,
+          "field_id": "value",
+          "status": "complete"
+        }
+      ],
+      "protocol": {
+        "base_scenario_id": "q08",
+        "query_id_unchanged": true,
+        "new_execution_count": 0,
+        "new_versions": [
+          "ver2",
+          "ver3"
+        ]
+      },
+      "edits": [
+        {
+          "schema_version": "openbi/edit_proposal/v1",
+          "object_id": "edit_q15_table",
+          "workspace_id": "w_demo",
+          "provenance": {
+            "origin": "synthetic",
+            "producer": "manual_specification",
+            "parents": []
+          },
+          "dashboard_id": "dashboard_q08",
+          "base_version_id": "ver1",
+          "target_widget_id": "widget_q08",
+          "action": {
+            "kind": "switch_table"
+          }
+        },
+        {
+          "schema_version": "openbi/edit_proposal/v1",
+          "object_id": "edit_q15_title",
+          "workspace_id": "w_demo",
+          "provenance": {
+            "origin": "synthetic",
+            "producer": "manual_specification",
+            "parents": []
+          },
+          "dashboard_id": "dashboard_q08",
+          "base_version_id": "ver2",
+          "target_widget_id": "widget_q08",
+          "action": {
+            "kind": "restyle",
+            "title": "期末读数表"
+          }
+        }
+      ]
+    },
+    "Q16": {
+      "scenario_id": "q16",
+      "case_id": "Q16",
+      "actor_id": "owner1",
+      "proposal": {
+        "schema_version": "openbi/request_proposal/v1",
+        "object_id": "prop_q16",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual_specification",
+          "parents": []
+        },
+        "intent": "query",
+        "metric_ids": [
+          "m_meter_end"
+        ],
+        "dimension_ids": [],
+        "filters": [],
+        "time": {
+          "field_dimension_id": "d_day",
+          "start": "2026-09-27",
+          "end": "2026-09-30",
+          "timezone": "Asia/Shanghai"
+        },
+        "operator": "sum",
+        "display": "number"
+      },
+      "expected_outcome": "rejected",
+      "stage": "planning",
+      "error": "illegal_aggregation",
+      "driver_query_calls": 0,
+      "expected_columns": [],
+      "expected_rows": [],
+      "completeness": null
+    }
+  },
+  "parcel": {
+    "all": 17,
+    "X": 5,
+    "Y": 12,
+    "2026-08-02": 10,
+    "row_count": 4
+  },
+  "hand_arithmetic": {
+    "Q01": "11+0+13+14=38",
+    "Q02": "21+22+23+24=90",
+    "Q03": "38+90=128",
+    "Q04": "14+24+34=72",
+    "Q05": "11+21+31=63",
+    "Q06": "3*4=12",
+    "Q09": "120+220+320=660",
+    "Q10": "115+215+315=645",
+    "Q12": "38+90+97=225 仅已知部分；完整总量 null"
+  }
+}

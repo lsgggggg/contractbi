@@ -1,0 +1,63 @@
+{
+  "schema_version": "openbi/catalog_release/v1",
+  "object_id": "configuration_template",
+  "workspace_id": "w_demo",
+  "provenance": {
+    "origin": "synthetic",
+    "producer": "manual_specification",
+    "parents": []
+  },
+  "release_no": 1,
+  "source_snapshot_id": "snap_template",
+  "contract_ids": [
+    "c_used",
+    "c_rows",
+    "c_meter_end"
+  ],
+  "metrics": [
+    {
+      "metric_id": "m_used",
+      "contract_id": "c_used",
+      "label": "用电量"
+    },
+    {
+      "metric_id": "m_rows",
+      "contract_id": "c_rows",
+      "label": "记录数"
+    },
+    {
+      "metric_id": "m_meter_end",
+      "contract_id": "c_meter_end",
+      "label": "期末读数"
+    }
+  ],
+  "dimensions": [
+    {
+      "dimension_id": "d_site",
+      "field": {
+        "table_id": "t_energy",
+        "column_id": "f_site"
+      },
+      "label": "站点",
+      "entity_domain": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "dimension_id": "d_day",
+      "field": {
+        "table_id": "t_energy",
+        "column_id": "f_day"
+      },
+      "label": "日期",
+      "entity_domain": null
+    }
+  ],
+  "relations": [],
+  "status": "draft",
+  "approved_by": null,
+  "published_at": null,
+  "content_hash": "sha256:2e6e8e47d6bce17edfe037d7739e3c712385f3ab6a89b22392063cc8ae172aec"
+}

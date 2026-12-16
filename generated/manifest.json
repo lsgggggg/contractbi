@@ -1,0 +1,1728 @@
+{
+  "aux_count": 82,
+  "files": [
+    {
+      "path": "contracts/auxiliary/ArtifactACL.schema.json",
+      "sha256": "f4c08640a6bb9e2a399745ff6d94e54ca27626e9e713e00f7aa1332613f5c7af"
+    },
+    {
+      "path": "contracts/auxiliary/ArtifactRecord.schema.json",
+      "sha256": "9ef6d19edffe52e323b40451d6565266cea4a98df19b8387e640f1a626ea57bd"
+    },
+    {
+      "path": "contracts/auxiliary/AuthorizedCatalog.schema.json",
+      "sha256": "eec6b1ebc0235a101cd4b27965a8f597e1b8ee17ba064dc0e62a9d3a10a3facd"
+    },
+    {
+      "path": "contracts/auxiliary/AuthorizedScope.schema.json",
+      "sha256": "4eff17d6ad6bc2101ece4695c4f47141dcdba6f2a1ceda15b81654bddf98b9e5"
+    },
+    {
+      "path": "contracts/auxiliary/BudgetReceipt.schema.json",
+      "sha256": "75a09aa4c216b068912bc3d6ded7eb2573bfe4c32c403b22c4e02ba82b61d7c0"
+    },
+    {
+      "path": "contracts/auxiliary/BuildSettings.schema.json",
+      "sha256": "c94ee365f6544fa55213dba626d8ee7dd2ee68de15ad6c0d9a07e869fdb6437e"
+    },
+    {
+      "path": "contracts/auxiliary/CancelInput.schema.json",
+      "sha256": "9b04ab08e5ffd65e924b70b1960502381855bc096e2898d07b75bbf4e74395ce"
+    },
+    {
+      "path": "contracts/auxiliary/CatalogApproval.schema.json",
+      "sha256": "28a2aeb17630d8253995cad6c3e0e42d4e55a1cd166558ace42b409119a89fbf"
+    },
+    {
+      "path": "contracts/auxiliary/CatalogConfirmationReceipt.schema.json",
+      "sha256": "464dacd0da96e94f7a04081a5477482b3e404828bbfd221166231c8e73d7ef90"
+    },
+    {
+      "path": "contracts/auxiliary/CatalogDraft.schema.json",
+      "sha256": "02fd5f473662dc9e3b2be4cd9a836b2e46df215371b6c809d332b2d8342f1c0b"
+    },
+    {
+      "path": "contracts/auxiliary/CatalogInspectInput.schema.json",
+      "sha256": "c6bf1f573f81a26c68e868b1cbb4c2b78b480a21081bfdbbbde316ff00027ace"
+    },
+    {
+      "path": "contracts/auxiliary/CatalogInspectReceipt.schema.json",
+      "sha256": "e57615154c9be56829d9171f461974825d898c818d176bf045bf96c57833fdde"
+    },
+    {
+      "path": "contracts/auxiliary/CatalogMetric.schema.json",
+      "sha256": "d5a639bbf6710ea42491ad070610117c36c5f434c239888d156df864439d8f29"
+    },
+    {
+      "path": "contracts/auxiliary/CatalogPublishInput.schema.json",
+      "sha256": "1315733a11877ff2478fba0d774053852efe52cb2ddd9b26994bc36b933b6378"
+    },
+    {
+      "path": "contracts/auxiliary/ClarificationAnswer.schema.json",
+      "sha256": "6136860042ec05012b16e2f8b63a3a613f5e0d62e80160aead3a1728792f476f"
+    },
+    {
+      "path": "contracts/auxiliary/ColumnSpec.schema.json",
+      "sha256": "44d270f3db3bee87ec6c8bc8a79944e2a339ba479ee420a1b6062f1a040be549"
+    },
+    {
+      "path": "contracts/auxiliary/CommitReceipt.schema.json",
+      "sha256": "4b7a402ff26c0b1d8b864464c8e3153371e718f15b4eb1d34d92c8631edbe146"
+    },
+    {
+      "path": "contracts/auxiliary/CompilationOutput.schema.json",
+      "sha256": "092af83eebc13389b5b3cc56d92dbde6887d5f62533a6fa52dcd5c29b8a65194"
+    },
+    {
+      "path": "contracts/auxiliary/Completeness.schema.json",
+      "sha256": "010bcb694a3a8342de5ae8d0bab62a26ac587378ff1bbf4e7fb5e85a642107b4"
+    },
+    {
+      "path": "contracts/auxiliary/ConfirmationRecord.schema.json",
+      "sha256": "8c329c79754760eccc3a042fc8567ca0c2c86cea0aa6fafdcc7d1844827c8c2b"
+    },
+    {
+      "path": "contracts/auxiliary/ConnectionReceipt.schema.json",
+      "sha256": "8a48c22d7b3e61d9c8d7edc64b997f2039ab1e9e7666e24859b960c2b5e4b01e"
+    },
+    {
+      "path": "contracts/auxiliary/ConnectionRecord.schema.json",
+      "sha256": "8a0929e59b78d7484a5a37e04fc100fc5875856f750d4d5ba2e9bf76eb45e699"
+    },
+    {
+      "path": "contracts/auxiliary/ContentArtifact.schema.json",
+      "sha256": "b7eca14608c976be1b14cfb15c5121ccd79204d7fae3c88fad26c4e8a91a66e8"
+    },
+    {
+      "path": "contracts/auxiliary/CursorPage.schema.json",
+      "sha256": "bdc304190c2d2b112271da145ad00285fa0afc7ed3bf9f3981295fde1040b7db"
+    },
+    {
+      "path": "contracts/auxiliary/CursorPageInput.schema.json",
+      "sha256": "15e3602f7dcf52841eeb0f2c73e2acdc62ec9084c2332b5c4e6da90747900b42"
+    },
+    {
+      "path": "contracts/auxiliary/DashboardReadView.schema.json",
+      "sha256": "687dfd1d7d5c5165d46f52e1e90c3cf032f5bd99188259d9b7f6d944cdc7eee7"
+    },
+    {
+      "path": "contracts/auxiliary/ErrorInfo.schema.json",
+      "sha256": "e3671616e3c677e69751dd31ceb561413905efbdc41936742da157dd01b863d0"
+    },
+    {
+      "path": "contracts/auxiliary/ErrorResponse.schema.json",
+      "sha256": "7ada5a7759e9ccff3cf3a192707032fdd92725ac7bd06e547446328ea9eeba50"
+    },
+    {
+      "path": "contracts/auxiliary/EvidenceRecord.schema.json",
+      "sha256": "da7caeee3c25323bee9ca0d9b4c7458dd4e5ae47836868c95365d4c647b9c00f"
+    },
+    {
+      "path": "contracts/auxiliary/EvidenceRef.schema.json",
+      "sha256": "0b9ec34427a9bc40807e3a6a32f5859fe2390d5255cead55dc96c75ab4072baf"
+    },
+    {
+      "path": "contracts/auxiliary/ExecutionOutput.schema.json",
+      "sha256": "48efb19aff8550a0c1c08c20e79847ac30ad15e2932dac99b0b81a7cd34e353a"
+    },
+    {
+      "path": "contracts/auxiliary/ExecutionRecord.schema.json",
+      "sha256": "853d58af627645cf7b3e01fdfe0a0803d09a663c3e83133e348c313af9444e7e"
+    },
+    {
+      "path": "contracts/auxiliary/FieldRef.schema.json",
+      "sha256": "12b852b03924f6c5ffb7b5222271b2959c395fcc05f800e019503dacb5eed5cc"
+    },
+    {
+      "path": "contracts/auxiliary/HealthReport.schema.json",
+      "sha256": "3f54e373aba36e39e33424617db4ba255ee01cf004757d075be9d351411c06ce"
+    },
+    {
+      "path": "contracts/auxiliary/ImportInput.schema.json",
+      "sha256": "e1e8861b0b3137cfdcc4e169babe08909e1f12577914ae558d7f8d2c103c3064"
+    },
+    {
+      "path": "contracts/auxiliary/ImportLimits.schema.json",
+      "sha256": "31d147d3ded40e9931c2b9b59c8871baaa181b359b5cb65e53073309415c11bb"
+    },
+    {
+      "path": "contracts/auxiliary/ImportReceipt.schema.json",
+      "sha256": "7dec6858c3232678dc3cc5169c38d3d1e118a4d47483425691b8b62cc0886621"
+    },
+    {
+      "path": "contracts/auxiliary/LocalSessionInput.schema.json",
+      "sha256": "b80a4b07089dfcdd65e666e19ab58a5c1eaf3ac1618226e4ba52f90623b5b91e"
+    },
+    {
+      "path": "contracts/auxiliary/ModelAttempt.schema.json",
+      "sha256": "d9575a6c45e7948455f682f1f954a07359271e4d524aa65db5678bc351cf67f2"
+    },
+    {
+      "path": "contracts/auxiliary/ModelSettings.schema.json",
+      "sha256": "fe7b4a34ecb781184dcb536535ea2f8ae482b735f82552a14acdfa3a7ca2d7a9"
+    },
+    {
+      "path": "contracts/auxiliary/OutputRefs.schema.json",
+      "sha256": "db2a3256c2db52d6557dea2fdd156044668367ef7aeb7a09c9bb49bed9d4f869"
+    },
+    {
+      "path": "contracts/auxiliary/ParamValue.schema.json",
+      "sha256": "9189f60606036a37d4c6b0817a13d1c50584243a77f4cc94527941d47d0a3156"
+    },
+    {
+      "path": "contracts/auxiliary/PlanResult.schema.json",
+      "sha256": "208e8ae94eeb3a45f5a768f4f4b70824a8920c24bb72bd38e4f503a1b8b328ab"
+    },
+    {
+      "path": "contracts/auxiliary/PlanningOutput.schema.json",
+      "sha256": "095de685eed617f2b453b3a3b403b4be14304457d32d0944c1e114bc62ec5ccc"
+    },
+    {
+      "path": "contracts/auxiliary/PolicyPublishInput.schema.json",
+      "sha256": "17edd067ab772107e41e098f6682c32166a8786c431accfd2c8a88a3c183a1fd"
+    },
+    {
+      "path": "contracts/auxiliary/PolicyReceipt.schema.json",
+      "sha256": "8a9179cbefac8fdcf188f0d470ea4905b4231eff0b0e62f83e29c9469a5c1301"
+    },
+    {
+      "path": "contracts/auxiliary/Predicate.schema.json",
+      "sha256": "bb67fd646914643ee639f77fe3cdc7bd6922964097afb3cd49548214880ecc15"
+    },
+    {
+      "path": "contracts/auxiliary/PreparedInputFile.schema.json",
+      "sha256": "6073a522ca7e1abf16579c277d8d41e74c7aa92763a5c80fb2c49cc4ab5c250a"
+    },
+    {
+      "path": "contracts/auxiliary/PresentationSpec.schema.json",
+      "sha256": "8d0c7de7f50126a68073be363f5da56458a561b4c1b00bccea8bb68270285729"
+    },
+    {
+      "path": "contracts/auxiliary/ProviderConfig.schema.json",
+      "sha256": "56dcb8f22d665dbdf97ed0930b4c4e872ca27ccab32af08a15c29b8d7ce01aed"
+    },
+    {
+      "path": "contracts/auxiliary/ProviderSetting.schema.json",
+      "sha256": "836755021672e05f161f861d02fab4eac8c0ba05c778ffcb440d1a1c65cf4bfd"
+    },
+    {
+      "path": "contracts/auxiliary/PublicAttempt.schema.json",
+      "sha256": "0cae93bde45f0c6ebb6a551029a7a945970d3f486a5c709b504c5f9446408bd7"
+    },
+    {
+      "path": "contracts/auxiliary/PublicResource.schema.json",
+      "sha256": "9e0975790a0b96703eb4babf7032c49b0b59101c59973f62dd05e37f7f5bdf49"
+    },
+    {
+      "path": "contracts/auxiliary/PublicSettings.schema.json",
+      "sha256": "3648430bb454035f5d070e6b1a62d2d51b083843ed18793d2247af72c39a3f41"
+    },
+    {
+      "path": "contracts/auxiliary/PublishReceipt.schema.json",
+      "sha256": "c0a39daf717ece3b158349a7ec525a5c3c815d63cb29d9652fecf62b011a23b2"
+    },
+    {
+      "path": "contracts/auxiliary/QueryRecipe.schema.json",
+      "sha256": "167d600267d9b75d51e02451ce1040ea2d7025011ab88566872fc725e7657118"
+    },
+    {
+      "path": "contracts/auxiliary/QuerySettings.schema.json",
+      "sha256": "4d52177df6b472f3cc0719ca273f547c44d38348a5848c5af9e0c598bc1cdae6"
+    },
+    {
+      "path": "contracts/auxiliary/RefreshRequest.schema.json",
+      "sha256": "ab880b877fb58d64c7a22b3efe5d4d040d3d9e034f497bb44937682f58822ed7"
+    },
+    {
+      "path": "contracts/auxiliary/RefreshStatus.schema.json",
+      "sha256": "cbac9ff0686ec3aaaccdecf7b970c6f61adfcf66a4c97fcf63e745ebee38de9e"
+    },
+    {
+      "path": "contracts/auxiliary/ResourceRecord.schema.json",
+      "sha256": "cc98b653d3426002579b4f28758c6992de24962a8a45f5f5770cd7968d5cb895"
+    },
+    {
+      "path": "contracts/auxiliary/ResourceRegisterInput.schema.json",
+      "sha256": "521be79ac3ab1145b487897aeece2127153b5f18ccc6cf7ecc143af0df16fc0f"
+    },
+    {
+      "path": "contracts/auxiliary/RunBinding.schema.json",
+      "sha256": "74b4291ab58a8176428e7126e1446292e45e414c866a8c91707b5c41b6792c5c"
+    },
+    {
+      "path": "contracts/auxiliary/RunBindingEntry.schema.json",
+      "sha256": "b6424da658aacbef23b9f2c367d5776d08b912e285b26f7c9d4d8e7cfc5460f3"
+    },
+    {
+      "path": "contracts/auxiliary/RuntimeSettings.schema.json",
+      "sha256": "564aa74419879e3549431a0cb70536368cfa38b373fac0626065433850e520c0"
+    },
+    {
+      "path": "contracts/auxiliary/SafeSessionReceipt.schema.json",
+      "sha256": "bf4b63418bd34fd3c06d8e11e9cbcb1db72a333b216beb39fd67114657f36877"
+    },
+    {
+      "path": "contracts/auxiliary/SamplePackColumn.schema.json",
+      "sha256": "2f42417b84782cbfee1f3b13a2733929058d2ceb329f61d1d604288a26b7ff7b"
+    },
+    {
+      "path": "contracts/auxiliary/SamplePackFile.schema.json",
+      "sha256": "4d300f336f65d79f6c4e02fde6c1c8890da25bfbee2cf8df5895ac46a927809a"
+    },
+    {
+      "path": "contracts/auxiliary/SamplePackManifest.schema.json",
+      "sha256": "1af77347519b9b41e3e619fdd557dee1341b8d5d00bbbdb740d5e1b4c9e3a2e5"
+    },
+    {
+      "path": "contracts/auxiliary/SamplePackPrimaryKey.schema.json",
+      "sha256": "adaa35af09886ce19019dece2a13f9755847e49e7f19f81cfe54edf4db6fd14b"
+    },
+    {
+      "path": "contracts/auxiliary/SamplePackProvenance.schema.json",
+      "sha256": "9062429c74e500ac6c2e4b46c24ce299d67cfeca0ed84f5fdccbf53fe9a7ad67"
+    },
+    {
+      "path": "contracts/auxiliary/ServiceResult.schema.json",
+      "sha256": "586278cd81af3ad8f38c4d05d2dd7b1dedb6384b628b7b1bb132e8c1bc1170f1"
+    },
+    {
+      "path": "contracts/auxiliary/SessionCreateInput.schema.json",
+      "sha256": "6f1fba4ced3e4d1be3462507ad0be6b8885727876434d45091e4a7a734aff85f"
+    },
+    {
+      "path": "contracts/auxiliary/SessionView.schema.json",
+      "sha256": "08d7f92e6b7fac3d78b343498a56188cd70513a50caf37d85061bad617be2aa5"
+    },
+    {
+      "path": "contracts/auxiliary/StopReceipt.schema.json",
+      "sha256": "d2e6dc4b4eee57356a32534bce37a4092ed24ed9af435f1dc7fbd6c12e1976d1"
+    },
+    {
+      "path": "contracts/auxiliary/SyntheticSessionInput.schema.json",
+      "sha256": "875b9c61210a896bbc894f7476cdae9c0558948cd871f8907794e9e0bbd32b53"
+    },
+    {
+      "path": "contracts/auxiliary/TerminalCommit.schema.json",
+      "sha256": "c15984a69d1af629b122dafc05c172ecb4374ad76a873e493c2ca7b3b22ca8a3"
+    },
+    {
+      "path": "contracts/auxiliary/TimeWindow.schema.json",
+      "sha256": "73aa3f89e8540230e51615b9ca920f297bf45d00049b3c17026130e57fd32b1d"
+    },
+    {
+      "path": "contracts/auxiliary/UpReceipt.schema.json",
+      "sha256": "03b3bb4004528538fa84064ae8734d639afa4166d4bd8c22c309551161603bc3"
+    },
+    {
+      "path": "contracts/auxiliary/VersionPins.schema.json",
+      "sha256": "753df741eaa842f9f5dd7b540cc481c3ff92856c1fb3cf418d75f5d7fb128216"
+    },
+    {
+      "path": "contracts/auxiliary/VersionSummary.schema.json",
+      "sha256": "9c3b59f8cc25387e7324f68e8e1357b42fc91e8fa786719799d2bc08de909392"
+    },
+    {
+      "path": "contracts/auxiliary/WorkspaceCreateInput.schema.json",
+      "sha256": "933acc72b177e7b6929bdbff7e753df79c70b36c8298b7ff6cf86bd3c3f614df"
+    },
+    {
+      "path": "contracts/auxiliary/WorkspaceReceipt.schema.json",
+      "sha256": "d3a0b4af5ef2a5f9ca09bf04021e2d6f10e093e3515026e3e1746d8da60013c4"
+    },
+    {
+      "path": "contracts/schemas/access_context.json",
+      "sha256": "7b4d91b2bd203358751fd860c135e07feb75644aee4a81686edd11d22d4870da"
+    },
+    {
+      "path": "contracts/schemas/catalog_release.json",
+      "sha256": "54ffe382899d102ed975a42797e7347826341591baab1948d3691fc78d529777"
+    },
+    {
+      "path": "contracts/schemas/clarification_set.json",
+      "sha256": "c9c3b6a134ba8be8cf48ef51c72a3a9e5d3c3f96eae76b10cc6906116b752269"
+    },
+    {
+      "path": "contracts/schemas/common.json",
+      "sha256": "24801d1b0a5d6d7d4821fa052a31cd557c12c36a0fc3001fd3fc957105d39c2b"
+    },
+    {
+      "path": "contracts/schemas/connection_spec.json",
+      "sha256": "c276380df08498c76c895790044458c9e48c622e583bdff49c6bbaa2b0d482d1"
+    },
+    {
+      "path": "contracts/schemas/contract_record.json",
+      "sha256": "fd7fb2933dbaaa108928ed1167512ab02566f22ad81661eec672b10478f40ffb"
+    },
+    {
+      "path": "contracts/schemas/dashboard_document.json",
+      "sha256": "310dcd3f0c58dce491bb3622d401c547b31e330b1db6a5cb0cd0bdebb6a6d7bd"
+    },
+    {
+      "path": "contracts/schemas/document_version.json",
+      "sha256": "0321efe599db63f4e58b089e945edb6fd9b54e4e394f6dad42e9e6a26327d7b8"
+    },
+    {
+      "path": "contracts/schemas/edit_proposal.json",
+      "sha256": "0fe50c619f87c446b672adf11de6e3d5cb414c4a4b786c00c033b06e08de2261"
+    },
+    {
+      "path": "contracts/schemas/execution_bundle.json",
+      "sha256": "8d14c284e104333007febd60b637826f1bda5b7bb951774f4630dbb341e10c23"
+    },
+    {
+      "path": "contracts/schemas/fact_set.json",
+      "sha256": "0aa60f22403b06ed7b2048babf5e71366ece48723abd72e5ec686106b789b9b5"
+    },
+    {
+      "path": "contracts/schemas/governed_plan.json",
+      "sha256": "0ce5d46b878223980f6fb0f6b82805edcf844cfd6f8b3159f2caf73bf52e7a79"
+    },
+    {
+      "path": "contracts/schemas/job_snapshot.json",
+      "sha256": "7fef95627a39316454d310c42e83edb984fd3cf59565f116b3d1a1797063d41b"
+    },
+    {
+      "path": "contracts/schemas/policy_release.json",
+      "sha256": "fedb9da3bd99191372ba237d2a838ba9f7e39bc87501a11714ca1295206f0d08"
+    },
+    {
+      "path": "contracts/schemas/query_evidence.json",
+      "sha256": "1a0102a2b3a0f4999939a39bb0919ec4fa1a0f4813bc71a146399d4e5161b922"
+    },
+    {
+      "path": "contracts/schemas/query_ir.json",
+      "sha256": "3b0a5beb2911b359a8d0529ef8f2caa965bc9b05b1fd7edaddbd7742f6a51082"
+    },
+    {
+      "path": "contracts/schemas/request_proposal.json",
+      "sha256": "3a72e949bdf4f1250baa6c240acfbc855c7d76a85e3fffef184e6aa3e42a6a58"
+    },
+    {
+      "path": "contracts/schemas/request_submission.json",
+      "sha256": "9e4b555f68f3ac41d684bcb2a7f092e101f416f0011cf736f2663d461a8f4b83"
+    },
+    {
+      "path": "contracts/schemas/result_envelope.json",
+      "sha256": "7b92e129d35fdf25894d080bc990568248e566eca86e9fd5028dce46f31e69dd"
+    },
+    {
+      "path": "contracts/schemas/source_snapshot.json",
+      "sha256": "2d40be12d0b4fb71286453f39b2792a617d38ddd8285461a066c31f2956e6b5a"
+    },
+    {
+      "path": "contracts/schemas/task_event.json",
+      "sha256": "cab5dbfa1d7519963fafbaf73904253753639d1646a03d874edfa4fa3ac84f7c"
+    },
+    {
+      "path": "generated/http/openapi.contract.json",
+      "sha256": "c62ec91d933cb9f059a87395bee4ef7bba4210e378a5126f6d32531330bf4fa6"
+    },
+    {
+      "path": "generated/python/openbi_contracts/__init__.py",
+      "sha256": "ad9ed528b9efa9de518523298c1e6b6be03e3e9d7ad88144cde7f39e933b965e"
+    },
+    {
+      "path": "generated/python/openbi_contracts/auxiliary.py",
+      "sha256": "45c00a3fd7a8a24641de41f0ba5f00112d68fbf972d11b770615f339bf3089f7"
+    },
+    {
+      "path": "generated/python/openbi_contracts/common.py",
+      "sha256": "0c010a19b8998a20cec6a7060471f8b1e3afde46e0c63de3991c745f9e88c57a"
+    },
+    {
+      "path": "generated/python/openbi_contracts/registry.py",
+      "sha256": "75bdff11b5a728228a9ef20dbdb5b544e5dfcc9769c1bb9966737a7eeb4385a8"
+    },
+    {
+      "path": "generated/python/openbi_contracts/roots.py",
+      "sha256": "259d674615746101af7985ff0fc43b2aac46dbe5ba3815024adfa7414f0c477e"
+    },
+    {
+      "path": "generated/python/openbi_contracts/timezones.py",
+      "sha256": "b69bafcaa533fd0b4a526bcef79cfd226a2adccb6212ddc16e121ff7b126b149"
+    },
+    {
+      "path": "generated/typescript/AccessContext.ts",
+      "sha256": "750a2f5dd51223f2be94a1ce72512f455f1652a54e588faa88fc7d0f607ac316"
+    },
+    {
+      "path": "generated/typescript/ArtifactACL.ts",
+      "sha256": "b2ecd39501ffa9db687136f39aa48b7335df384155bc00a6d8a8d849ed797f83"
+    },
+    {
+      "path": "generated/typescript/ArtifactRecord.ts",
+      "sha256": "41ec2b4a0bd5483a275bdcc6dbf8c2ad188e28534a89ce45ca1f55cbaf37a1d3"
+    },
+    {
+      "path": "generated/typescript/AuthorizedCatalog.ts",
+      "sha256": "59c4ba6b45a2b35ad2bfb434ebba3994a051296a0280320f22fa6e2036dfb788"
+    },
+    {
+      "path": "generated/typescript/AuthorizedScope.ts",
+      "sha256": "0e4e1cb55c415fa7a91c1fda6d500409657c11ac646220e5d3c4704158498524"
+    },
+    {
+      "path": "generated/typescript/BudgetReceipt.ts",
+      "sha256": "d3d3f0976612011a53151d37f5a9faa46a97a60662ad85fc95ea396cac025254"
+    },
+    {
+      "path": "generated/typescript/BuildSettings.ts",
+      "sha256": "3ee8de4d8da5a4a4dae18e48dc8e16d8d80460fc21102606a8c307ab3a01886f"
+    },
+    {
+      "path": "generated/typescript/CancelInput.ts",
+      "sha256": "4724ace69c9867aa1869bb8994e7b91d2aa9c01d7faec4cb711fe6f974ebbb8c"
+    },
+    {
+      "path": "generated/typescript/CatalogApproval.ts",
+      "sha256": "37bc54fd49da5c32c5f95c42f655c026e73b7fd949c1c0f0363a2b60da997b5e"
+    },
+    {
+      "path": "generated/typescript/CatalogConfirmationReceipt.ts",
+      "sha256": "b6977b4dbdbe3604a78af5230bc150b37b5d638e68011d48d7f92ff7d6e5fcba"
+    },
+    {
+      "path": "generated/typescript/CatalogDraft.ts",
+      "sha256": "f329376ef695cefd01aca8acd976a0a960fe183c6571dc323b51f3d1092c16c8"
+    },
+    {
+      "path": "generated/typescript/CatalogInspectInput.ts",
+      "sha256": "50363fd17835e8a7e1bff7723dba411552ed430e9c0cea3201b01db277e95ecb"
+    },
+    {
+      "path": "generated/typescript/CatalogInspectReceipt.ts",
+      "sha256": "9582971b53b4f57a9f025872487a233114ee8f77ebce0e4fd870481e463d5226"
+    },
+    {
+      "path": "generated/typescript/CatalogMetric.ts",
+      "sha256": "765b023bebe509bca0dd23aff705b5a4da35cd77ee702bd81f381346da983b80"
+    },
+    {
+      "path": "generated/typescript/CatalogPublishInput.ts",
+      "sha256": "378b9396b3417ddc67bd1bbe595a631bf535f7115a627d6916c5e2afaedf3d67"
+    },
+    {
+      "path": "generated/typescript/CatalogRelease.ts",
+      "sha256": "51be09a06e79cd709f2c8cae664325176b19c7da5888df0a621bd6a6fb48823f"
+    },
+    {
+      "path": "generated/typescript/ClarificationAnswer.ts",
+      "sha256": "99c8f1f4387ea21c0479e58ed977ad00609f9f0d26bca207dab3cebd6381e1b2"
+    },
+    {
+      "path": "generated/typescript/ClarificationSet.ts",
+      "sha256": "547318b6bf9791f5b2ad9f614b2a092325d5a694eedc64215797b51ec65d2500"
+    },
+    {
+      "path": "generated/typescript/ColumnSpec.ts",
+      "sha256": "65aa4e48c4c699db8aee4bb262b08870f89e2aafe36c456f208e5698bf7d822f"
+    },
+    {
+      "path": "generated/typescript/CommitReceipt.ts",
+      "sha256": "88e8503f66129e707929b6d499733784904c77481e2a5d6dc7f8fc08f270beae"
+    },
+    {
+      "path": "generated/typescript/CompilationOutput.ts",
+      "sha256": "03a6758714177c8205cf8834c674d8bc33f22b2cc1bfa7bad64bec3115b2d67f"
+    },
+    {
+      "path": "generated/typescript/Completeness.ts",
+      "sha256": "8796179747fa5cb919109ecac27013d5beb5b155989358fe26d484026ae46072"
+    },
+    {
+      "path": "generated/typescript/ConfirmationRecord.ts",
+      "sha256": "d8f9a8efd9829dbdac270d6bdd7ed371dd1d6a80c1a61a4832d565e033e896c3"
+    },
+    {
+      "path": "generated/typescript/ConnectionReceipt.ts",
+      "sha256": "8054a35e4ddeaf657bd47002cfba34c7c425f60b080fa9013659d70b087ade26"
+    },
+    {
+      "path": "generated/typescript/ConnectionRecord.ts",
+      "sha256": "9055cf1d1514eec66f3bb97e6188f1f0b209cf6cf5f8cb7184fceaf28629942a"
+    },
+    {
+      "path": "generated/typescript/ConnectionSpec.ts",
+      "sha256": "d2e9f21cf7ce8be3a504d6e6d8ad9f2108010ca01cf59230855c8560fc3f29c6"
+    },
+    {
+      "path": "generated/typescript/ContentArtifact.ts",
+      "sha256": "f14baa98a035db9407cf9f2413022a449e4cf7b470288fccbdc1599474218625"
+    },
+    {
+      "path": "generated/typescript/ContractRecord.ts",
+      "sha256": "96878687eb72dd927de706c36805dd228c54aa6cfce0fcbb94f9cc54b37ff342"
+    },
+    {
+      "path": "generated/typescript/CursorPage.ts",
+      "sha256": "4a0fccb9e16f51e9fadf8d6020935195745b67a38148eec4c4bd283b13a658f5"
+    },
+    {
+      "path": "generated/typescript/CursorPageInput.ts",
+      "sha256": "427ab4d63203f53f1efb301c79b52b45830a62c6a76bf4112c0d0b7fa3675f1b"
+    },
+    {
+      "path": "generated/typescript/DashboardDocument.ts",
+      "sha256": "50240e753a31d20c7098b621824250899b16179251476fb0f33befe84fac0da9"
+    },
+    {
+      "path": "generated/typescript/DashboardReadView.ts",
+      "sha256": "3c4651235e4b9aaf9103d93928cbef16bc32f40386f7d7d28f2ac4f89e2cbf3b"
+    },
+    {
+      "path": "generated/typescript/DocumentVersion.ts",
+      "sha256": "4f2258050b33ae126ea8f3176498a7bbf5f806e6e5faea7559d4b41919867101"
+    },
+    {
+      "path": "generated/typescript/EditProposal.ts",
+      "sha256": "29cf3380249a180af289c44422347e2a4626c8b57ba1f2a7e31edf327456fa7b"
+    },
+    {
+      "path": "generated/typescript/ErrorInfo.ts",
+      "sha256": "0bc8e6ece138bf51753f72516ec12a4663d5b1fc7bab85b0d14a2d7933c1f0f2"
+    },
+    {
+      "path": "generated/typescript/ErrorResponse.ts",
+      "sha256": "720d6179b7eec0fc185ede5a9e5309ba1311b4f2049e88d047ba4901f866fc07"
+    },
+    {
+      "path": "generated/typescript/EvidenceRecord.ts",
+      "sha256": "f05dee62f00ea3ea3740801578aaf377cb49097635e5aac921d46ea10c67a60f"
+    },
+    {
+      "path": "generated/typescript/EvidenceRef.ts",
+      "sha256": "703c6ce5a0011711ad46a081c403ffd07444fd54b230dca892e4f2922986c96b"
+    },
+    {
+      "path": "generated/typescript/ExecutionBundle.ts",
+      "sha256": "06f9ae1a90f44a94de83e832cd5ac7c2444c5daac4a76e7b8be4ead80b007060"
+    },
+    {
+      "path": "generated/typescript/ExecutionOutput.ts",
+      "sha256": "96f3ac13ce164beb4479625afa60e8fe4bd12bfd92b2b4f4a315b6d1ff49c161"
+    },
+    {
+      "path": "generated/typescript/ExecutionRecord.ts",
+      "sha256": "4a2baecc6df02e69984165dfb8954fc47061845b94418af5b60b90a2000c3cd7"
+    },
+    {
+      "path": "generated/typescript/FactSet.ts",
+      "sha256": "9cb4fbb2114b628eae7404524f301eab59e215d1e7d1ac5b9a3041729e13d42d"
+    },
+    {
+      "path": "generated/typescript/FieldRef.ts",
+      "sha256": "76281328920f8efcdb5ff3a8a7ca504221d963946652147855729f81de3a4bb1"
+    },
+    {
+      "path": "generated/typescript/GovernedPlan.ts",
+      "sha256": "83914953a8d6f6137ff53e049a14758d6000045c1d002944f4a10b06bbe3366d"
+    },
+    {
+      "path": "generated/typescript/HealthReport.ts",
+      "sha256": "5158acb7aaabcd50cc032bc71082821795546fde9d70aff40e92f8d0a42e28d0"
+    },
+    {
+      "path": "generated/typescript/ImportInput.ts",
+      "sha256": "9ceb0a968497431064e25352f992d21db60ea8a69e5cc4fb7ca954aecfab3445"
+    },
+    {
+      "path": "generated/typescript/ImportLimits.ts",
+      "sha256": "c6f9180dd50430f98b32a906276ae0fdd3ed46d07f52d6987410ff8ecaaffe69"
+    },
+    {
+      "path": "generated/typescript/ImportReceipt.ts",
+      "sha256": "016ca24cf6c6838462749af8946ac3558af88e033836d92ea627fb359f8d4a2c"
+    },
+    {
+      "path": "generated/typescript/JobSnapshot.ts",
+      "sha256": "61290eadecf343484bacc56f77c2eefb7b0132abd2e1795baf372b78e0b9cd52"
+    },
+    {
+      "path": "generated/typescript/LocalSessionInput.ts",
+      "sha256": "34a85de718e6b02d3528e29660176280ef28f2f3e8a3b91fca03e509bd947de3"
+    },
+    {
+      "path": "generated/typescript/ModelAttempt.ts",
+      "sha256": "c67c90f51fada0560de54f1a8bcca31f3571a931d1f5d52c65d892bc3c694986"
+    },
+    {
+      "path": "generated/typescript/ModelSettings.ts",
+      "sha256": "b43e3d85b43871a3cee5f81ae0a069ed21b1987c901370f1df1f11050eccfe51"
+    },
+    {
+      "path": "generated/typescript/OutputRefs.ts",
+      "sha256": "4cf6aae83935dcd3cf3bb5b7e42d27f9b183554dc8d6e10199aa177a44118628"
+    },
+    {
+      "path": "generated/typescript/ParamValue.ts",
+      "sha256": "18781dd79566682473c0770f5a5cbcb99462d68009090c8443bbee34f2711c3a"
+    },
+    {
+      "path": "generated/typescript/PlanResult.ts",
+      "sha256": "3a7ad42f3cb974edc492cc1ba4db7f95c529ef9342df03d01ef201f71ea0abd1"
+    },
+    {
+      "path": "generated/typescript/PlanningOutput.ts",
+      "sha256": "dfee1de4452564e3e5c7b858a88686b5666143c232baf0242c704e47d9967235"
+    },
+    {
+      "path": "generated/typescript/PolicyPublishInput.ts",
+      "sha256": "5531ce395a1bbd1aa6397eda50d44499cf676894610f32f8cb7d754bc6073b35"
+    },
+    {
+      "path": "generated/typescript/PolicyReceipt.ts",
+      "sha256": "00923ffb18fac04d774e00cab814404437c290b3bc0db61218ec412071edbb95"
+    },
+    {
+      "path": "generated/typescript/PolicyRelease.ts",
+      "sha256": "9fca8f7ca6d957340f2cdde3d7e1b6417dc45676d0ac0d82219eb3fb0a90bea8"
+    },
+    {
+      "path": "generated/typescript/Predicate.ts",
+      "sha256": "be76245e8de46374995ecde4f1e36a6b270a7c65d7d06da31c8783f1b3addd38"
+    },
+    {
+      "path": "generated/typescript/PreparedInputFile.ts",
+      "sha256": "ae22fe946769813c9d833af2ed36890552c67e31341cd44a206a208c17af4c96"
+    },
+    {
+      "path": "generated/typescript/PresentationSpec.ts",
+      "sha256": "7c3a42a55854c399c9f2386be12743d38f63a34497ef89a8b7e8a3e88aeeff54"
+    },
+    {
+      "path": "generated/typescript/ProviderConfig.ts",
+      "sha256": "745fb11904881dc4bd4ef60582c6bd1c7e68f0b59a7aaeb544a8ae462ac4ab0e"
+    },
+    {
+      "path": "generated/typescript/ProviderSetting.ts",
+      "sha256": "69a5bf22ec298d61afe23724f0ce5fdbce85faf4e367800556ca73da161fc09b"
+    },
+    {
+      "path": "generated/typescript/PublicAttempt.ts",
+      "sha256": "c2c8069b80dedb6ceed5a16e6decf61c787500b2df298e93abd582c5b9fe0201"
+    },
+    {
+      "path": "generated/typescript/PublicResource.ts",
+      "sha256": "a222ebc71a689f368745a118846e487f750b868b8cb288a8122ec2a3510a6d66"
+    },
+    {
+      "path": "generated/typescript/PublicSettings.ts",
+      "sha256": "423803d1c44ee21758795db2a6d0bfcaca889c7649e251e39400bc17d968bd25"
+    },
+    {
+      "path": "generated/typescript/PublishReceipt.ts",
+      "sha256": "b35efd9550b6e0fd9f3a8e934e8a820b5b56a201d35b441133d4de65bf175f2a"
+    },
+    {
+      "path": "generated/typescript/QueryEvidence.ts",
+      "sha256": "ba9f15019556e9bdde8a74ae7c347d1f77499f83f7994291eb7984a12194b636"
+    },
+    {
+      "path": "generated/typescript/QueryIR.ts",
+      "sha256": "84b3824d94dbfa0d262222b47baff730a9c1a5296fa05007960a9dbcbc6ff9b8"
+    },
+    {
+      "path": "generated/typescript/QueryRecipe.ts",
+      "sha256": "41c390ea6dc25a911308e34213ba590b860864ab5197fc5e64382834565d3529"
+    },
+    {
+      "path": "generated/typescript/QuerySettings.ts",
+      "sha256": "2960bc906cc1f0f8106f5709e184b13c3cf9cefbe888740e52078f3bb3677199"
+    },
+    {
+      "path": "generated/typescript/RefreshRequest.ts",
+      "sha256": "4bc2af8d52b2a34a4803cf74f5ba383d07070dd8b12cc1b3488d49c8c15b94a2"
+    },
+    {
+      "path": "generated/typescript/RefreshStatus.ts",
+      "sha256": "1e32dedb16257533aa5c969ec66abd8f34c7c73c1fee26844d3c376cda6378fc"
+    },
+    {
+      "path": "generated/typescript/RequestProposal.ts",
+      "sha256": "e8e693f81c878f30122b124dd2132628a0a47a68cd02a11c059eb878caeafdd9"
+    },
+    {
+      "path": "generated/typescript/RequestSubmission.ts",
+      "sha256": "b59a3837f3cf5d93253d2287f440c5595922b84218fbf01035e6b5908f882d26"
+    },
+    {
+      "path": "generated/typescript/ResourceRecord.ts",
+      "sha256": "2b689b1455aa18d87f2c435afd32cdc3fef129f61bb19673b063d69edd9e6c6d"
+    },
+    {
+      "path": "generated/typescript/ResourceRegisterInput.ts",
+      "sha256": "856da8eb522ab7bba12b54c43d988b235587f22f0b61b38186eb5c3771fccfba"
+    },
+    {
+      "path": "generated/typescript/ResultEnvelope.ts",
+      "sha256": "9372581873acff3bb746f826367977372131c86a21700773b042e2c2157229c2"
+    },
+    {
+      "path": "generated/typescript/RunBinding.ts",
+      "sha256": "1d0eafc38730f18396aeb19297f8c4b6d030f377afc09e597bdf66aa0ab97820"
+    },
+    {
+      "path": "generated/typescript/RunBindingEntry.ts",
+      "sha256": "4e0f860dbf00e784b98b2e81f547b57b443cd2e438de512b5907f0b6bbba6c16"
+    },
+    {
+      "path": "generated/typescript/RuntimeSettings.ts",
+      "sha256": "60f7676094e93f09dc965c099a13d86992de68c6691e36e60615162af84d3137"
+    },
+    {
+      "path": "generated/typescript/SafeSessionReceipt.ts",
+      "sha256": "fdaed36494d8dea9d435b2ccbfb8e9ed60e235f5c5e3d29961d66c836c2b1ef9"
+    },
+    {
+      "path": "generated/typescript/SamplePackColumn.ts",
+      "sha256": "48ac1e0852b6b3223ad314f164eacfe1ad1ab2a654b317d30e35ff1f120f9164"
+    },
+    {
+      "path": "generated/typescript/SamplePackFile.ts",
+      "sha256": "f075d7697468d1cca76292c9cbb3480e8f999be60fd887fd88a658d3eb9f6bf9"
+    },
+    {
+      "path": "generated/typescript/SamplePackManifest.ts",
+      "sha256": "3efc967a0082d78633ef25073ad30e77b7de51c2c8fcd318cae4474d4cb0941a"
+    },
+    {
+      "path": "generated/typescript/SamplePackPrimaryKey.ts",
+      "sha256": "af0523eb66a3f35f952073b15d0865d42b148a9450747d3db08357663b59369c"
+    },
+    {
+      "path": "generated/typescript/SamplePackProvenance.ts",
+      "sha256": "bb9b823bc7cfb726323a1d178984869e3fdae0fae3a05dde6ed264dfc5f2033f"
+    },
+    {
+      "path": "generated/typescript/ServiceResult.ts",
+      "sha256": "113e5e90499ca236002393b46fd7245172f1ea2acd8101f0f63331ad9514f6bd"
+    },
+    {
+      "path": "generated/typescript/SessionCreateInput.ts",
+      "sha256": "86bc053862675ff74ea9b6feb0f96d28e99ad071c32ff2263a1ba9391f24aa88"
+    },
+    {
+      "path": "generated/typescript/SessionView.ts",
+      "sha256": "b554bd7959f34fc114dcc653611ab0f535fa9072d4defdd7c5df854bab6d1930"
+    },
+    {
+      "path": "generated/typescript/SourceSnapshot.ts",
+      "sha256": "5968ebfb7450abfe84eab1bf12b2b52eaf2e7baf972f91b60c866761c4d3ca05"
+    },
+    {
+      "path": "generated/typescript/StopReceipt.ts",
+      "sha256": "aa0788ed85abea27efbff69978e378635aecf7192d6979d41a4265d3bc1392cf"
+    },
+    {
+      "path": "generated/typescript/SyntheticSessionInput.ts",
+      "sha256": "af799992523320008055d125e33ec5ad789b0f03ab0e59c1d1c755e40cb6cd65"
+    },
+    {
+      "path": "generated/typescript/TaskEvent.ts",
+      "sha256": "1d144cb2b1f1a52db9f16c98fb23c632b08b3b4949226f19fbb2fdb431fbf0a1"
+    },
+    {
+      "path": "generated/typescript/TerminalCommit.ts",
+      "sha256": "506715c5cef2653e059e40cf2e8015a04355df0c5e1f41bf0cc46859a2870bd9"
+    },
+    {
+      "path": "generated/typescript/TimeWindow.ts",
+      "sha256": "86ea8fe9b34eb2ed1bb65e24e47152d809c946af13844208aa66d65a811d3456"
+    },
+    {
+      "path": "generated/typescript/UpReceipt.ts",
+      "sha256": "9df1ca21ee1c352e522504349bba77d804b208df9076b848deb21eae8982c219"
+    },
+    {
+      "path": "generated/typescript/VersionPins.ts",
+      "sha256": "74228afa24fb1da59d3654a95264b55d9a8bf1d42a9e9959491d5b6b0af73859"
+    },
+    {
+      "path": "generated/typescript/VersionSummary.ts",
+      "sha256": "989d1ad7400b0cfb7f7afbd8959fedec22f84e885716413850eddb6cfad1d0da"
+    },
+    {
+      "path": "generated/typescript/WorkspaceCreateInput.ts",
+      "sha256": "b69c6c6740554b916fd23cd9b6cc0306ea983cc97f5bdc718924b3844353ee20"
+    },
+    {
+      "path": "generated/typescript/WorkspaceReceipt.ts",
+      "sha256": "3aa9e9deeb8a5c59ebb1072b7d3bac4b0c0ddcd95a1d0cbdd257e94c58c00be9"
+    },
+    {
+      "path": "generated/typescript/generic-consumer-check.ts",
+      "sha256": "23f8e44c880dc847988ac2b3ae2d6e4231c9c9654e2f02ea81cc7beabcd87371"
+    },
+    {
+      "path": "generated/typescript/index.ts",
+      "sha256": "239fdc8e52317b720bbed8761da78fa85a7f81fc4d50b8c2d9253d08876a8d5b"
+    },
+    {
+      "path": "src/openbi/domain/contracts/__init__.py",
+      "sha256": "ad9ed528b9efa9de518523298c1e6b6be03e3e9d7ad88144cde7f39e933b965e"
+    },
+    {
+      "path": "src/openbi/domain/contracts/auxiliary.py",
+      "sha256": "45c00a3fd7a8a24641de41f0ba5f00112d68fbf972d11b770615f339bf3089f7"
+    },
+    {
+      "path": "src/openbi/domain/contracts/common.py",
+      "sha256": "0c010a19b8998a20cec6a7060471f8b1e3afde46e0c63de3991c745f9e88c57a"
+    },
+    {
+      "path": "src/openbi/domain/contracts/registry.py",
+      "sha256": "75bdff11b5a728228a9ef20dbdb5b544e5dfcc9769c1bb9966737a7eeb4385a8"
+    },
+    {
+      "path": "src/openbi/domain/contracts/roots.py",
+      "sha256": "259d674615746101af7985ff0fc43b2aac46dbe5ba3815024adfa7414f0c477e"
+    },
+    {
+      "path": "src/openbi/domain/contracts/timezones.py",
+      "sha256": "b69bafcaa533fd0b4a526bcef79cfd226a2adccb6212ddc16e121ff7b126b149"
+    }
+  ],
+  "format_version": 1,
+  "generic_limit": "Published runtime schemas validate the registered concrete defaults only; TS generics require the matching payload runtime adapter at each API boundary.",
+  "generic_types": {
+    "PlanResult": {
+      "default": "PlanningOutput",
+      "parameter": "T",
+      "source_alias": "PlanResult"
+    },
+    "ServiceResult": {
+      "default": "CommitReceipt",
+      "parameter": "T",
+      "source_alias": "ServiceResult"
+    }
+  },
+  "root_count": 20,
+  "schemas": [
+    {
+      "$id": "urn:openbi:contract:common:v1",
+      "group": "COMMON",
+      "name": "CommonDefinitions",
+      "path": "contracts/schemas/common.json",
+      "serialization_sha256": "24801d1b0a5d6d7d4821fa052a31cd557c12c36a0fc3001fd3fc957105d39c2b",
+      "validation_sha256": "24801d1b0a5d6d7d4821fa052a31cd557c12c36a0fc3001fd3fc957105d39c2b"
+    },
+    {
+      "$id": "urn:openbi:contract:connection_spec:v1",
+      "group": "ROOT",
+      "name": "ConnectionSpec",
+      "path": "contracts/schemas/connection_spec.json",
+      "serialization_sha256": "c276380df08498c76c895790044458c9e48c622e583bdff49c6bbaa2b0d482d1",
+      "validation_sha256": "c276380df08498c76c895790044458c9e48c622e583bdff49c6bbaa2b0d482d1"
+    },
+    {
+      "$id": "urn:openbi:contract:source_snapshot:v1",
+      "group": "ROOT",
+      "name": "SourceSnapshot",
+      "path": "contracts/schemas/source_snapshot.json",
+      "serialization_sha256": "2d40be12d0b4fb71286453f39b2792a617d38ddd8285461a066c31f2956e6b5a",
+      "validation_sha256": "2d40be12d0b4fb71286453f39b2792a617d38ddd8285461a066c31f2956e6b5a"
+    },
+    {
+      "$id": "urn:openbi:contract:contract_record:v1",
+      "group": "ROOT",
+      "name": "ContractRecord",
+      "path": "contracts/schemas/contract_record.json",
+      "serialization_sha256": "fd7fb2933dbaaa108928ed1167512ab02566f22ad81661eec672b10478f40ffb",
+      "validation_sha256": "fd7fb2933dbaaa108928ed1167512ab02566f22ad81661eec672b10478f40ffb"
+    },
+    {
+      "$id": "urn:openbi:contract:catalog_release:v1",
+      "group": "ROOT",
+      "name": "CatalogRelease",
+      "path": "contracts/schemas/catalog_release.json",
+      "serialization_sha256": "54ffe382899d102ed975a42797e7347826341591baab1948d3691fc78d529777",
+      "validation_sha256": "54ffe382899d102ed975a42797e7347826341591baab1948d3691fc78d529777"
+    },
+    {
+      "$id": "urn:openbi:contract:access_context:v1",
+      "group": "ROOT",
+      "name": "AccessContext",
+      "path": "contracts/schemas/access_context.json",
+      "serialization_sha256": "7b4d91b2bd203358751fd860c135e07feb75644aee4a81686edd11d22d4870da",
+      "validation_sha256": "7b4d91b2bd203358751fd860c135e07feb75644aee4a81686edd11d22d4870da"
+    },
+    {
+      "$id": "urn:openbi:contract:policy_release:v1",
+      "group": "ROOT",
+      "name": "PolicyRelease",
+      "path": "contracts/schemas/policy_release.json",
+      "serialization_sha256": "fedb9da3bd99191372ba237d2a838ba9f7e39bc87501a11714ca1295206f0d08",
+      "validation_sha256": "fedb9da3bd99191372ba237d2a838ba9f7e39bc87501a11714ca1295206f0d08"
+    },
+    {
+      "$id": "urn:openbi:contract:request_submission:v1",
+      "group": "ROOT",
+      "name": "RequestSubmission",
+      "path": "contracts/schemas/request_submission.json",
+      "serialization_sha256": "9e4b555f68f3ac41d684bcb2a7f092e101f416f0011cf736f2663d461a8f4b83",
+      "validation_sha256": "9e4b555f68f3ac41d684bcb2a7f092e101f416f0011cf736f2663d461a8f4b83"
+    },
+    {
+      "$id": "urn:openbi:contract:request_proposal:v1",
+      "group": "ROOT",
+      "name": "RequestProposal",
+      "path": "contracts/schemas/request_proposal.json",
+      "serialization_sha256": "3a72e949bdf4f1250baa6c240acfbc855c7d76a85e3fffef184e6aa3e42a6a58",
+      "validation_sha256": "3a72e949bdf4f1250baa6c240acfbc855c7d76a85e3fffef184e6aa3e42a6a58"
+    },
+    {
+      "$id": "urn:openbi:contract:edit_proposal:v1",
+      "group": "ROOT",
+      "name": "EditProposal",
+      "path": "contracts/schemas/edit_proposal.json",
+      "serialization_sha256": "0fe50c619f87c446b672adf11de6e3d5cb414c4a4b786c00c033b06e08de2261",
+      "validation_sha256": "0fe50c619f87c446b672adf11de6e3d5cb414c4a4b786c00c033b06e08de2261"
+    },
+    {
+      "$id": "urn:openbi:contract:clarification_set:v1",
+      "group": "ROOT",
+      "name": "ClarificationSet",
+      "path": "contracts/schemas/clarification_set.json",
+      "serialization_sha256": "c9c3b6a134ba8be8cf48ef51c72a3a9e5d3c3f96eae76b10cc6906116b752269",
+      "validation_sha256": "c9c3b6a134ba8be8cf48ef51c72a3a9e5d3c3f96eae76b10cc6906116b752269"
+    },
+    {
+      "$id": "urn:openbi:contract:governed_plan:v1",
+      "group": "ROOT",
+      "name": "GovernedPlan",
+      "path": "contracts/schemas/governed_plan.json",
+      "serialization_sha256": "0ce5d46b878223980f6fb0f6b82805edcf844cfd6f8b3159f2caf73bf52e7a79",
+      "validation_sha256": "0ce5d46b878223980f6fb0f6b82805edcf844cfd6f8b3159f2caf73bf52e7a79"
+    },
+    {
+      "$id": "urn:openbi:contract:query_ir:v1",
+      "group": "ROOT",
+      "name": "QueryIR",
+      "path": "contracts/schemas/query_ir.json",
+      "serialization_sha256": "3b0a5beb2911b359a8d0529ef8f2caa965bc9b05b1fd7edaddbd7742f6a51082",
+      "validation_sha256": "3b0a5beb2911b359a8d0529ef8f2caa965bc9b05b1fd7edaddbd7742f6a51082"
+    },
+    {
+      "$id": "urn:openbi:contract:execution_bundle:v1",
+      "group": "ROOT",
+      "name": "ExecutionBundle",
+      "path": "contracts/schemas/execution_bundle.json",
+      "serialization_sha256": "8d14c284e104333007febd60b637826f1bda5b7bb951774f4630dbb341e10c23",
+      "validation_sha256": "8d14c284e104333007febd60b637826f1bda5b7bb951774f4630dbb341e10c23"
+    },
+    {
+      "$id": "urn:openbi:contract:query_evidence:v1",
+      "group": "ROOT",
+      "name": "QueryEvidence",
+      "path": "contracts/schemas/query_evidence.json",
+      "serialization_sha256": "1a0102a2b3a0f4999939a39bb0919ec4fa1a0f4813bc71a146399d4e5161b922",
+      "validation_sha256": "1a0102a2b3a0f4999939a39bb0919ec4fa1a0f4813bc71a146399d4e5161b922"
+    },
+    {
+      "$id": "urn:openbi:contract:result_envelope:v1",
+      "group": "ROOT",
+      "name": "ResultEnvelope",
+      "path": "contracts/schemas/result_envelope.json",
+      "serialization_sha256": "7b92e129d35fdf25894d080bc990568248e566eca86e9fd5028dce46f31e69dd",
+      "validation_sha256": "7b92e129d35fdf25894d080bc990568248e566eca86e9fd5028dce46f31e69dd"
+    },
+    {
+      "$id": "urn:openbi:contract:fact_set:v1",
+      "group": "ROOT",
+      "name": "FactSet",
+      "path": "contracts/schemas/fact_set.json",
+      "serialization_sha256": "0aa60f22403b06ed7b2048babf5e71366ece48723abd72e5ec686106b789b9b5",
+      "validation_sha256": "0aa60f22403b06ed7b2048babf5e71366ece48723abd72e5ec686106b789b9b5"
+    },
+    {
+      "$id": "urn:openbi:contract:dashboard_document:v1",
+      "group": "ROOT",
+      "name": "DashboardDocument",
+      "path": "contracts/schemas/dashboard_document.json",
+      "serialization_sha256": "310dcd3f0c58dce491bb3622d401c547b31e330b1db6a5cb0cd0bdebb6a6d7bd",
+      "validation_sha256": "310dcd3f0c58dce491bb3622d401c547b31e330b1db6a5cb0cd0bdebb6a6d7bd"
+    },
+    {
+      "$id": "urn:openbi:contract:document_version:v1",
+      "group": "ROOT",
+      "name": "DocumentVersion",
+      "path": "contracts/schemas/document_version.json",
+      "serialization_sha256": "0321efe599db63f4e58b089e945edb6fd9b54e4e394f6dad42e9e6a26327d7b8",
+      "validation_sha256": "0321efe599db63f4e58b089e945edb6fd9b54e4e394f6dad42e9e6a26327d7b8"
+    },
+    {
+      "$id": "urn:openbi:contract:job_snapshot:v1",
+      "group": "ROOT",
+      "name": "JobSnapshot",
+      "path": "contracts/schemas/job_snapshot.json",
+      "serialization_sha256": "7fef95627a39316454d310c42e83edb984fd3cf59565f116b3d1a1797063d41b",
+      "validation_sha256": "7fef95627a39316454d310c42e83edb984fd3cf59565f116b3d1a1797063d41b"
+    },
+    {
+      "$id": "urn:openbi:contract:task_event:v1",
+      "group": "ROOT",
+      "name": "TaskEvent",
+      "path": "contracts/schemas/task_event.json",
+      "serialization_sha256": "cab5dbfa1d7519963fafbaf73904253753639d1646a03d874edfa4fa3ac84f7c",
+      "validation_sha256": "cab5dbfa1d7519963fafbaf73904253753639d1646a03d874edfa4fa3ac84f7c"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:VersionPins:v1",
+      "group": "AUX",
+      "name": "VersionPins",
+      "path": "contracts/auxiliary/VersionPins.schema.json",
+      "serialization_sha256": "753df741eaa842f9f5dd7b540cc481c3ff92856c1fb3cf418d75f5d7fb128216",
+      "validation_sha256": "753df741eaa842f9f5dd7b540cc481c3ff92856c1fb3cf418d75f5d7fb128216"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:FieldRef:v1",
+      "group": "AUX",
+      "name": "FieldRef",
+      "path": "contracts/auxiliary/FieldRef.schema.json",
+      "serialization_sha256": "12b852b03924f6c5ffb7b5222271b2959c395fcc05f800e019503dacb5eed5cc",
+      "validation_sha256": "12b852b03924f6c5ffb7b5222271b2959c395fcc05f800e019503dacb5eed5cc"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:EvidenceRef:v1",
+      "group": "AUX",
+      "name": "EvidenceRef",
+      "path": "contracts/auxiliary/EvidenceRef.schema.json",
+      "serialization_sha256": "0b9ec34427a9bc40807e3a6a32f5859fe2390d5255cead55dc96c75ab4072baf",
+      "validation_sha256": "0b9ec34427a9bc40807e3a6a32f5859fe2390d5255cead55dc96c75ab4072baf"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:ParamValue:v1",
+      "group": "AUX",
+      "name": "ParamValue",
+      "path": "contracts/auxiliary/ParamValue.schema.json",
+      "serialization_sha256": "9189f60606036a37d4c6b0817a13d1c50584243a77f4cc94527941d47d0a3156",
+      "validation_sha256": "9189f60606036a37d4c6b0817a13d1c50584243a77f4cc94527941d47d0a3156"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:Predicate:v1",
+      "group": "AUX",
+      "name": "Predicate",
+      "path": "contracts/auxiliary/Predicate.schema.json",
+      "serialization_sha256": "bb67fd646914643ee639f77fe3cdc7bd6922964097afb3cd49548214880ecc15",
+      "validation_sha256": "bb67fd646914643ee639f77fe3cdc7bd6922964097afb3cd49548214880ecc15"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:TimeWindow:v1",
+      "group": "AUX",
+      "name": "TimeWindow",
+      "path": "contracts/auxiliary/TimeWindow.schema.json",
+      "serialization_sha256": "73aa3f89e8540230e51615b9ca920f297bf45d00049b3c17026130e57fd32b1d",
+      "validation_sha256": "73aa3f89e8540230e51615b9ca920f297bf45d00049b3c17026130e57fd32b1d"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:ColumnSpec:v1",
+      "group": "AUX",
+      "name": "ColumnSpec",
+      "path": "contracts/auxiliary/ColumnSpec.schema.json",
+      "serialization_sha256": "44d270f3db3bee87ec6c8bc8a79944e2a339ba479ee420a1b6062f1a040be549",
+      "validation_sha256": "44d270f3db3bee87ec6c8bc8a79944e2a339ba479ee420a1b6062f1a040be549"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:Completeness:v1",
+      "group": "AUX",
+      "name": "Completeness",
+      "path": "contracts/auxiliary/Completeness.schema.json",
+      "serialization_sha256": "010bcb694a3a8342de5ae8d0bab62a26ac587378ff1bbf4e7fb5e85a642107b4",
+      "validation_sha256": "010bcb694a3a8342de5ae8d0bab62a26ac587378ff1bbf4e7fb5e85a642107b4"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:OutputRefs:v1",
+      "group": "AUX",
+      "name": "OutputRefs",
+      "path": "contracts/auxiliary/OutputRefs.schema.json",
+      "serialization_sha256": "db2a3256c2db52d6557dea2fdd156044668367ef7aeb7a09c9bb49bed9d4f869",
+      "validation_sha256": "db2a3256c2db52d6557dea2fdd156044668367ef7aeb7a09c9bb49bed9d4f869"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:ErrorInfo:v1",
+      "group": "AUX",
+      "name": "ErrorInfo",
+      "path": "contracts/auxiliary/ErrorInfo.schema.json",
+      "serialization_sha256": "e3671616e3c677e69751dd31ceb561413905efbdc41936742da157dd01b863d0",
+      "validation_sha256": "e3671616e3c677e69751dd31ceb561413905efbdc41936742da157dd01b863d0"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:BudgetReceipt:v1",
+      "group": "AUX",
+      "name": "BudgetReceipt",
+      "path": "contracts/auxiliary/BudgetReceipt.schema.json",
+      "serialization_sha256": "75a09aa4c216b068912bc3d6ded7eb2573bfe4c32c403b22c4e02ba82b61d7c0",
+      "validation_sha256": "75a09aa4c216b068912bc3d6ded7eb2573bfe4c32c403b22c4e02ba82b61d7c0"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:WorkspaceCreateInput:v1",
+      "group": "AUX",
+      "name": "WorkspaceCreateInput",
+      "path": "contracts/auxiliary/WorkspaceCreateInput.schema.json",
+      "serialization_sha256": "933acc72b177e7b6929bdbff7e753df79c70b36c8298b7ff6cf86bd3c3f614df",
+      "validation_sha256": "933acc72b177e7b6929bdbff7e753df79c70b36c8298b7ff6cf86bd3c3f614df"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:WorkspaceReceipt:v1",
+      "group": "AUX",
+      "name": "WorkspaceReceipt",
+      "path": "contracts/auxiliary/WorkspaceReceipt.schema.json",
+      "serialization_sha256": "d3a0b4af5ef2a5f9ca09bf04021e2d6f10e093e3515026e3e1746d8da60013c4",
+      "validation_sha256": "d3a0b4af5ef2a5f9ca09bf04021e2d6f10e093e3515026e3e1746d8da60013c4"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:ResourceRegisterInput:v1",
+      "group": "AUX",
+      "name": "ResourceRegisterInput",
+      "path": "contracts/auxiliary/ResourceRegisterInput.schema.json",
+      "serialization_sha256": "521be79ac3ab1145b487897aeece2127153b5f18ccc6cf7ecc143af0df16fc0f",
+      "validation_sha256": "521be79ac3ab1145b487897aeece2127153b5f18ccc6cf7ecc143af0df16fc0f"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:ResourceRecord:v1",
+      "group": "AUX",
+      "name": "ResourceRecord",
+      "path": "contracts/auxiliary/ResourceRecord.schema.json",
+      "serialization_sha256": "cc98b653d3426002579b4f28758c6992de24962a8a45f5f5770cd7968d5cb895",
+      "validation_sha256": "cc98b653d3426002579b4f28758c6992de24962a8a45f5f5770cd7968d5cb895"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:PublicResource:v1",
+      "group": "AUX",
+      "name": "PublicResource",
+      "path": "contracts/auxiliary/PublicResource.schema.json",
+      "serialization_sha256": "9e0975790a0b96703eb4babf7032c49b0b59101c59973f62dd05e37f7f5bdf49",
+      "validation_sha256": "9e0975790a0b96703eb4babf7032c49b0b59101c59973f62dd05e37f7f5bdf49"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:CatalogDraft:v1",
+      "group": "AUX",
+      "name": "CatalogDraft",
+      "path": "contracts/auxiliary/CatalogDraft.schema.json",
+      "serialization_sha256": "02fd5f473662dc9e3b2be4cd9a836b2e46df215371b6c809d332b2d8342f1c0b",
+      "validation_sha256": "02fd5f473662dc9e3b2be4cd9a836b2e46df215371b6c809d332b2d8342f1c0b"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:CatalogApproval:v1",
+      "group": "AUX",
+      "name": "CatalogApproval",
+      "path": "contracts/auxiliary/CatalogApproval.schema.json",
+      "serialization_sha256": "28a2aeb17630d8253995cad6c3e0e42d4e55a1cd166558ace42b409119a89fbf",
+      "validation_sha256": "28a2aeb17630d8253995cad6c3e0e42d4e55a1cd166558ace42b409119a89fbf"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:ConfirmationRecord:v1",
+      "group": "AUX",
+      "name": "ConfirmationRecord",
+      "path": "contracts/auxiliary/ConfirmationRecord.schema.json",
+      "serialization_sha256": "8c329c79754760eccc3a042fc8567ca0c2c86cea0aa6fafdcc7d1844827c8c2b",
+      "validation_sha256": "8c329c79754760eccc3a042fc8567ca0c2c86cea0aa6fafdcc7d1844827c8c2b"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:PublishReceipt:v1",
+      "group": "AUX",
+      "name": "PublishReceipt",
+      "path": "contracts/auxiliary/PublishReceipt.schema.json",
+      "serialization_sha256": "c0a39daf717ece3b158349a7ec525a5c3c815d63cb29d9652fecf62b011a23b2",
+      "validation_sha256": "c0a39daf717ece3b158349a7ec525a5c3c815d63cb29d9652fecf62b011a23b2"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:EvidenceRecord:v1",
+      "group": "AUX",
+      "name": "EvidenceRecord",
+      "path": "contracts/auxiliary/EvidenceRecord.schema.json",
+      "serialization_sha256": "da7caeee3c25323bee9ca0d9b4c7458dd4e5ae47836868c95365d4c647b9c00f",
+      "validation_sha256": "da7caeee3c25323bee9ca0d9b4c7458dd4e5ae47836868c95365d4c647b9c00f"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:ConnectionRecord:v1",
+      "group": "AUX",
+      "name": "ConnectionRecord",
+      "path": "contracts/auxiliary/ConnectionRecord.schema.json",
+      "serialization_sha256": "8a0929e59b78d7484a5a37e04fc100fc5875856f750d4d5ba2e9bf76eb45e699",
+      "validation_sha256": "8a0929e59b78d7484a5a37e04fc100fc5875856f750d4d5ba2e9bf76eb45e699"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:ArtifactACL:v1",
+      "group": "AUX",
+      "name": "ArtifactACL",
+      "path": "contracts/auxiliary/ArtifactACL.schema.json",
+      "serialization_sha256": "f4c08640a6bb9e2a399745ff6d94e54ca27626e9e713e00f7aa1332613f5c7af",
+      "validation_sha256": "f4c08640a6bb9e2a399745ff6d94e54ca27626e9e713e00f7aa1332613f5c7af"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:QueryRecipe:v1",
+      "group": "AUX",
+      "name": "QueryRecipe",
+      "path": "contracts/auxiliary/QueryRecipe.schema.json",
+      "serialization_sha256": "167d600267d9b75d51e02451ce1040ea2d7025011ab88566872fc725e7657118",
+      "validation_sha256": "167d600267d9b75d51e02451ce1040ea2d7025011ab88566872fc725e7657118"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:ExecutionRecord:v1",
+      "group": "AUX",
+      "name": "ExecutionRecord",
+      "path": "contracts/auxiliary/ExecutionRecord.schema.json",
+      "serialization_sha256": "853d58af627645cf7b3e01fdfe0a0803d09a663c3e83133e348c313af9444e7e",
+      "validation_sha256": "853d58af627645cf7b3e01fdfe0a0803d09a663c3e83133e348c313af9444e7e"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:ModelAttempt:v1",
+      "group": "AUX",
+      "name": "ModelAttempt",
+      "path": "contracts/auxiliary/ModelAttempt.schema.json",
+      "serialization_sha256": "d9575a6c45e7948455f682f1f954a07359271e4d524aa65db5678bc351cf67f2",
+      "validation_sha256": "d9575a6c45e7948455f682f1f954a07359271e4d524aa65db5678bc351cf67f2"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:PublicAttempt:v1",
+      "group": "AUX",
+      "name": "PublicAttempt",
+      "path": "contracts/auxiliary/PublicAttempt.schema.json",
+      "serialization_sha256": "0cae93bde45f0c6ebb6a551029a7a945970d3f486a5c709b504c5f9446408bd7",
+      "validation_sha256": "0cae93bde45f0c6ebb6a551029a7a945970d3f486a5c709b504c5f9446408bd7"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:LocalSessionInput:v1",
+      "group": "AUX",
+      "name": "LocalSessionInput",
+      "path": "contracts/auxiliary/LocalSessionInput.schema.json",
+      "serialization_sha256": "b80a4b07089dfcdd65e666e19ab58a5c1eaf3ac1618226e4ba52f90623b5b91e",
+      "validation_sha256": "b80a4b07089dfcdd65e666e19ab58a5c1eaf3ac1618226e4ba52f90623b5b91e"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:SyntheticSessionInput:v1",
+      "group": "AUX",
+      "name": "SyntheticSessionInput",
+      "path": "contracts/auxiliary/SyntheticSessionInput.schema.json",
+      "serialization_sha256": "875b9c61210a896bbc894f7476cdae9c0558948cd871f8907794e9e0bbd32b53",
+      "validation_sha256": "875b9c61210a896bbc894f7476cdae9c0558948cd871f8907794e9e0bbd32b53"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:SessionView:v1",
+      "group": "AUX",
+      "name": "SessionView",
+      "path": "contracts/auxiliary/SessionView.schema.json",
+      "serialization_sha256": "08d7f92e6b7fac3d78b343498a56188cd70513a50caf37d85061bad617be2aa5",
+      "validation_sha256": "08d7f92e6b7fac3d78b343498a56188cd70513a50caf37d85061bad617be2aa5"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:ClarificationAnswer:v1",
+      "group": "AUX",
+      "name": "ClarificationAnswer",
+      "path": "contracts/auxiliary/ClarificationAnswer.schema.json",
+      "serialization_sha256": "6136860042ec05012b16e2f8b63a3a613f5e0d62e80160aead3a1728792f476f",
+      "validation_sha256": "6136860042ec05012b16e2f8b63a3a613f5e0d62e80160aead3a1728792f476f"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:CancelInput:v1",
+      "group": "AUX",
+      "name": "CancelInput",
+      "path": "contracts/auxiliary/CancelInput.schema.json",
+      "serialization_sha256": "9b04ab08e5ffd65e924b70b1960502381855bc096e2898d07b75bbf4e74395ce",
+      "validation_sha256": "9b04ab08e5ffd65e924b70b1960502381855bc096e2898d07b75bbf4e74395ce"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:PolicyPublishInput:v1",
+      "group": "AUX",
+      "name": "PolicyPublishInput",
+      "path": "contracts/auxiliary/PolicyPublishInput.schema.json",
+      "serialization_sha256": "17edd067ab772107e41e098f6682c32166a8786c431accfd2c8a88a3c183a1fd",
+      "validation_sha256": "17edd067ab772107e41e098f6682c32166a8786c431accfd2c8a88a3c183a1fd"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:PolicyReceipt:v1",
+      "group": "AUX",
+      "name": "PolicyReceipt",
+      "path": "contracts/auxiliary/PolicyReceipt.schema.json",
+      "serialization_sha256": "8a9179cbefac8fdcf188f0d470ea4905b4231eff0b0e62f83e29c9469a5c1301",
+      "validation_sha256": "8a9179cbefac8fdcf188f0d470ea4905b4231eff0b0e62f83e29c9469a5c1301"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:ServiceResult:v1",
+      "group": "AUX",
+      "name": "ServiceResult",
+      "path": "contracts/auxiliary/ServiceResult.schema.json",
+      "serialization_sha256": "586278cd81af3ad8f38c4d05d2dd7b1dedb6384b628b7b1bb132e8c1bc1170f1",
+      "validation_sha256": "586278cd81af3ad8f38c4d05d2dd7b1dedb6384b628b7b1bb132e8c1bc1170f1"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:PlanResult:v1",
+      "group": "AUX",
+      "name": "PlanResult",
+      "path": "contracts/auxiliary/PlanResult.schema.json",
+      "serialization_sha256": "208e8ae94eeb3a45f5a768f4f4b70824a8920c24bb72bd38e4f503a1b8b328ab",
+      "validation_sha256": "208e8ae94eeb3a45f5a768f4f4b70824a8920c24bb72bd38e4f503a1b8b328ab"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:TerminalCommit:v1",
+      "group": "AUX",
+      "name": "TerminalCommit",
+      "path": "contracts/auxiliary/TerminalCommit.schema.json",
+      "serialization_sha256": "c15984a69d1af629b122dafc05c172ecb4374ad76a873e493c2ca7b3b22ca8a3",
+      "validation_sha256": "c15984a69d1af629b122dafc05c172ecb4374ad76a873e493c2ca7b3b22ca8a3"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:CommitReceipt:v1",
+      "group": "AUX",
+      "name": "CommitReceipt",
+      "path": "contracts/auxiliary/CommitReceipt.schema.json",
+      "serialization_sha256": "4b7a402ff26c0b1d8b864464c8e3153371e718f15b4eb1d34d92c8631edbe146",
+      "validation_sha256": "4b7a402ff26c0b1d8b864464c8e3153371e718f15b4eb1d34d92c8631edbe146"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:RuntimeSettings:v1",
+      "group": "AUX",
+      "name": "RuntimeSettings",
+      "path": "contracts/auxiliary/RuntimeSettings.schema.json",
+      "serialization_sha256": "564aa74419879e3549431a0cb70536368cfa38b373fac0626065433850e520c0",
+      "validation_sha256": "564aa74419879e3549431a0cb70536368cfa38b373fac0626065433850e520c0"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:ProviderSetting:v1",
+      "group": "AUX",
+      "name": "ProviderSetting",
+      "path": "contracts/auxiliary/ProviderSetting.schema.json",
+      "serialization_sha256": "836755021672e05f161f861d02fab4eac8c0ba05c778ffcb440d1a1c65cf4bfd",
+      "validation_sha256": "836755021672e05f161f861d02fab4eac8c0ba05c778ffcb440d1a1c65cf4bfd"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:QuerySettings:v1",
+      "group": "AUX",
+      "name": "QuerySettings",
+      "path": "contracts/auxiliary/QuerySettings.schema.json",
+      "serialization_sha256": "4d52177df6b472f3cc0719ca273f547c44d38348a5848c5af9e0c598bc1cdae6",
+      "validation_sha256": "4d52177df6b472f3cc0719ca273f547c44d38348a5848c5af9e0c598bc1cdae6"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:ImportLimits:v1",
+      "group": "AUX",
+      "name": "ImportLimits",
+      "path": "contracts/auxiliary/ImportLimits.schema.json",
+      "serialization_sha256": "31d147d3ded40e9931c2b9b59c8871baaa181b359b5cb65e53073309415c11bb",
+      "validation_sha256": "31d147d3ded40e9931c2b9b59c8871baaa181b359b5cb65e53073309415c11bb"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:ModelSettings:v1",
+      "group": "AUX",
+      "name": "ModelSettings",
+      "path": "contracts/auxiliary/ModelSettings.schema.json",
+      "serialization_sha256": "fe7b4a34ecb781184dcb536535ea2f8ae482b735f82552a14acdfa3a7ca2d7a9",
+      "validation_sha256": "fe7b4a34ecb781184dcb536535ea2f8ae482b735f82552a14acdfa3a7ca2d7a9"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:BuildSettings:v1",
+      "group": "AUX",
+      "name": "BuildSettings",
+      "path": "contracts/auxiliary/BuildSettings.schema.json",
+      "serialization_sha256": "c94ee365f6544fa55213dba626d8ee7dd2ee68de15ad6c0d9a07e869fdb6437e",
+      "validation_sha256": "c94ee365f6544fa55213dba626d8ee7dd2ee68de15ad6c0d9a07e869fdb6437e"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:PublicSettings:v1",
+      "group": "AUX",
+      "name": "PublicSettings",
+      "path": "contracts/auxiliary/PublicSettings.schema.json",
+      "serialization_sha256": "3648430bb454035f5d070e6b1a62d2d51b083843ed18793d2247af72c39a3f41",
+      "validation_sha256": "3648430bb454035f5d070e6b1a62d2d51b083843ed18793d2247af72c39a3f41"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:ErrorResponse:v1",
+      "group": "AUX",
+      "name": "ErrorResponse",
+      "path": "contracts/auxiliary/ErrorResponse.schema.json",
+      "serialization_sha256": "7ada5a7759e9ccff3cf3a192707032fdd92725ac7bd06e547446328ea9eeba50",
+      "validation_sha256": "7ada5a7759e9ccff3cf3a192707032fdd92725ac7bd06e547446328ea9eeba50"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:ImportReceipt:v1",
+      "group": "AUX",
+      "name": "ImportReceipt",
+      "path": "contracts/auxiliary/ImportReceipt.schema.json",
+      "serialization_sha256": "7dec6858c3232678dc3cc5169c38d3d1e118a4d47483425691b8b62cc0886621",
+      "validation_sha256": "7dec6858c3232678dc3cc5169c38d3d1e118a4d47483425691b8b62cc0886621"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:VersionSummary:v1",
+      "group": "AUX",
+      "name": "VersionSummary",
+      "path": "contracts/auxiliary/VersionSummary.schema.json",
+      "serialization_sha256": "9c3b59f8cc25387e7324f68e8e1357b42fc91e8fa786719799d2bc08de909392",
+      "validation_sha256": "9c3b59f8cc25387e7324f68e8e1357b42fc91e8fa786719799d2bc08de909392"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:CursorPage:v1",
+      "group": "AUX",
+      "name": "CursorPage",
+      "path": "contracts/auxiliary/CursorPage.schema.json",
+      "serialization_sha256": "bdc304190c2d2b112271da145ad00285fa0afc7ed3bf9f3981295fde1040b7db",
+      "validation_sha256": "bdc304190c2d2b112271da145ad00285fa0afc7ed3bf9f3981295fde1040b7db"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:CursorPageInput:v1",
+      "group": "AUX",
+      "name": "CursorPageInput",
+      "path": "contracts/auxiliary/CursorPageInput.schema.json",
+      "serialization_sha256": "15e3602f7dcf52841eeb0f2c73e2acdc62ec9084c2332b5c4e6da90747900b42",
+      "validation_sha256": "15e3602f7dcf52841eeb0f2c73e2acdc62ec9084c2332b5c4e6da90747900b42"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:HealthReport:v1",
+      "group": "AUX",
+      "name": "HealthReport",
+      "path": "contracts/auxiliary/HealthReport.schema.json",
+      "serialization_sha256": "3f54e373aba36e39e33424617db4ba255ee01cf004757d075be9d351411c06ce",
+      "validation_sha256": "3f54e373aba36e39e33424617db4ba255ee01cf004757d075be9d351411c06ce"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:ProviderConfig:v1",
+      "group": "AUX",
+      "name": "ProviderConfig",
+      "path": "contracts/auxiliary/ProviderConfig.schema.json",
+      "serialization_sha256": "56dcb8f22d665dbdf97ed0930b4c4e872ca27ccab32af08a15c29b8d7ce01aed",
+      "validation_sha256": "56dcb8f22d665dbdf97ed0930b4c4e872ca27ccab32af08a15c29b8d7ce01aed"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:PresentationSpec:v1",
+      "group": "AUX",
+      "name": "PresentationSpec",
+      "path": "contracts/auxiliary/PresentationSpec.schema.json",
+      "serialization_sha256": "8d0c7de7f50126a68073be363f5da56458a561b4c1b00bccea8bb68270285729",
+      "validation_sha256": "8d0c7de7f50126a68073be363f5da56458a561b4c1b00bccea8bb68270285729"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:ConnectionReceipt:v1",
+      "group": "AUX",
+      "name": "ConnectionReceipt",
+      "path": "contracts/auxiliary/ConnectionReceipt.schema.json",
+      "serialization_sha256": "8a48c22d7b3e61d9c8d7edc64b997f2039ab1e9e7666e24859b960c2b5e4b01e",
+      "validation_sha256": "8a48c22d7b3e61d9c8d7edc64b997f2039ab1e9e7666e24859b960c2b5e4b01e"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:ImportInput:v1",
+      "group": "AUX",
+      "name": "ImportInput",
+      "path": "contracts/auxiliary/ImportInput.schema.json",
+      "serialization_sha256": "e1e8861b0b3137cfdcc4e169babe08909e1f12577914ae558d7f8d2c103c3064",
+      "validation_sha256": "e1e8861b0b3137cfdcc4e169babe08909e1f12577914ae558d7f8d2c103c3064"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:CatalogPublishInput:v1",
+      "group": "AUX",
+      "name": "CatalogPublishInput",
+      "path": "contracts/auxiliary/CatalogPublishInput.schema.json",
+      "serialization_sha256": "1315733a11877ff2478fba0d774053852efe52cb2ddd9b26994bc36b933b6378",
+      "validation_sha256": "1315733a11877ff2478fba0d774053852efe52cb2ddd9b26994bc36b933b6378"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:SessionCreateInput:v1",
+      "group": "AUX",
+      "name": "SessionCreateInput",
+      "path": "contracts/auxiliary/SessionCreateInput.schema.json",
+      "serialization_sha256": "6f1fba4ced3e4d1be3462507ad0be6b8885727876434d45091e4a7a734aff85f",
+      "validation_sha256": "6f1fba4ced3e4d1be3462507ad0be6b8885727876434d45091e4a7a734aff85f"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:SafeSessionReceipt:v1",
+      "group": "AUX",
+      "name": "SafeSessionReceipt",
+      "path": "contracts/auxiliary/SafeSessionReceipt.schema.json",
+      "serialization_sha256": "bf4b63418bd34fd3c06d8e11e9cbcb1db72a333b216beb39fd67114657f36877",
+      "validation_sha256": "bf4b63418bd34fd3c06d8e11e9cbcb1db72a333b216beb39fd67114657f36877"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:AuthorizedCatalog:v1",
+      "group": "AUX",
+      "name": "AuthorizedCatalog",
+      "path": "contracts/auxiliary/AuthorizedCatalog.schema.json",
+      "serialization_sha256": "eec6b1ebc0235a101cd4b27965a8f597e1b8ee17ba064dc0e62a9d3a10a3facd",
+      "validation_sha256": "eec6b1ebc0235a101cd4b27965a8f597e1b8ee17ba064dc0e62a9d3a10a3facd"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:AuthorizedScope:v1",
+      "group": "AUX",
+      "name": "AuthorizedScope",
+      "path": "contracts/auxiliary/AuthorizedScope.schema.json",
+      "serialization_sha256": "4eff17d6ad6bc2101ece4695c4f47141dcdba6f2a1ceda15b81654bddf98b9e5",
+      "validation_sha256": "4eff17d6ad6bc2101ece4695c4f47141dcdba6f2a1ceda15b81654bddf98b9e5"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:PlanningOutput:v1",
+      "group": "AUX",
+      "name": "PlanningOutput",
+      "path": "contracts/auxiliary/PlanningOutput.schema.json",
+      "serialization_sha256": "095de685eed617f2b453b3a3b403b4be14304457d32d0944c1e114bc62ec5ccc",
+      "validation_sha256": "095de685eed617f2b453b3a3b403b4be14304457d32d0944c1e114bc62ec5ccc"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:CompilationOutput:v1",
+      "group": "AUX",
+      "name": "CompilationOutput",
+      "path": "contracts/auxiliary/CompilationOutput.schema.json",
+      "serialization_sha256": "092af83eebc13389b5b3cc56d92dbde6887d5f62533a6fa52dcd5c29b8a65194",
+      "validation_sha256": "092af83eebc13389b5b3cc56d92dbde6887d5f62533a6fa52dcd5c29b8a65194"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:ExecutionOutput:v1",
+      "group": "AUX",
+      "name": "ExecutionOutput",
+      "path": "contracts/auxiliary/ExecutionOutput.schema.json",
+      "serialization_sha256": "48efb19aff8550a0c1c08c20e79847ac30ad15e2932dac99b0b81a7cd34e353a",
+      "validation_sha256": "48efb19aff8550a0c1c08c20e79847ac30ad15e2932dac99b0b81a7cd34e353a"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:CatalogInspectInput:v1",
+      "group": "AUX",
+      "name": "CatalogInspectInput",
+      "path": "contracts/auxiliary/CatalogInspectInput.schema.json",
+      "serialization_sha256": "c6bf1f573f81a26c68e868b1cbb4c2b78b480a21081bfdbbbde316ff00027ace",
+      "validation_sha256": "c6bf1f573f81a26c68e868b1cbb4c2b78b480a21081bfdbbbde316ff00027ace"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:CatalogInspectReceipt:v1",
+      "group": "AUX",
+      "name": "CatalogInspectReceipt",
+      "path": "contracts/auxiliary/CatalogInspectReceipt.schema.json",
+      "serialization_sha256": "e57615154c9be56829d9171f461974825d898c818d176bf045bf96c57833fdde",
+      "validation_sha256": "e57615154c9be56829d9171f461974825d898c818d176bf045bf96c57833fdde"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:CatalogConfirmationReceipt:v1",
+      "group": "AUX",
+      "name": "CatalogConfirmationReceipt",
+      "path": "contracts/auxiliary/CatalogConfirmationReceipt.schema.json",
+      "serialization_sha256": "464dacd0da96e94f7a04081a5477482b3e404828bbfd221166231c8e73d7ef90",
+      "validation_sha256": "464dacd0da96e94f7a04081a5477482b3e404828bbfd221166231c8e73d7ef90"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:RunBinding:v1",
+      "group": "AUX",
+      "name": "RunBinding",
+      "path": "contracts/auxiliary/RunBinding.schema.json",
+      "serialization_sha256": "74b4291ab58a8176428e7126e1446292e45e414c866a8c91707b5c41b6792c5c",
+      "validation_sha256": "74b4291ab58a8176428e7126e1446292e45e414c866a8c91707b5c41b6792c5c"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:RunBindingEntry:v1",
+      "group": "AUX",
+      "name": "RunBindingEntry",
+      "path": "contracts/auxiliary/RunBindingEntry.schema.json",
+      "serialization_sha256": "b6424da658aacbef23b9f2c367d5776d08b912e285b26f7c9d4d8e7cfc5460f3",
+      "validation_sha256": "b6424da658aacbef23b9f2c367d5776d08b912e285b26f7c9d4d8e7cfc5460f3"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:RefreshRequest:v1",
+      "group": "AUX",
+      "name": "RefreshRequest",
+      "path": "contracts/auxiliary/RefreshRequest.schema.json",
+      "serialization_sha256": "ab880b877fb58d64c7a22b3efe5d4d040d3d9e034f497bb44937682f58822ed7",
+      "validation_sha256": "ab880b877fb58d64c7a22b3efe5d4d040d3d9e034f497bb44937682f58822ed7"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:DashboardReadView:v1",
+      "group": "AUX",
+      "name": "DashboardReadView",
+      "path": "contracts/auxiliary/DashboardReadView.schema.json",
+      "serialization_sha256": "687dfd1d7d5c5165d46f52e1e90c3cf032f5bd99188259d9b7f6d944cdc7eee7",
+      "validation_sha256": "687dfd1d7d5c5165d46f52e1e90c3cf032f5bd99188259d9b7f6d944cdc7eee7"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:RefreshStatus:v1",
+      "group": "AUX",
+      "name": "RefreshStatus",
+      "path": "contracts/auxiliary/RefreshStatus.schema.json",
+      "serialization_sha256": "cbac9ff0686ec3aaaccdecf7b970c6f61adfcf66a4c97fcf63e745ebee38de9e",
+      "validation_sha256": "cbac9ff0686ec3aaaccdecf7b970c6f61adfcf66a4c97fcf63e745ebee38de9e"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:UpReceipt:v1",
+      "group": "AUX",
+      "name": "UpReceipt",
+      "path": "contracts/auxiliary/UpReceipt.schema.json",
+      "serialization_sha256": "03b3bb4004528538fa84064ae8734d639afa4166d4bd8c22c309551161603bc3",
+      "validation_sha256": "03b3bb4004528538fa84064ae8734d639afa4166d4bd8c22c309551161603bc3"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:StopReceipt:v1",
+      "group": "AUX",
+      "name": "StopReceipt",
+      "path": "contracts/auxiliary/StopReceipt.schema.json",
+      "serialization_sha256": "d2e6dc4b4eee57356a32534bce37a4092ed24ed9af435f1dc7fbd6c12e1976d1",
+      "validation_sha256": "d2e6dc4b4eee57356a32534bce37a4092ed24ed9af435f1dc7fbd6c12e1976d1"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:PreparedInputFile:v1",
+      "group": "AUX",
+      "name": "PreparedInputFile",
+      "path": "contracts/auxiliary/PreparedInputFile.schema.json",
+      "serialization_sha256": "6073a522ca7e1abf16579c277d8d41e74c7aa92763a5c80fb2c49cc4ab5c250a",
+      "validation_sha256": "6073a522ca7e1abf16579c277d8d41e74c7aa92763a5c80fb2c49cc4ab5c250a"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:ArtifactRecord:v1",
+      "group": "AUX",
+      "name": "ArtifactRecord",
+      "path": "contracts/auxiliary/ArtifactRecord.schema.json",
+      "serialization_sha256": "9ef6d19edffe52e323b40451d6565266cea4a98df19b8387e640f1a626ea57bd",
+      "validation_sha256": "9ef6d19edffe52e323b40451d6565266cea4a98df19b8387e640f1a626ea57bd"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:ContentArtifact:v1",
+      "group": "AUX",
+      "name": "ContentArtifact",
+      "path": "contracts/auxiliary/ContentArtifact.schema.json",
+      "serialization_sha256": "b7eca14608c976be1b14cfb15c5121ccd79204d7fae3c88fad26c4e8a91a66e8",
+      "validation_sha256": "b7eca14608c976be1b14cfb15c5121ccd79204d7fae3c88fad26c4e8a91a66e8"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:SamplePackFile:v1",
+      "group": "AUX",
+      "name": "SamplePackFile",
+      "path": "contracts/auxiliary/SamplePackFile.schema.json",
+      "serialization_sha256": "4d300f336f65d79f6c4e02fde6c1c8890da25bfbee2cf8df5895ac46a927809a",
+      "validation_sha256": "4d300f336f65d79f6c4e02fde6c1c8890da25bfbee2cf8df5895ac46a927809a"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:SamplePackColumn:v1",
+      "group": "AUX",
+      "name": "SamplePackColumn",
+      "path": "contracts/auxiliary/SamplePackColumn.schema.json",
+      "serialization_sha256": "2f42417b84782cbfee1f3b13a2733929058d2ceb329f61d1d604288a26b7ff7b",
+      "validation_sha256": "2f42417b84782cbfee1f3b13a2733929058d2ceb329f61d1d604288a26b7ff7b"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:SamplePackPrimaryKey:v1",
+      "group": "AUX",
+      "name": "SamplePackPrimaryKey",
+      "path": "contracts/auxiliary/SamplePackPrimaryKey.schema.json",
+      "serialization_sha256": "adaa35af09886ce19019dece2a13f9755847e49e7f19f81cfe54edf4db6fd14b",
+      "validation_sha256": "adaa35af09886ce19019dece2a13f9755847e49e7f19f81cfe54edf4db6fd14b"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:SamplePackProvenance:v1",
+      "group": "AUX",
+      "name": "SamplePackProvenance",
+      "path": "contracts/auxiliary/SamplePackProvenance.schema.json",
+      "serialization_sha256": "9062429c74e500ac6c2e4b46c24ce299d67cfeca0ed84f5fdccbf53fe9a7ad67",
+      "validation_sha256": "9062429c74e500ac6c2e4b46c24ce299d67cfeca0ed84f5fdccbf53fe9a7ad67"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:SamplePackManifest:v1",
+      "group": "AUX",
+      "name": "SamplePackManifest",
+      "path": "contracts/auxiliary/SamplePackManifest.schema.json",
+      "serialization_sha256": "1af77347519b9b41e3e619fdd557dee1341b8d5d00bbbdb740d5e1b4c9e3a2e5",
+      "validation_sha256": "1af77347519b9b41e3e619fdd557dee1341b8d5d00bbbdb740d5e1b4c9e3a2e5"
+    },
+    {
+      "$id": "urn:openbi:auxiliary:CatalogMetric:v1",
+      "group": "AUX",
+      "name": "CatalogMetric",
+      "path": "contracts/auxiliary/CatalogMetric.schema.json",
+      "serialization_sha256": "d5a639bbf6710ea42491ad070610117c36c5f434c239888d156df864439d8f29",
+      "validation_sha256": "d5a639bbf6710ea42491ad070610117c36c5f434c239888d156df864439d8f29"
+    }
+  ],
+  "source_hash": "f3dca31e92df1ce2d141eee1bffc49777cafbde11fc529cf16e949fa7e3376c5",
+  "type_count": 102
+}

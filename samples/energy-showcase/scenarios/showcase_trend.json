@@ -1,0 +1,30 @@
+{
+  "scenario_id": "showcase_trend",
+  "proposal": {
+    "schema_version": "openbi/request_proposal/v1",
+    "object_id": "prop_showcase_trend",
+    "workspace_id": "w_showcase",
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "energy_showcase",
+      "parents": []
+    },
+    "intent": "query",
+    "metric_ids": [
+      "m_used"
+    ],
+    "dimension_ids": [
+      "d_day"
+    ],
+    "filters": [],
+    "time": {
+      "field_dimension_id": "d_day",
+      "start": "2026-09-01",
+      "end": "2026-09-30",
+      "timezone": "Asia/Shanghai"
+    },
+    "operator": "sum",
+    "display": "line",
+    "title": "Daily energy use · September 1–30"
+  }
+}

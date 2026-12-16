@@ -1,0 +1,17 @@
+{
+  "$id": "urn:openbi:auxiliary:LocalSessionInput:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "bootstrap_token": {
+      "maxLength": 256,
+      "title": "Bootstrap Token",
+      "type": "string"
+    }
+  },
+  "required": [
+    "bootstrap_token"
+  ],
+  "title": "LocalSessionInput",
+  "type": "object"
+}

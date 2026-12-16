@@ -1,0 +1,10 @@
+{
+  "kind": "ok",
+  "value": {
+    "job_id": "job1",
+    "version_id": "ver1",
+    "run_binding_id": "binding1",
+    "committed_seq": 8
+  },
+  "unexpected_field": "must_reject"
+}

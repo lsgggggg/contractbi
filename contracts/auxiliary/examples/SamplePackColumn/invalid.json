@@ -1,0 +1,9 @@
+{
+  "column_id": "f_used",
+  "physical_name": "used_kwh",
+  "logical_type": "decimal",
+  "nullable": true,
+  "table_id": "t_energy",
+  "unit": "kWh",
+  "unexpected_field": "must_reject"
+}

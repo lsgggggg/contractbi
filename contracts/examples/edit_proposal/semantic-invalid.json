@@ -1,0 +1,2547 @@
+{
+  "validate_as": "EditProposal",
+  "object": {
+    "schema_version": "openbi/edit_proposal/v1",
+    "object_id": "edit1",
+    "workspace_id": "w_demo",
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "manual",
+      "parents": []
+    },
+    "dashboard_id": "dash1",
+    "base_version_id": "ver1",
+    "target_widget_id": "widget1",
+    "action": {
+      "kind": "switch_table",
+      "bindings": []
+    }
+  },
+  "context": {
+    "ConnectionSpec": {
+      "schema_version": "openbi/connection_spec/v1",
+      "object_id": "conn1",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual",
+        "parents": []
+      },
+      "kind": "duckdb",
+      "location_ref": "res_energy",
+      "scope": [
+        {
+          "table_id": "t_energy",
+          "column_ids": [
+            "f_day",
+            "f_meter",
+            "f_site",
+            "f_used"
+          ]
+        }
+      ],
+      "read_only": true,
+      "sample_limit": 0,
+      "egress": "none"
+    },
+    "SourceSnapshot": {
+      "schema_version": "openbi/source_snapshot/v1",
+      "object_id": "snap1",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual",
+        "parents": []
+      },
+      "connection_id": "conn1",
+      "data_revision": "data1",
+      "captured_at": "2026-09-30T16:00:00Z",
+      "content_hash": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4",
+      "tables": [
+        {
+          "table_id": "t_energy",
+          "physical_schema": "main",
+          "physical_name": "station_day",
+          "columns": [
+            {
+              "column_id": "f_site",
+              "physical_name": "station_code",
+              "logical_type": "string",
+              "nullable": false
+            },
+            {
+              "column_id": "f_day",
+              "physical_name": "record_day",
+              "logical_type": "date",
+              "nullable": false
+            },
+            {
+              "column_id": "f_used",
+              "physical_name": "used_kwh",
+              "logical_type": "decimal",
+              "nullable": true
+            },
+            {
+              "column_id": "f_meter",
+              "physical_name": "meter_kwh",
+              "logical_type": "decimal",
+              "nullable": false
+            }
+          ],
+          "primary_key": [
+            "f_site",
+            "f_day"
+          ],
+          "row_count": 12,
+          "uniqueness": "verified_full"
+        }
+      ]
+    },
+    "ContractRecord": {
+      "schema_version": "openbi/contract_record/v1",
+      "object_id": "c_used",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual",
+        "parents": []
+      },
+      "metric_id": "m_used",
+      "revision": 1,
+      "source_snapshot_id": "snap1",
+      "family": "flow",
+      "expression": {
+        "kind": "field",
+        "field": {
+          "table_id": "t_energy",
+          "column_id": "f_used"
+        }
+      },
+      "unit": "kWh",
+      "grain": [
+        "d_site",
+        "d_day"
+      ],
+      "dimension_ops": [
+        {
+          "dimension_id": "d_site",
+          "operators": [
+            "sum"
+          ]
+        },
+        {
+          "dimension_id": "d_day",
+          "operators": [
+            "sum"
+          ]
+        }
+      ],
+      "time": {
+        "dimension_id": "d_day",
+        "rule": "range_sum",
+        "timezone": "Asia/Shanghai"
+      },
+      "null_policy": "propagate",
+      "empty_policy": "null",
+      "confirmation": "confirmed",
+      "evidence": [
+        {
+          "evidence_id": "ev1",
+          "kind": "manual_confirmation",
+          "content_hash": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4",
+          "scope": "energy tiny definition",
+          "observed_at": "2026-09-30T16:00:00Z"
+        }
+      ],
+      "guarantee_status": "none"
+    },
+    "CatalogMetric": {
+      "metric_id": "m_used",
+      "contract_id": "c_used",
+      "label": "用电量"
+    },
+    "CatalogRelease": {
+      "schema_version": "openbi/catalog_release/v1",
+      "object_id": "cat1",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual",
+        "parents": []
+      },
+      "release_no": 1,
+      "source_snapshot_id": "snap1",
+      "contract_ids": [
+        "c_used"
+      ],
+      "metrics": [
+        {
+          "metric_id": "m_used",
+          "contract_id": "c_used",
+          "label": "用电量"
+        }
+      ],
+      "dimensions": [
+        {
+          "dimension_id": "d_site",
+          "field": {
+            "table_id": "t_energy",
+            "column_id": "f_site"
+          },
+          "label": "站点",
+          "entity_domain": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "dimension_id": "d_day",
+          "field": {
+            "table_id": "t_energy",
+            "column_id": "f_day"
+          },
+          "label": "日期",
+          "entity_domain": null
+        }
+      ],
+      "relations": [],
+      "status": "published",
+      "approved_by": "owner1",
+      "published_at": "2026-09-30T16:00:00Z",
+      "content_hash": "sha256:0f848f484357e7c7ea71a42f174c927b2d12526d088cd1756c6e8d9295ee364f"
+    },
+    "AccessContext": {
+      "schema_version": "openbi/access_context/v1",
+      "object_id": "ctx1",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual",
+        "parents": []
+      },
+      "actor_id": "owner1",
+      "groups": [],
+      "attributes": [],
+      "auth_version": 1,
+      "policy_version": 1,
+      "permission_fingerprint": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4",
+      "identity_mode": "local_owner"
+    },
+    "PolicyRelease": {
+      "schema_version": "openbi/policy_release/v1",
+      "object_id": "pol1",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual",
+        "parents": []
+      },
+      "version": 1,
+      "default": "deny",
+      "grants": [
+        {
+          "actor_id": "owner1",
+          "actions": [
+            "admin"
+          ],
+          "metric_ids": [],
+          "column_ids": [],
+          "row_filters": []
+        },
+        {
+          "actor_id": "owner1",
+          "actions": [
+            "edit",
+            "query",
+            "read"
+          ],
+          "metric_ids": [
+            "m_used"
+          ],
+          "column_ids": [
+            "f_day",
+            "f_meter",
+            "f_site",
+            "f_used"
+          ],
+          "row_filters": []
+        }
+      ],
+      "denies": [],
+      "synthetic_only": true,
+      "content_hash": "sha256:6a88b4f27ff890f988032dae744d1ac86347426acdd17f369d9666e4ddf2d9bd"
+    },
+    "RequestProposal": {
+      "schema_version": "openbi/request_proposal/v1",
+      "object_id": "prop1",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual",
+        "parents": []
+      },
+      "intent": "query",
+      "metric_ids": [
+        "m_used"
+      ],
+      "dimension_ids": [],
+      "filters": [],
+      "time": {
+        "field_dimension_id": "d_day",
+        "start": "2026-09-30",
+        "end": "2026-09-30",
+        "timezone": "Asia/Shanghai"
+      },
+      "operator": "sum",
+      "display": "number",
+      "title": "当日用电"
+    },
+    "RequestSubmission": {
+      "schema_version": "openbi/request_submission/v1",
+      "object_id": "req1",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual",
+        "parents": []
+      },
+      "mode": "offline_scenario",
+      "payload": {
+        "scenario_id": "energy_q04"
+      },
+      "locale": "zh-CN",
+      "output_mode": "both"
+    },
+    "EditProposal": {
+      "schema_version": "openbi/edit_proposal/v1",
+      "object_id": "edit1",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual",
+        "parents": []
+      },
+      "dashboard_id": "dash1",
+      "base_version_id": "ver1",
+      "target_widget_id": "widget1",
+      "action": {
+        "kind": "switch_table"
+      }
+    },
+    "ClarificationSet": {
+      "schema_version": "openbi/clarification_set/v1",
+      "object_id": "clar1",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual",
+        "parents": []
+      },
+      "request_id": "req1",
+      "catalog_release_id": "cat1",
+      "auth_version": 1,
+      "expires_at": "2026-10-01T01:00:00Z",
+      "questions": [
+        {
+          "question_id": "question1",
+          "slot": "display",
+          "message_key": "choose_display",
+          "options": [
+            {
+              "option_id": "table",
+              "label": "表格",
+              "value": "table"
+            }
+          ]
+        }
+      ],
+      "answered": []
+    },
+    "GovernedPlan": {
+      "schema_version": "openbi/governed_plan/v1",
+      "object_id": "plan1",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual",
+        "parents": []
+      },
+      "request_id": "req1",
+      "proposal_id": "prop1",
+      "pins": {
+        "source_snapshot_id": "snap1",
+        "catalog_release_id": "cat1",
+        "policy_version": 1,
+        "compiler_version": "0.1.0",
+        "contract_schema_version": "1.0.0",
+        "renderer_version": "0.1.0"
+      },
+      "query_ids": [
+        "query1"
+      ],
+      "dependencies": [],
+      "contract_ids": [
+        "c_used"
+      ],
+      "access_context_id": "ctx1",
+      "permit_id": null,
+      "guarantee_status": "none"
+    },
+    "QueryIR": {
+      "schema_version": "openbi/query_ir/v1",
+      "object_id": "query1",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual",
+        "parents": []
+      },
+      "plan_id": "plan1",
+      "source_snapshot_id": "snap1",
+      "metric_id": "m_used",
+      "operator": "sum",
+      "dimension_ids": [],
+      "filters": [],
+      "time": {
+        "field_dimension_id": "d_day",
+        "start": "2026-09-30",
+        "end": "2026-09-30",
+        "timezone": "Asia/Shanghai"
+      },
+      "order_by": [],
+      "limit": 1000,
+      "policy_context_id": "ctx1",
+      "coverage": null
+    },
+    "ExecutionBundle": {
+      "schema_version": "openbi/execution_bundle/v1",
+      "object_id": "bundle1",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual",
+        "parents": []
+      },
+      "plan_id": "plan1",
+      "query_id": "query1",
+      "connection_id": "conn1",
+      "dialect": "duckdb",
+      "sql_template": "SELECT CASE WHEN COUNT(*) = 0 OR COUNT(used_kwh) <> COUNT(*) THEN NULL ELSE SUM(used_kwh) END AS value FROM main.station_day WHERE record_day >= ? AND record_day <= ?",
+      "parameters": [
+        {
+          "name": "start",
+          "value": {
+            "type": "date",
+            "value": "2026-09-30"
+          },
+          "origin": "user"
+        },
+        {
+          "name": "end",
+          "value": {
+            "type": "date",
+            "value": "2026-09-30"
+          },
+          "origin": "user"
+        }
+      ],
+      "pins": {
+        "source_snapshot_id": "snap1",
+        "catalog_release_id": "cat1",
+        "policy_version": 1,
+        "compiler_version": "0.1.0",
+        "contract_schema_version": "1.0.0",
+        "renderer_version": "0.1.0"
+      },
+      "authorization_fingerprint": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4",
+      "ast_hash": "sha256:1105695984b45e19119c9968da4067d95f5d2e4f36f6a9a67efa809b7bc86a4b",
+      "timeout_ms": 10000,
+      "max_rows": 1000,
+      "probe_max_rows": 1001,
+      "max_bytes": 2097152
+    },
+    "QueryEvidence": {
+      "schema_version": "openbi/query_evidence/v1",
+      "object_id": "evidence1",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual",
+        "parents": []
+      },
+      "query_id": "query1",
+      "plan_id": "plan1",
+      "metric_ids": [
+        "m_used"
+      ],
+      "contract_ids": [
+        "c_used"
+      ],
+      "pins": {
+        "source_snapshot_id": "snap1",
+        "catalog_release_id": "cat1",
+        "policy_version": 1,
+        "compiler_version": "0.1.0",
+        "contract_schema_version": "1.0.0",
+        "renderer_version": "0.1.0"
+      },
+      "dialect": "duckdb",
+      "sql_template": null,
+      "parameter_names": [
+        "start",
+        "end"
+      ],
+      "explanation_codes": [
+        "sum_confirmed_flow"
+      ],
+      "ast_hash": "sha256:1105695984b45e19119c9968da4067d95f5d2e4f36f6a9a67efa809b7bc86a4b",
+      "redacted": true
+    },
+    "ResultEnvelope": {
+      "schema_version": "openbi/result_envelope/v1",
+      "object_id": "result1",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual",
+        "parents": []
+      },
+      "execution_id": "exec1",
+      "query_id": "query1",
+      "data_revision": "data1",
+      "pins": {
+        "source_snapshot_id": "snap1",
+        "catalog_release_id": "cat1",
+        "policy_version": 1,
+        "compiler_version": "0.1.0",
+        "contract_schema_version": "1.0.0",
+        "renderer_version": "0.1.0"
+      },
+      "as_of": "2026-09-30T16:00:00Z",
+      "columns": [
+        {
+          "field_id": "value",
+          "label": "用电量",
+          "logical_type": "decimal",
+          "nullable": true,
+          "unit": "kWh"
+        }
+      ],
+      "rows": [
+        [
+          "72.00"
+        ]
+      ],
+      "row_count": 1,
+      "completeness": {
+        "status": "complete",
+        "expected_entities": null,
+        "observed_entities": null,
+        "missing_cells": 0,
+        "reason_code": null
+      },
+      "cell_quality": [
+        {
+          "row_index": 0,
+          "field_id": "value",
+          "status": "complete"
+        }
+      ],
+      "authorization_fingerprint": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4"
+    },
+    "FactSet": {
+      "schema_version": "openbi/fact_set/v1",
+      "object_id": "facts1",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual",
+        "parents": []
+      },
+      "result_id": "result1",
+      "completeness": {
+        "status": "complete",
+        "expected_entities": null,
+        "observed_entities": null,
+        "missing_cells": 0,
+        "reason_code": null
+      },
+      "facts": [
+        {
+          "fact_id": "fact1",
+          "kind": "scalar",
+          "row_index": 0,
+          "field_id": "value",
+          "value": "72.00",
+          "unit": "kWh"
+        }
+      ]
+    },
+    "DashboardDocument": {
+      "schema_version": "openbi/dashboard_document/v1",
+      "object_id": "dash1",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual",
+        "parents": []
+      },
+      "title": "用电总量",
+      "catalog_release_id": "cat1",
+      "renderer_version": "0.1.0",
+      "query_ids": [
+        "query1"
+      ],
+      "widgets": [
+        {
+          "widget_id": "widget1",
+          "type": "number",
+          "title": "当日用电",
+          "query_id": "query1",
+          "bindings": [
+            {
+              "role": "value",
+              "field_id": "value"
+            }
+          ],
+          "grid": {
+            "x": 0,
+            "y": 0,
+            "w": 12,
+            "h": 2
+          },
+          "style": {
+            "color_token": "ink",
+            "show_labels": true
+          }
+        }
+      ],
+      "locale": "zh-CN"
+    },
+    "DocumentVersion": {
+      "schema_version": "openbi/document_version/v1",
+      "object_id": "ver1",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual",
+        "parents": []
+      },
+      "dashboard_id": "dash1",
+      "parent_version_id": null,
+      "base_version_id": null,
+      "document_snapshot": {
+        "schema_version": "openbi/dashboard_document/v1",
+        "object_id": "dash1",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual",
+          "parents": []
+        },
+        "title": "用电总量",
+        "catalog_release_id": "cat1",
+        "renderer_version": "0.1.0",
+        "query_ids": [
+          "query1"
+        ],
+        "widgets": [
+          {
+            "widget_id": "widget1",
+            "type": "number",
+            "title": "当日用电",
+            "query_id": "query1",
+            "bindings": [
+              {
+                "role": "value",
+                "field_id": "value"
+              }
+            ],
+            "grid": {
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 2
+            },
+            "style": {
+              "color_token": "ink",
+              "show_labels": true
+            }
+          }
+        ],
+        "locale": "zh-CN"
+      },
+      "recipe_plan_ids": [
+        "plan1"
+      ],
+      "created_by": "owner1",
+      "created_at": "2026-09-30T16:00:00Z",
+      "change_kind": "create",
+      "content_hash": "sha256:42f1a6662825f9ce6698663ae19b2c13d7b69c4a2b0c774a9f3687f8adcf6596"
+    },
+    "JobSnapshot": {
+      "schema_version": "openbi/job_snapshot/v1",
+      "object_id": "job1",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual",
+        "parents": []
+      },
+      "request_id": "req1",
+      "state": "completed",
+      "outcome": "answered",
+      "mode": "offline_scenario",
+      "output_mode": "both",
+      "outputs": {
+        "plan_id": "plan1",
+        "result_ids": [
+          "result1"
+        ],
+        "fact_set_id": "facts1",
+        "document_id": "dash1",
+        "version_id": "ver1",
+        "run_binding_id": "binding1"
+      },
+      "clarification_id": null,
+      "error": null,
+      "budget": {
+        "attempts_reserved": 0,
+        "attempts_used": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_status": "not_called"
+      },
+      "last_seq": 8
+    },
+    "TaskEvent": {
+      "schema_version": "openbi/task_event/v1",
+      "object_id": "event8",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual",
+        "parents": []
+      },
+      "job_id": "job1",
+      "request_id": "req1",
+      "seq": 8,
+      "stage": "terminal",
+      "kind": "state_changed",
+      "state": "completed",
+      "artifact_ref": "ver1",
+      "error": null,
+      "occurred_at": "2026-09-30T16:00:00Z"
+    },
+    "VersionPins": {
+      "source_snapshot_id": "snap1",
+      "catalog_release_id": "cat1",
+      "policy_version": 1,
+      "compiler_version": "0.1.0",
+      "contract_schema_version": "1.0.0",
+      "renderer_version": "0.1.0"
+    },
+    "FieldRef": {
+      "table_id": "t_energy",
+      "column_id": "f_used"
+    },
+    "EvidenceRef": {
+      "evidence_id": "ev1",
+      "kind": "manual_confirmation",
+      "content_hash": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4",
+      "scope": "energy tiny definition",
+      "observed_at": "2026-09-30T16:00:00Z"
+    },
+    "ParamValue": {
+      "type": "decimal",
+      "value": "72.00"
+    },
+    "Predicate": {
+      "dimension_id": "d_site",
+      "op": "eq",
+      "value": {
+        "type": "string",
+        "value": "A"
+      }
+    },
+    "TimeWindow": {
+      "field_dimension_id": "d_day",
+      "start": "2026-09-30",
+      "end": "2026-09-30",
+      "timezone": "Asia/Shanghai"
+    },
+    "ColumnSpec": {
+      "field_id": "value",
+      "label": "用电量",
+      "logical_type": "decimal",
+      "nullable": true,
+      "unit": "kWh"
+    },
+    "Completeness": {
+      "status": "complete",
+      "expected_entities": null,
+      "observed_entities": null,
+      "missing_cells": 0,
+      "reason_code": null
+    },
+    "OutputRefs": {
+      "plan_id": "plan1",
+      "result_ids": [
+        "result1"
+      ],
+      "fact_set_id": "facts1",
+      "document_id": "dash1",
+      "version_id": "ver1",
+      "run_binding_id": "binding1"
+    },
+    "ErrorInfo": {
+      "code": "invalid_contract",
+      "retryable": false,
+      "message_key": "invalid_contract",
+      "safe_context": {}
+    },
+    "BudgetReceipt": {
+      "attempts_reserved": 0,
+      "attempts_used": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "usage_status": "not_called"
+    },
+    "WorkspaceCreateInput": {
+      "workspace_id": "w_demo",
+      "label": "合成演示",
+      "kind": "synthetic_demo"
+    },
+    "WorkspaceReceipt": {
+      "workspace_id": "w_demo",
+      "kind": "synthetic_demo",
+      "owner_actor_id": "owner1",
+      "policy_version": 1,
+      "reused": false
+    },
+    "ResourceRegisterInput": {
+      "resource_id": "res_energy",
+      "workspace_id": "w_demo",
+      "kind": "duckdb",
+      "absolute_path": "/approved/energy.duckdb",
+      "expected_file_hash": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4"
+    },
+    "ResourceRecord": {
+      "resource_id": "res_energy",
+      "workspace_id": "w_demo",
+      "kind": "duckdb",
+      "canonical_path": "/approved/energy.duckdb",
+      "device_id": "device1",
+      "file_id": "file1",
+      "content_hash": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4",
+      "registered_by": "owner1",
+      "registered_at": "2026-09-30T16:00:00Z",
+      "read_only": true
+    },
+    "PublicResource": {
+      "resource_id": "res_energy",
+      "workspace_id": "w_demo",
+      "kind": "duckdb",
+      "content_hash": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4"
+    },
+    "CatalogDraft": {
+      "draft_id": "draft1",
+      "source_snapshot_id": "snap1",
+      "contract_ids": [
+        "c_used"
+      ],
+      "dimensions": [
+        {
+          "dimension_id": "d_site",
+          "field": {
+            "table_id": "t_energy",
+            "column_id": "f_site"
+          },
+          "label": "站点",
+          "entity_domain": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "dimension_id": "d_day",
+          "field": {
+            "table_id": "t_energy",
+            "column_id": "f_day"
+          },
+          "label": "日期",
+          "entity_domain": null
+        }
+      ],
+      "content_hash": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4",
+      "state": "confirmed"
+    },
+    "CatalogApproval": {
+      "draft_id": "draft1",
+      "draft_hash": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4",
+      "contract_ids": [
+        "c_used"
+      ],
+      "evidence_ids": [
+        "ev1"
+      ],
+      "decision": "confirm",
+      "note": "人工核对合成定义"
+    },
+    "ConfirmationRecord": {
+      "approval": {
+        "draft_id": "draft1",
+        "draft_hash": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4",
+        "contract_ids": [
+          "c_used"
+        ],
+        "evidence_ids": [
+          "ev1"
+        ],
+        "decision": "confirm",
+        "note": "人工核对合成定义"
+      },
+      "approved_by": "owner1",
+      "approved_at": "2026-09-30T16:00:00Z"
+    },
+    "PublishReceipt": {
+      "draft_id": "draft1",
+      "catalog_release_id": "cat1",
+      "source_snapshot_id": "snap1",
+      "policy_version": 1,
+      "active": true
+    },
+    "EvidenceRecord": {
+      "evidence_id": "ev1",
+      "kind": "manual_confirmation",
+      "content_hash": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4",
+      "scope": "energy tiny definition",
+      "observed_at": "2026-09-30T16:00:00Z",
+      "content_artifact_id": "definition1",
+      "visibility": "authorized_metadata"
+    },
+    "ConnectionRecord": {
+      "connection": {
+        "schema_version": "openbi/connection_spec/v1",
+        "object_id": "conn1",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual",
+          "parents": []
+        },
+        "kind": "duckdb",
+        "location_ref": "res_energy",
+        "scope": [
+          {
+            "table_id": "t_energy",
+            "column_ids": [
+              "f_day",
+              "f_meter",
+              "f_site",
+              "f_used"
+            ]
+          }
+        ],
+        "read_only": true,
+        "sample_limit": 0,
+        "egress": "none"
+      },
+      "resource_id": "res_energy",
+      "content_hash": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4"
+    },
+    "ArtifactACL": {
+      "workspace_id": "w_demo",
+      "owner_actor_id": "owner1",
+      "readers": [],
+      "required_metric_ids": [
+        "m_used"
+      ],
+      "required_column_ids": [
+        "f_day",
+        "f_site",
+        "f_used"
+      ],
+      "authorization_fingerprint": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4"
+    },
+    "QueryRecipe": {
+      "recipe_id": "recipe1",
+      "document_query_id": "query1",
+      "proposal": {
+        "schema_version": "openbi/request_proposal/v1",
+        "object_id": "prop1",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual",
+          "parents": []
+        },
+        "intent": "query",
+        "metric_ids": [
+          "m_used"
+        ],
+        "dimension_ids": [],
+        "filters": [],
+        "time": {
+          "field_dimension_id": "d_day",
+          "start": "2026-09-30",
+          "end": "2026-09-30",
+          "timezone": "Asia/Shanghai"
+        },
+        "operator": "sum",
+        "display": "number",
+        "title": "当日用电"
+      },
+      "initial_plan_id": "plan1",
+      "initial_pins": {
+        "source_snapshot_id": "snap1",
+        "catalog_release_id": "cat1",
+        "policy_version": 1,
+        "compiler_version": "0.1.0",
+        "contract_schema_version": "1.0.0",
+        "renderer_version": "0.1.0"
+      },
+      "contract_ids": [
+        "c_used"
+      ],
+      "semantic_signature": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4"
+    },
+    "ExecutionRecord": {
+      "execution_id": "exec1",
+      "job_id": "job1",
+      "query_id": "query1",
+      "plan_id": "plan1",
+      "pins": {
+        "source_snapshot_id": "snap1",
+        "catalog_release_id": "cat1",
+        "policy_version": 1,
+        "compiler_version": "0.1.0",
+        "contract_schema_version": "1.0.0",
+        "renderer_version": "0.1.0"
+      },
+      "data_revision": "data1",
+      "authorization_fingerprint": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4",
+      "state": "completed",
+      "started_at": "2026-09-30T16:00:00Z",
+      "ended_at": "2026-09-30T16:00:00Z",
+      "result_id": "result1",
+      "error": null,
+      "observed_rows": 1,
+      "materialized_rows": 1,
+      "observed_bytes": 9
+    },
+    "ModelAttempt": {
+      "attempt_id": "attempt1",
+      "job_id": "job1",
+      "ordinal": 1,
+      "purpose": "initial",
+      "provider_id": "provider1",
+      "request_hash": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4",
+      "started_at": "2026-09-30T16:00:00Z",
+      "ended_at": "2026-09-30T16:00:00Z",
+      "outcome": "failed",
+      "input_tokens": null,
+      "output_tokens": null,
+      "usage_status": "unknown",
+      "error": {
+        "code": "invalid_contract",
+        "retryable": false,
+        "message_key": "invalid_contract",
+        "safe_context": {}
+      }
+    },
+    "PublicAttempt": {
+      "attempt_id": "attempt1",
+      "job_id": "job1",
+      "ordinal": 1,
+      "purpose": "initial",
+      "provider_id": "provider1",
+      "started_at": "2026-09-30T16:00:00Z",
+      "ended_at": "2026-09-30T16:00:00Z",
+      "outcome": "failed",
+      "input_tokens": null,
+      "output_tokens": null,
+      "usage_status": "unknown",
+      "error": {
+        "code": "invalid_contract",
+        "retryable": false,
+        "message_key": "invalid_contract",
+        "safe_context": {}
+      }
+    },
+    "LocalSessionInput": {
+      "bootstrap_token": "synthetic_fixture_token"
+    },
+    "SyntheticSessionInput": {
+      "actor_id": "reader_a",
+      "workspace_id": "w_demo"
+    },
+    "SessionView": {
+      "actor_id": "owner1",
+      "workspace_id": "w_demo",
+      "identity_mode": "local_owner",
+      "auth_version": 1,
+      "csrf_token": "synthetic_csrf_fixture",
+      "expires_at": "2026-09-30T16:00:00Z"
+    },
+    "ClarificationAnswer": {
+      "clarification_id": "clar1",
+      "answers": [
+        {
+          "question_id": "question1",
+          "option_id": "table"
+        }
+      ]
+    },
+    "CancelInput": {},
+    "PolicyPublishInput": {
+      "base_policy_version": 1,
+      "policy": {
+        "schema_version": "openbi/policy_release/v1",
+        "object_id": "pol1",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual",
+          "parents": []
+        },
+        "version": 1,
+        "default": "deny",
+        "grants": [
+          {
+            "actor_id": "owner1",
+            "actions": [
+              "admin"
+            ],
+            "metric_ids": [],
+            "column_ids": [],
+            "row_filters": []
+          },
+          {
+            "actor_id": "owner1",
+            "actions": [
+              "edit",
+              "query",
+              "read"
+            ],
+            "metric_ids": [
+              "m_used"
+            ],
+            "column_ids": [
+              "f_day",
+              "f_meter",
+              "f_site",
+              "f_used"
+            ],
+            "row_filters": []
+          }
+        ],
+        "denies": [],
+        "synthetic_only": true,
+        "content_hash": "sha256:6a88b4f27ff890f988032dae744d1ac86347426acdd17f369d9666e4ddf2d9bd"
+      }
+    },
+    "PolicyReceipt": {
+      "policy_release_id": "pol1",
+      "policy_version": 1,
+      "affected_actor_ids": [
+        "owner1"
+      ]
+    },
+    "TerminalCommit": {
+      "job_id": "job1",
+      "expected_job_state": "running",
+      "terminal": {
+        "schema_version": "openbi/job_snapshot/v1",
+        "object_id": "job1",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual",
+          "parents": []
+        },
+        "request_id": "req1",
+        "state": "completed",
+        "outcome": "answered",
+        "mode": "offline_scenario",
+        "output_mode": "both",
+        "outputs": {
+          "plan_id": "plan1",
+          "result_ids": [
+            "result1"
+          ],
+          "fact_set_id": "facts1",
+          "document_id": "dash1",
+          "version_id": "ver1",
+          "run_binding_id": "binding1"
+        },
+        "clarification_id": null,
+        "error": null,
+        "budget": {
+          "attempts_reserved": 0,
+          "attempts_used": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "usage_status": "not_called"
+        },
+        "last_seq": 8
+      },
+      "event": {
+        "schema_version": "openbi/task_event/v1",
+        "object_id": "event8",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual",
+          "parents": []
+        },
+        "job_id": "job1",
+        "request_id": "req1",
+        "seq": 8,
+        "stage": "terminal",
+        "kind": "state_changed",
+        "state": "completed",
+        "artifact_ref": "ver1",
+        "error": null,
+        "occurred_at": "2026-09-30T16:00:00Z"
+      }
+    },
+    "CommitReceipt": {
+      "job_id": "job1",
+      "version_id": "ver1",
+      "run_binding_id": "binding1",
+      "committed_seq": 8
+    },
+    "ServiceResult": {
+      "kind": "ok",
+      "value": {
+        "job_id": "job1",
+        "version_id": "ver1",
+        "run_binding_id": "binding1",
+        "committed_seq": 8
+      }
+    },
+    "QuerySettings": {
+      "timeout_ms": 10000,
+      "max_rows": 1000,
+      "max_bytes": 2097152,
+      "threads": 2,
+      "memory_mib": 256,
+      "temp_mib": 256,
+      "concurrency": 1,
+      "queue_capacity": 8
+    },
+    "ImportLimits": {
+      "bytes": 5242880,
+      "rows": 10000,
+      "columns": 64
+    },
+    "ProviderSetting": {
+      "provider_id": "provider1",
+      "base_url": "https://example.invalid/v1",
+      "model": "fixture_model",
+      "auth": "bearer",
+      "secret_ref": "secret1"
+    },
+    "ModelSettings": {
+      "max_attempts": 2,
+      "max_output_tokens": 2048,
+      "timeout_seconds": 60,
+      "providers": []
+    },
+    "RuntimeSettings": {
+      "mode": "offline",
+      "host": "127.0.0.1",
+      "port": 18080,
+      "data_dir": "/approved/state",
+      "allowed_resource_roots": [
+        "/approved/inputs"
+      ],
+      "query": {
+        "timeout_ms": 10000,
+        "max_rows": 1000,
+        "max_bytes": 2097152,
+        "threads": 2,
+        "memory_mib": 256,
+        "temp_mib": 256,
+        "concurrency": 1,
+        "queue_capacity": 8
+      },
+      "import_limits": {
+        "bytes": 5242880,
+        "rows": 10000,
+        "columns": 64
+      },
+      "model": {
+        "max_attempts": 2,
+        "max_output_tokens": 2048,
+        "timeout_seconds": 60,
+        "providers": []
+      }
+    },
+    "BuildSettings": {
+      "toolchain_file": "/approved/toolchain.json",
+      "tool_root": "/approved/tools",
+      "run_dir": "/approved/run",
+      "evidence_dir": "/approved/evidence",
+      "node_heap_mib": 1024,
+      "test_workers": 1
+    },
+    "ProviderConfig": {
+      "provider_id": "provider1",
+      "configured": false,
+      "auth_present": false,
+      "capabilities": []
+    },
+    "PublicSettings": {
+      "mode": "offline",
+      "query": {
+        "timeout_ms": 10000,
+        "max_rows": 1000,
+        "max_bytes": 2097152,
+        "threads": 2,
+        "memory_mib": 256,
+        "temp_mib": 256,
+        "concurrency": 1,
+        "queue_capacity": 8
+      },
+      "import_limits": {
+        "bytes": 5242880,
+        "rows": 10000,
+        "columns": 64
+      },
+      "providers": [
+        {
+          "provider_id": "provider1",
+          "configured": false,
+          "auth_present": false,
+          "capabilities": []
+        }
+      ]
+    },
+    "ErrorResponse": {
+      "error": {
+        "code": "invalid_contract",
+        "retryable": false,
+        "message_key": "invalid_contract",
+        "safe_context": {}
+      },
+      "request_id": null
+    },
+    "ImportReceipt": {
+      "source_snapshot_id": "snap1",
+      "catalog_draft_id": "draft1",
+      "data_revision": "data1",
+      "manifest_hash": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4",
+      "reused": false
+    },
+    "VersionSummary": {
+      "version_id": "ver1",
+      "parent_version_id": null,
+      "created_at": "2026-09-30T16:00:00Z",
+      "change_kind": "create"
+    },
+    "CursorPage": {
+      "items": [
+        {
+          "version_id": "ver1",
+          "parent_version_id": null,
+          "created_at": "2026-09-30T16:00:00Z",
+          "change_kind": "create"
+        }
+      ],
+      "next_cursor": null
+    },
+    "CursorPageInput": {
+      "limit": 100
+    },
+    "HealthReport": {
+      "status": "ready",
+      "mode": "offline",
+      "checks": [
+        {
+          "code": "storage",
+          "status": "pass"
+        }
+      ]
+    },
+    "PresentationSpec": {
+      "display": "number",
+      "title": null,
+      "locale": "zh-CN"
+    },
+    "ConnectionReceipt": {
+      "connection_id": "conn1",
+      "location_ref": "res_energy",
+      "source_snapshot_id": "snap1",
+      "read_only": true
+    },
+    "ImportInput": {
+      "resource_ref": "res_energy",
+      "manifest_ref": "res_manifest"
+    },
+    "CatalogPublishInput": {
+      "draft_id": "draft1",
+      "confirmation_id": "confirm1",
+      "base_catalog_release_id": null
+    },
+    "SessionCreateInput": {
+      "workspace_id": "w_demo",
+      "identity_mode": "synthetic",
+      "actor_id": "reader_a"
+    },
+    "SafeSessionReceipt": {
+      "session_file_ref": "session1",
+      "actor_id": "owner1",
+      "workspace_id": "w_demo",
+      "expires_at": "2026-09-30T16:00:00Z"
+    },
+    "AuthorizedCatalog": {
+      "schema_version": "openbi/catalog_release/v1",
+      "object_id": "cat1",
+      "workspace_id": "w_demo",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual",
+        "parents": []
+      },
+      "release_no": 1,
+      "source_snapshot_id": "snap1",
+      "contract_ids": [
+        "c_used"
+      ],
+      "metrics": [
+        {
+          "metric_id": "m_used",
+          "contract_id": "c_used",
+          "label": "用电量"
+        }
+      ],
+      "dimensions": [
+        {
+          "dimension_id": "d_site",
+          "field": {
+            "table_id": "t_energy",
+            "column_id": "f_site"
+          },
+          "label": "站点",
+          "entity_domain": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "dimension_id": "d_day",
+          "field": {
+            "table_id": "t_energy",
+            "column_id": "f_day"
+          },
+          "label": "日期",
+          "entity_domain": null
+        }
+      ],
+      "relations": [],
+      "status": "published",
+      "approved_by": "owner1",
+      "published_at": "2026-09-30T16:00:00Z",
+      "content_hash": "sha256:0f848f484357e7c7ea71a42f174c927b2d12526d088cd1756c6e8d9295ee364f",
+      "allowed_metric_ids": [
+        "m_used"
+      ],
+      "allowed_dimension_ids": [
+        "d_day",
+        "d_site"
+      ],
+      "allowed_column_ids": [
+        "f_day",
+        "f_site",
+        "f_used"
+      ]
+    },
+    "AuthorizedScope": {
+      "context": {
+        "schema_version": "openbi/access_context/v1",
+        "object_id": "ctx1",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual",
+          "parents": []
+        },
+        "actor_id": "owner1",
+        "groups": [],
+        "attributes": [],
+        "auth_version": 1,
+        "policy_version": 1,
+        "permission_fingerprint": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4",
+        "identity_mode": "local_owner"
+      },
+      "action": "query",
+      "metric_id": "m_used",
+      "dependency_columns": [
+        "f_day",
+        "f_site",
+        "f_used"
+      ],
+      "row_predicates": [],
+      "fingerprint": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4"
+    },
+    "PlanningOutput": {
+      "plan": {
+        "schema_version": "openbi/governed_plan/v1",
+        "object_id": "plan1",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual",
+          "parents": []
+        },
+        "request_id": "req1",
+        "proposal_id": "prop1",
+        "pins": {
+          "source_snapshot_id": "snap1",
+          "catalog_release_id": "cat1",
+          "policy_version": 1,
+          "compiler_version": "0.1.0",
+          "contract_schema_version": "1.0.0",
+          "renderer_version": "0.1.0"
+        },
+        "query_ids": [
+          "query1"
+        ],
+        "dependencies": [],
+        "contract_ids": [
+          "c_used"
+        ],
+        "access_context_id": "ctx1",
+        "permit_id": null,
+        "guarantee_status": "none"
+      },
+      "queries": [
+        {
+          "schema_version": "openbi/query_ir/v1",
+          "object_id": "query1",
+          "workspace_id": "w_demo",
+          "provenance": {
+            "origin": "synthetic",
+            "producer": "manual",
+            "parents": []
+          },
+          "plan_id": "plan1",
+          "source_snapshot_id": "snap1",
+          "metric_id": "m_used",
+          "operator": "sum",
+          "dimension_ids": [],
+          "filters": [],
+          "time": {
+            "field_dimension_id": "d_day",
+            "start": "2026-09-30",
+            "end": "2026-09-30",
+            "timezone": "Asia/Shanghai"
+          },
+          "order_by": [],
+          "limit": 1000,
+          "policy_context_id": "ctx1",
+          "coverage": null
+        }
+      ],
+      "recipes": [
+        {
+          "recipe_id": "recipe1",
+          "document_query_id": "query1",
+          "proposal": {
+            "schema_version": "openbi/request_proposal/v1",
+            "object_id": "prop1",
+            "workspace_id": "w_demo",
+            "provenance": {
+              "origin": "synthetic",
+              "producer": "manual",
+              "parents": []
+            },
+            "intent": "query",
+            "metric_ids": [
+              "m_used"
+            ],
+            "dimension_ids": [],
+            "filters": [],
+            "time": {
+              "field_dimension_id": "d_day",
+              "start": "2026-09-30",
+              "end": "2026-09-30",
+              "timezone": "Asia/Shanghai"
+            },
+            "operator": "sum",
+            "display": "number",
+            "title": "当日用电"
+          },
+          "initial_plan_id": "plan1",
+          "initial_pins": {
+            "source_snapshot_id": "snap1",
+            "catalog_release_id": "cat1",
+            "policy_version": 1,
+            "compiler_version": "0.1.0",
+            "contract_schema_version": "1.0.0",
+            "renderer_version": "0.1.0"
+          },
+          "contract_ids": [
+            "c_used"
+          ],
+          "semantic_signature": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4"
+        }
+      ]
+    },
+    "CompilationOutput": {
+      "bundle": {
+        "schema_version": "openbi/execution_bundle/v1",
+        "object_id": "bundle1",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual",
+          "parents": []
+        },
+        "plan_id": "plan1",
+        "query_id": "query1",
+        "connection_id": "conn1",
+        "dialect": "duckdb",
+        "sql_template": "SELECT CASE WHEN COUNT(*) = 0 OR COUNT(used_kwh) <> COUNT(*) THEN NULL ELSE SUM(used_kwh) END AS value FROM main.station_day WHERE record_day >= ? AND record_day <= ?",
+        "parameters": [
+          {
+            "name": "start",
+            "value": {
+              "type": "date",
+              "value": "2026-09-30"
+            },
+            "origin": "user"
+          },
+          {
+            "name": "end",
+            "value": {
+              "type": "date",
+              "value": "2026-09-30"
+            },
+            "origin": "user"
+          }
+        ],
+        "pins": {
+          "source_snapshot_id": "snap1",
+          "catalog_release_id": "cat1",
+          "policy_version": 1,
+          "compiler_version": "0.1.0",
+          "contract_schema_version": "1.0.0",
+          "renderer_version": "0.1.0"
+        },
+        "authorization_fingerprint": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4",
+        "ast_hash": "sha256:1105695984b45e19119c9968da4067d95f5d2e4f36f6a9a67efa809b7bc86a4b",
+        "timeout_ms": 10000,
+        "max_rows": 1000,
+        "probe_max_rows": 1001,
+        "max_bytes": 2097152
+      },
+      "evidence": {
+        "schema_version": "openbi/query_evidence/v1",
+        "object_id": "evidence1",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual",
+          "parents": []
+        },
+        "query_id": "query1",
+        "plan_id": "plan1",
+        "metric_ids": [
+          "m_used"
+        ],
+        "contract_ids": [
+          "c_used"
+        ],
+        "pins": {
+          "source_snapshot_id": "snap1",
+          "catalog_release_id": "cat1",
+          "policy_version": 1,
+          "compiler_version": "0.1.0",
+          "contract_schema_version": "1.0.0",
+          "renderer_version": "0.1.0"
+        },
+        "dialect": "duckdb",
+        "sql_template": null,
+        "parameter_names": [
+          "start",
+          "end"
+        ],
+        "explanation_codes": [
+          "sum_confirmed_flow"
+        ],
+        "ast_hash": "sha256:1105695984b45e19119c9968da4067d95f5d2e4f36f6a9a67efa809b7bc86a4b",
+        "redacted": true
+      }
+    },
+    "ExecutionOutput": {
+      "record": {
+        "execution_id": "exec1",
+        "job_id": "job1",
+        "query_id": "query1",
+        "plan_id": "plan1",
+        "pins": {
+          "source_snapshot_id": "snap1",
+          "catalog_release_id": "cat1",
+          "policy_version": 1,
+          "compiler_version": "0.1.0",
+          "contract_schema_version": "1.0.0",
+          "renderer_version": "0.1.0"
+        },
+        "data_revision": "data1",
+        "authorization_fingerprint": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4",
+        "state": "completed",
+        "started_at": "2026-09-30T16:00:00Z",
+        "ended_at": "2026-09-30T16:00:00Z",
+        "result_id": "result1",
+        "error": null,
+        "observed_rows": 1,
+        "materialized_rows": 1,
+        "observed_bytes": 9
+      },
+      "result": {
+        "schema_version": "openbi/result_envelope/v1",
+        "object_id": "result1",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual",
+          "parents": []
+        },
+        "execution_id": "exec1",
+        "query_id": "query1",
+        "data_revision": "data1",
+        "pins": {
+          "source_snapshot_id": "snap1",
+          "catalog_release_id": "cat1",
+          "policy_version": 1,
+          "compiler_version": "0.1.0",
+          "contract_schema_version": "1.0.0",
+          "renderer_version": "0.1.0"
+        },
+        "as_of": "2026-09-30T16:00:00Z",
+        "columns": [
+          {
+            "field_id": "value",
+            "label": "用电量",
+            "logical_type": "decimal",
+            "nullable": true,
+            "unit": "kWh"
+          }
+        ],
+        "rows": [
+          [
+            "72.00"
+          ]
+        ],
+        "row_count": 1,
+        "completeness": {
+          "status": "complete",
+          "expected_entities": null,
+          "observed_entities": null,
+          "missing_cells": 0,
+          "reason_code": null
+        },
+        "cell_quality": [
+          {
+            "row_index": 0,
+            "field_id": "value",
+            "status": "complete"
+          }
+        ],
+        "authorization_fingerprint": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4"
+      }
+    },
+    "PlanResult": {
+      "kind": "ok",
+      "value": {
+        "plan": {
+          "schema_version": "openbi/governed_plan/v1",
+          "object_id": "plan1",
+          "workspace_id": "w_demo",
+          "provenance": {
+            "origin": "synthetic",
+            "producer": "manual",
+            "parents": []
+          },
+          "request_id": "req1",
+          "proposal_id": "prop1",
+          "pins": {
+            "source_snapshot_id": "snap1",
+            "catalog_release_id": "cat1",
+            "policy_version": 1,
+            "compiler_version": "0.1.0",
+            "contract_schema_version": "1.0.0",
+            "renderer_version": "0.1.0"
+          },
+          "query_ids": [
+            "query1"
+          ],
+          "dependencies": [],
+          "contract_ids": [
+            "c_used"
+          ],
+          "access_context_id": "ctx1",
+          "permit_id": null,
+          "guarantee_status": "none"
+        },
+        "queries": [
+          {
+            "schema_version": "openbi/query_ir/v1",
+            "object_id": "query1",
+            "workspace_id": "w_demo",
+            "provenance": {
+              "origin": "synthetic",
+              "producer": "manual",
+              "parents": []
+            },
+            "plan_id": "plan1",
+            "source_snapshot_id": "snap1",
+            "metric_id": "m_used",
+            "operator": "sum",
+            "dimension_ids": [],
+            "filters": [],
+            "time": {
+              "field_dimension_id": "d_day",
+              "start": "2026-09-30",
+              "end": "2026-09-30",
+              "timezone": "Asia/Shanghai"
+            },
+            "order_by": [],
+            "limit": 1000,
+            "policy_context_id": "ctx1",
+            "coverage": null
+          }
+        ],
+        "recipes": [
+          {
+            "recipe_id": "recipe1",
+            "document_query_id": "query1",
+            "proposal": {
+              "schema_version": "openbi/request_proposal/v1",
+              "object_id": "prop1",
+              "workspace_id": "w_demo",
+              "provenance": {
+                "origin": "synthetic",
+                "producer": "manual",
+                "parents": []
+              },
+              "intent": "query",
+              "metric_ids": [
+                "m_used"
+              ],
+              "dimension_ids": [],
+              "filters": [],
+              "time": {
+                "field_dimension_id": "d_day",
+                "start": "2026-09-30",
+                "end": "2026-09-30",
+                "timezone": "Asia/Shanghai"
+              },
+              "operator": "sum",
+              "display": "number",
+              "title": "当日用电"
+            },
+            "initial_plan_id": "plan1",
+            "initial_pins": {
+              "source_snapshot_id": "snap1",
+              "catalog_release_id": "cat1",
+              "policy_version": 1,
+              "compiler_version": "0.1.0",
+              "contract_schema_version": "1.0.0",
+              "renderer_version": "0.1.0"
+            },
+            "contract_ids": [
+              "c_used"
+            ],
+            "semantic_signature": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4"
+          }
+        ]
+      }
+    },
+    "CatalogInspectInput": {
+      "draft_id": "draft1"
+    },
+    "CatalogInspectReceipt": {
+      "draft": {
+        "draft_id": "draft1",
+        "source_snapshot_id": "snap1",
+        "contract_ids": [
+          "c_used"
+        ],
+        "dimensions": [
+          {
+            "dimension_id": "d_site",
+            "field": {
+              "table_id": "t_energy",
+              "column_id": "f_site"
+            },
+            "label": "站点",
+            "entity_domain": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          {
+            "dimension_id": "d_day",
+            "field": {
+              "table_id": "t_energy",
+              "column_id": "f_day"
+            },
+            "label": "日期",
+            "entity_domain": null
+          }
+        ],
+        "content_hash": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4",
+        "state": "confirmed"
+      },
+      "contracts": [
+        {
+          "schema_version": "openbi/contract_record/v1",
+          "object_id": "c_used",
+          "workspace_id": "w_demo",
+          "provenance": {
+            "origin": "synthetic",
+            "producer": "manual",
+            "parents": []
+          },
+          "metric_id": "m_used",
+          "revision": 1,
+          "source_snapshot_id": "snap1",
+          "family": "flow",
+          "expression": {
+            "kind": "field",
+            "field": {
+              "table_id": "t_energy",
+              "column_id": "f_used"
+            }
+          },
+          "unit": "kWh",
+          "grain": [
+            "d_site",
+            "d_day"
+          ],
+          "dimension_ops": [
+            {
+              "dimension_id": "d_site",
+              "operators": [
+                "sum"
+              ]
+            },
+            {
+              "dimension_id": "d_day",
+              "operators": [
+                "sum"
+              ]
+            }
+          ],
+          "time": {
+            "dimension_id": "d_day",
+            "rule": "range_sum",
+            "timezone": "Asia/Shanghai"
+          },
+          "null_policy": "propagate",
+          "empty_policy": "null",
+          "confirmation": "confirmed",
+          "evidence": [
+            {
+              "evidence_id": "ev1",
+              "kind": "manual_confirmation",
+              "content_hash": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4",
+              "scope": "energy tiny definition",
+              "observed_at": "2026-09-30T16:00:00Z"
+            }
+          ],
+          "guarantee_status": "none"
+        }
+      ],
+      "diagnostics": [],
+      "draft_hash": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4"
+    },
+    "CatalogConfirmationReceipt": {
+      "confirmation_id": "confirm1",
+      "draft_id": "draft1",
+      "draft_hash": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4"
+    },
+    "RunBindingEntry": {
+      "widget_id": "widget1",
+      "document_query_id": "query1",
+      "recipe_id": "recipe1",
+      "plan_id": "plan1",
+      "query_id": "query1",
+      "execution_id": "exec1",
+      "result_id": "result1",
+      "fact_set_id": "facts1",
+      "evidence_id": "evidence1",
+      "pins": {
+        "source_snapshot_id": "snap1",
+        "catalog_release_id": "cat1",
+        "policy_version": 1,
+        "compiler_version": "0.1.0",
+        "contract_schema_version": "1.0.0",
+        "renderer_version": "0.1.0"
+      },
+      "data_revision": "data1"
+    },
+    "RunBinding": {
+      "binding_id": "binding1",
+      "workspace_id": "w_demo",
+      "dashboard_id": "dash1",
+      "version_id": "ver1",
+      "actor_id": "owner1",
+      "auth_version": 1,
+      "authorization_fingerprint": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4",
+      "revision": 1,
+      "base_binding_revision": 0,
+      "run_id": "run1",
+      "job_id": "job1",
+      "mode": "create",
+      "created_at": "2026-09-30T16:00:00Z",
+      "entries": [
+        {
+          "widget_id": "widget1",
+          "document_query_id": "query1",
+          "recipe_id": "recipe1",
+          "plan_id": "plan1",
+          "query_id": "query1",
+          "execution_id": "exec1",
+          "result_id": "result1",
+          "fact_set_id": "facts1",
+          "evidence_id": "evidence1",
+          "pins": {
+            "source_snapshot_id": "snap1",
+            "catalog_release_id": "cat1",
+            "policy_version": 1,
+            "compiler_version": "0.1.0",
+            "contract_schema_version": "1.0.0",
+            "renderer_version": "0.1.0"
+          },
+          "data_revision": "data1"
+        }
+      ]
+    },
+    "RefreshRequest": {
+      "base_version_id": "ver1",
+      "expected_binding_revision": 1,
+      "target": {
+        "kind": "same_snapshot"
+      }
+    },
+    "RefreshStatus": {
+      "state": "ready",
+      "job_id": "job1",
+      "error": null
+    },
+    "DashboardReadView": {
+      "version": {
+        "schema_version": "openbi/document_version/v1",
+        "object_id": "ver1",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual",
+          "parents": []
+        },
+        "dashboard_id": "dash1",
+        "parent_version_id": null,
+        "base_version_id": null,
+        "document_snapshot": {
+          "schema_version": "openbi/dashboard_document/v1",
+          "object_id": "dash1",
+          "workspace_id": "w_demo",
+          "provenance": {
+            "origin": "synthetic",
+            "producer": "manual",
+            "parents": []
+          },
+          "title": "用电总量",
+          "catalog_release_id": "cat1",
+          "renderer_version": "0.1.0",
+          "query_ids": [
+            "query1"
+          ],
+          "widgets": [
+            {
+              "widget_id": "widget1",
+              "type": "number",
+              "title": "当日用电",
+              "query_id": "query1",
+              "bindings": [
+                {
+                  "role": "value",
+                  "field_id": "value"
+                }
+              ],
+              "grid": {
+                "x": 0,
+                "y": 0,
+                "w": 12,
+                "h": 2
+              },
+              "style": {
+                "color_token": "ink",
+                "show_labels": true
+              }
+            }
+          ],
+          "locale": "zh-CN"
+        },
+        "recipe_plan_ids": [
+          "plan1"
+        ],
+        "created_by": "owner1",
+        "created_at": "2026-09-30T16:00:00Z",
+        "change_kind": "create",
+        "content_hash": "sha256:42f1a6662825f9ce6698663ae19b2c13d7b69c4a2b0c774a9f3687f8adcf6596"
+      },
+      "binding": {
+        "binding_id": "binding1",
+        "workspace_id": "w_demo",
+        "dashboard_id": "dash1",
+        "version_id": "ver1",
+        "actor_id": "owner1",
+        "auth_version": 1,
+        "authorization_fingerprint": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4",
+        "revision": 1,
+        "base_binding_revision": 0,
+        "run_id": "run1",
+        "job_id": "job1",
+        "mode": "create",
+        "created_at": "2026-09-30T16:00:00Z",
+        "entries": [
+          {
+            "widget_id": "widget1",
+            "document_query_id": "query1",
+            "recipe_id": "recipe1",
+            "plan_id": "plan1",
+            "query_id": "query1",
+            "execution_id": "exec1",
+            "result_id": "result1",
+            "fact_set_id": "facts1",
+            "evidence_id": "evidence1",
+            "pins": {
+              "source_snapshot_id": "snap1",
+              "catalog_release_id": "cat1",
+              "policy_version": 1,
+              "compiler_version": "0.1.0",
+              "contract_schema_version": "1.0.0",
+              "renderer_version": "0.1.0"
+            },
+            "data_revision": "data1"
+          }
+        ]
+      },
+      "binding_revision": 1,
+      "refresh": {
+        "state": "ready",
+        "job_id": "job1",
+        "error": null
+      },
+      "results": [
+        {
+          "schema_version": "openbi/result_envelope/v1",
+          "object_id": "result1",
+          "workspace_id": "w_demo",
+          "provenance": {
+            "origin": "synthetic",
+            "producer": "manual",
+            "parents": []
+          },
+          "execution_id": "exec1",
+          "query_id": "query1",
+          "data_revision": "data1",
+          "pins": {
+            "source_snapshot_id": "snap1",
+            "catalog_release_id": "cat1",
+            "policy_version": 1,
+            "compiler_version": "0.1.0",
+            "contract_schema_version": "1.0.0",
+            "renderer_version": "0.1.0"
+          },
+          "as_of": "2026-09-30T16:00:00Z",
+          "columns": [
+            {
+              "field_id": "value",
+              "label": "用电量",
+              "logical_type": "decimal",
+              "nullable": true,
+              "unit": "kWh"
+            }
+          ],
+          "rows": [
+            [
+              "72.00"
+            ]
+          ],
+          "row_count": 1,
+          "completeness": {
+            "status": "complete",
+            "expected_entities": null,
+            "observed_entities": null,
+            "missing_cells": 0,
+            "reason_code": null
+          },
+          "cell_quality": [
+            {
+              "row_index": 0,
+              "field_id": "value",
+              "status": "complete"
+            }
+          ],
+          "authorization_fingerprint": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4"
+        }
+      ],
+      "facts": [
+        {
+          "schema_version": "openbi/fact_set/v1",
+          "object_id": "facts1",
+          "workspace_id": "w_demo",
+          "provenance": {
+            "origin": "synthetic",
+            "producer": "manual",
+            "parents": []
+          },
+          "result_id": "result1",
+          "completeness": {
+            "status": "complete",
+            "expected_entities": null,
+            "observed_entities": null,
+            "missing_cells": 0,
+            "reason_code": null
+          },
+          "facts": [
+            {
+              "fact_id": "fact1",
+              "kind": "scalar",
+              "row_index": 0,
+              "field_id": "value",
+              "value": "72.00",
+              "unit": "kWh"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "schema_version": "openbi/query_evidence/v1",
+          "object_id": "evidence1",
+          "workspace_id": "w_demo",
+          "provenance": {
+            "origin": "synthetic",
+            "producer": "manual",
+            "parents": []
+          },
+          "query_id": "query1",
+          "plan_id": "plan1",
+          "metric_ids": [
+            "m_used"
+          ],
+          "contract_ids": [
+            "c_used"
+          ],
+          "pins": {
+            "source_snapshot_id": "snap1",
+            "catalog_release_id": "cat1",
+            "policy_version": 1,
+            "compiler_version": "0.1.0",
+            "contract_schema_version": "1.0.0",
+            "renderer_version": "0.1.0"
+          },
+          "dialect": "duckdb",
+          "sql_template": null,
+          "parameter_names": [
+            "start",
+            "end"
+          ],
+          "explanation_codes": [
+            "sum_confirmed_flow"
+          ],
+          "ast_hash": "sha256:1105695984b45e19119c9968da4067d95f5d2e4f36f6a9a67efa809b7bc86a4b",
+          "redacted": true
+        }
+      ]
+    },
+    "UpReceipt": {
+      "instance_id": "instance1",
+      "pid": 123,
+      "url": "http://127.0.0.1:18080",
+      "mode": "offline",
+      "bootstrap_file_ref": "bootstrap1"
+    },
+    "StopReceipt": {
+      "instance_id": "instance1",
+      "stopped": true,
+      "state_preserved": true
+    },
+    "PreparedInputFile": {
+      "ref": "input1",
+      "path": "/approved/inputs/data.csv",
+      "sha256": "09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4"
+    },
+    "ContentArtifact": {
+      "content_hash": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4",
+      "media_type": "text/plain"
+    },
+    "ArtifactRecord": {
+      "record_id": "exec1",
+      "workspace_id": "w_demo",
+      "record_type": "execution_record",
+      "content_hash": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4",
+      "payload": {
+        "execution_id": "exec1",
+        "job_id": "job1",
+        "query_id": "query1",
+        "plan_id": "plan1",
+        "pins": {
+          "source_snapshot_id": "snap1",
+          "catalog_release_id": "cat1",
+          "policy_version": 1,
+          "compiler_version": "0.1.0",
+          "contract_schema_version": "1.0.0",
+          "renderer_version": "0.1.0"
+        },
+        "data_revision": "data1",
+        "authorization_fingerprint": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4",
+        "state": "completed",
+        "started_at": "2026-09-30T16:00:00Z",
+        "ended_at": "2026-09-30T16:00:00Z",
+        "result_id": "result1",
+        "error": null,
+        "observed_rows": 1,
+        "materialized_rows": 1,
+        "observed_bytes": 9
+      }
+    },
+    "SamplePackFile": {
+      "relative_path": "data-spec/station_day.csv",
+      "sha256": "09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4",
+      "table_id": "t_energy",
+      "encoding": "utf-8",
+      "format": "csv"
+    },
+    "SamplePackColumn": {
+      "column_id": "f_used",
+      "physical_name": "used_kwh",
+      "logical_type": "decimal",
+      "nullable": true,
+      "table_id": "t_energy",
+      "unit": "kWh"
+    },
+    "SamplePackPrimaryKey": {
+      "table_id": "t_energy",
+      "column_ids": [
+        "f_site",
+        "f_day"
+      ]
+    },
+    "SamplePackProvenance": {
+      "origin": "synthetic",
+      "generator_id": null,
+      "attribution_ref": "attribution/source.json"
+    },
+    "SamplePackManifest": {
+      "schema_version": "openbi/sample_pack/v1",
+      "pack_id": "energy-demo",
+      "pack_version": "0.1.0",
+      "profile": "tiny",
+      "seed": 20261001,
+      "reference_clock": "2026-10-01T00:00:00+08:00",
+      "timezone": "Asia/Shanghai",
+      "files": [
+        {
+          "relative_path": "data-spec/station_day.csv",
+          "sha256": "09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4",
+          "table_id": "t_energy",
+          "encoding": "utf-8",
+          "format": "csv"
+        }
+      ],
+      "columns": [
+        {
+          "column_id": "f_site",
+          "physical_name": "station_code",
+          "logical_type": "string",
+          "nullable": false,
+          "table_id": "t_energy",
+          "unit": null
+        },
+        {
+          "column_id": "f_day",
+          "physical_name": "record_day",
+          "logical_type": "date",
+          "nullable": false,
+          "table_id": "t_energy",
+          "unit": null
+        },
+        {
+          "column_id": "f_used",
+          "physical_name": "used_kwh",
+          "logical_type": "decimal",
+          "nullable": true,
+          "table_id": "t_energy",
+          "unit": "kWh"
+        },
+        {
+          "column_id": "f_meter",
+          "physical_name": "meter_kwh",
+          "logical_type": "decimal",
+          "nullable": false,
+          "table_id": "t_energy",
+          "unit": "kWh"
+        }
+      ],
+      "primary_keys": [
+        {
+          "table_id": "t_energy",
+          "column_ids": [
+            "f_site",
+            "f_day"
+          ]
+        }
+      ],
+      "contracts": [
+        {
+          "schema_version": "openbi/contract_record/v1",
+          "object_id": "c_used",
+          "workspace_id": "w_demo",
+          "provenance": {
+            "origin": "synthetic",
+            "producer": "manual",
+            "parents": []
+          },
+          "metric_id": "m_used",
+          "revision": 1,
+          "source_snapshot_id": "snap1",
+          "family": "flow",
+          "expression": {
+            "kind": "field",
+            "field": {
+              "table_id": "t_energy",
+              "column_id": "f_used"
+            }
+          },
+          "unit": "kWh",
+          "grain": [
+            "d_site",
+            "d_day"
+          ],
+          "dimension_ops": [
+            {
+              "dimension_id": "d_site",
+              "operators": [
+                "sum"
+              ]
+            },
+            {
+              "dimension_id": "d_day",
+              "operators": [
+                "sum"
+              ]
+            }
+          ],
+          "time": {
+            "dimension_id": "d_day",
+            "rule": "range_sum",
+            "timezone": "Asia/Shanghai"
+          },
+          "null_policy": "propagate",
+          "empty_policy": "null",
+          "confirmation": "confirmed",
+          "evidence": [
+            {
+              "evidence_id": "ev1",
+              "kind": "manual_confirmation",
+              "content_hash": "sha256:09a44a02f80def150a07a84832ba7232ac358fe82dc8782599da7ef6c766e0c4",
+              "scope": "energy tiny definition",
+              "observed_at": "2026-09-30T16:00:00Z"
+            }
+          ],
+          "guarantee_status": "none"
+        }
+      ],
+      "dimensions": [
+        {
+          "dimension_id": "d_site",
+          "field": {
+            "table_id": "t_energy",
+            "column_id": "f_site"
+          },
+          "label": "站点",
+          "entity_domain": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "dimension_id": "d_day",
+          "field": {
+            "table_id": "t_energy",
+            "column_id": "f_day"
+          },
+          "label": "日期",
+          "entity_domain": null
+        }
+      ],
+      "policy_template": {
+        "schema_version": "openbi/policy_release/v1",
+        "object_id": "pol1",
+        "workspace_id": "w_demo",
+        "provenance": {
+          "origin": "synthetic",
+          "producer": "manual",
+          "parents": []
+        },
+        "version": 1,
+        "default": "deny",
+        "grants": [
+          {
+            "actor_id": "owner1",
+            "actions": [
+              "admin"
+            ],
+            "metric_ids": [],
+            "column_ids": [],
+            "row_filters": []
+          },
+          {
+            "actor_id": "owner1",
+            "actions": [
+              "edit",
+              "query",
+              "read"
+            ],
+            "metric_ids": [
+              "m_used"
+            ],
+            "column_ids": [
+              "f_day",
+              "f_meter",
+              "f_site",
+              "f_used"
+            ],
+            "row_filters": []
+          }
+        ],
+        "denies": [],
+        "synthetic_only": true,
+        "content_hash": "sha256:6a88b4f27ff890f988032dae744d1ac86347426acdd17f369d9666e4ddf2d9bd"
+      },
+      "scenario_refs": [
+        "scenarios/Q04.json"
+      ],
+      "provenance": {
+        "origin": "synthetic",
+        "generator_id": null,
+        "attribution_ref": "attribution/source.json"
+      }
+    }
+  },
+  "expected": "reject"
+}

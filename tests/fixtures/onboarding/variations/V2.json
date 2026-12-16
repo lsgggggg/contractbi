@@ -1,0 +1,79 @@
+{
+  "case_id": "V2",
+  "transformation": "append duplicate A/2026-09-30",
+  "proposal": {
+    "schema_version": "openbi/request_proposal/v1",
+    "object_id": "prop_v2",
+    "workspace_id": "w_v2",
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "manual_specification",
+      "parents": []
+    },
+    "intent": "query",
+    "metric_ids": [
+      "m_meter_end"
+    ],
+    "dimension_ids": [],
+    "filters": [],
+    "time": {
+      "field_dimension_id": "d_day",
+      "start": "2026-09-30",
+      "end": "2026-09-30",
+      "timezone": "Asia/Shanghai"
+    },
+    "operator": "period_end",
+    "display": "number"
+  },
+  "expected": {
+    "expected_outcome": "rejected",
+    "stage": "import",
+    "error": "import_rejected",
+    "result_reached": false,
+    "expected_columns": [],
+    "expected_rows": [],
+    "status": "not_reached",
+    "driver_query_calls": 0
+  },
+  "submissions": [
+    {
+      "schema_version": "openbi/request_submission/v1",
+      "object_id": "submit_v2_0",
+      "workspace_id": "w_v2",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual_specification",
+        "parents": []
+      },
+      "mode": "structured",
+      "payload": {
+        "proposal": {
+          "schema_version": "openbi/request_proposal/v1",
+          "object_id": "prop_v2",
+          "workspace_id": "w_v2",
+          "provenance": {
+            "origin": "synthetic",
+            "producer": "manual_specification",
+            "parents": []
+          },
+          "intent": "query",
+          "metric_ids": [
+            "m_meter_end"
+          ],
+          "dimension_ids": [],
+          "filters": [],
+          "time": {
+            "field_dimension_id": "d_day",
+            "start": "2026-09-30",
+            "end": "2026-09-30",
+            "timezone": "Asia/Shanghai"
+          },
+          "operator": "period_end",
+          "display": "number"
+        }
+      },
+      "locale": "zh-CN",
+      "output_mode": "both"
+    }
+  ]
+}

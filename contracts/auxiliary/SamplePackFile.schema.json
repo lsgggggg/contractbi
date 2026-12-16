@@ -1,0 +1,51 @@
+{
+  "$id": "urn:openbi:auxiliary:SamplePackFile:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "encoding": {
+      "const": "utf-8",
+      "title": "Encoding",
+      "type": "string"
+    },
+    "format": {
+      "const": "csv",
+      "title": "Format",
+      "type": "string"
+    },
+    "relative_path": {
+      "minLength": 1,
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?![A-Za-z][A-Za-z0-9+.-]*:)[^\\\\\\x00-\\x1f\\x7f]+$",
+      "title": "Relative Path",
+      "type": "string"
+    },
+    "sha256": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "table_id": {
+      "not": {
+        "pattern": "[\\r\\n\\u2028\\u2029]"
+      },
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Table Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "relative_path",
+    "sha256",
+    "table_id",
+    "encoding",
+    "format"
+  ],
+  "title": "SamplePackFile",
+  "type": "object"
+}

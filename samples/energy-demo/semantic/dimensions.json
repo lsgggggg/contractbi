@@ -1,0 +1,24 @@
+[
+  {
+    "dimension_id": "d_site",
+    "field": {
+      "table_id": "t_energy",
+      "column_id": "f_site"
+    },
+    "label": "站点",
+    "entity_domain": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  {
+    "dimension_id": "d_day",
+    "field": {
+      "table_id": "t_energy",
+      "column_id": "f_day"
+    },
+    "label": "日期",
+    "entity_domain": null
+  }
+]

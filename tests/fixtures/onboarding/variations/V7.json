@@ -1,0 +1,128 @@
+{
+  "case_id": "V7",
+  "transformation": "unchanged data; internal IR.limit=2",
+  "proposal": {
+    "schema_version": "openbi/request_proposal/v1",
+    "object_id": "prop_v7",
+    "workspace_id": "w_v7",
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "manual_specification",
+      "parents": []
+    },
+    "intent": "query",
+    "metric_ids": [
+      "m_meter_end"
+    ],
+    "dimension_ids": [
+      "d_site"
+    ],
+    "filters": [],
+    "time": {
+      "field_dimension_id": "d_day",
+      "start": "2026-09-30",
+      "end": "2026-09-30",
+      "timezone": "Asia/Shanghai"
+    },
+    "operator": "period_end",
+    "display": "bar"
+  },
+  "expected": {
+    "expected_outcome": "answered",
+    "expected_columns": [
+      {
+        "field_id": "d_site",
+        "label": "站点",
+        "logical_type": "string",
+        "nullable": false,
+        "unit": null
+      },
+      {
+        "field_id": "value",
+        "label": "期末读数",
+        "logical_type": "decimal",
+        "nullable": true,
+        "unit": "kWh"
+      }
+    ],
+    "expected_rows": [
+      [
+        "A",
+        "120.00"
+      ],
+      [
+        "B",
+        "220.00"
+      ]
+    ],
+    "completeness": {
+      "status": "truncated",
+      "expected_entities": 3,
+      "observed_entities": 3,
+      "missing_cells": 0,
+      "reason_code": "result_limit"
+    },
+    "cell_quality": [
+      {
+        "row_index": 0,
+        "field_id": "value",
+        "status": "complete"
+      },
+      {
+        "row_index": 1,
+        "field_id": "value",
+        "status": "complete"
+      }
+    ],
+    "driver_observed_rows": 3,
+    "published_rows": 2,
+    "aggregate_fact": null,
+    "harness": {
+      "IR_limit": 2,
+      "compiled_limit": 3
+    }
+  },
+  "submissions": [
+    {
+      "schema_version": "openbi/request_submission/v1",
+      "object_id": "submit_v7_0",
+      "workspace_id": "w_v7",
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "manual_specification",
+        "parents": []
+      },
+      "mode": "structured",
+      "payload": {
+        "proposal": {
+          "schema_version": "openbi/request_proposal/v1",
+          "object_id": "prop_v7",
+          "workspace_id": "w_v7",
+          "provenance": {
+            "origin": "synthetic",
+            "producer": "manual_specification",
+            "parents": []
+          },
+          "intent": "query",
+          "metric_ids": [
+            "m_meter_end"
+          ],
+          "dimension_ids": [
+            "d_site"
+          ],
+          "filters": [],
+          "time": {
+            "field_dimension_id": "d_day",
+            "start": "2026-09-30",
+            "end": "2026-09-30",
+            "timezone": "Asia/Shanghai"
+          },
+          "operator": "period_end",
+          "display": "bar"
+        }
+      },
+      "locale": "zh-CN",
+      "output_mode": "both"
+    }
+  ]
+}

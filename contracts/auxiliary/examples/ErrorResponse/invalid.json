@@ -1,0 +1,10 @@
+{
+  "error": {
+    "code": "invalid_contract",
+    "retryable": false,
+    "message_key": "invalid_contract",
+    "safe_context": {}
+  },
+  "request_id": null,
+  "unexpected_field": "must_reject"
+}
