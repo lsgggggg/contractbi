@@ -26,7 +26,7 @@ cd contractbi
 docker compose up --build
 ```
 
-Open **http://127.0.0.1:18080**. Stop with `docker compose down` (saved dashboards persist in the Compose named volume `contractbi_demo_energy_v1_data`).
+Once the container is running, open `http://127.0.0.1:18080` in your local browser. Stop with `docker compose down` (saved dashboards persist in the Compose named volume `contractbi_demo_energy_v1_data`).
 
 ### Option 2: Local Python (`uv` or `pip`)
 
@@ -44,7 +44,7 @@ uv run python scripts/build_wheel.py
 uv run contractbi demo
 ```
 
-Open **http://127.0.0.1:18080** and try the 60-second multi-chart governance tour:
+Once `contractbi demo` is running, open `http://127.0.0.1:18080` in your local browser and try the 60-second multi-chart governance tour:
 1. **Explore the 7-card Overview Board** as **Full Demo** (`demo_editor`) → 3 KPI cards (`107,707.42 kWh` monthly reported usage, `180` station-day records, `5 / 6` period-end station coverage) + 4 ECharts 6.1 charts (6-station bar, 30-day area trend with `dataZoom` and explicit **September 15 gap**, 180-cell **station × date heatmap** flagging `East-D · 09-15` outside the color scale, and closing meter horizontal ranking).
 2. **Expand the Board & Zoom Any Card** → collapse the sidebar and toggle **Wide canvas / Fullscreen**, or click **Enlarge** on any card to open the native `<dialog>` Focus Lightbox, switch chart variants (try **Reported shares** donut on flow usage, notice non-additive **Closing meter** stock blocks donut automatically), inspect **Sources and metric contract** (`redacted: true`), or download **SVG / PNG**.
 3. **Switch to Restricted Analyst (`demo_analyst`)** in the top right → the prior view clears immediately, authorized cards narrow to **`North-A` and `North-B` (`27,588.20 kWh`)** with a 2-station heatmap, and the 3 unauthorized cards (`m_rows`, `m_meter_end`) switch to explicit **Restricted metric** locked cards with zero queries submitted.
